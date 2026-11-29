@@ -313,7 +313,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       await refresh();
       const loaded = await sbLoadAll(['users']);
       const me = (loaded.users || []).find((u: any) => u.id === user.id);
-      if (me) setUser(me as User);
+      // the student view of the doc may hide some fields, so keep what we just saved
+      if (me) setUser({ ...(me as User), ...updates } as User);
       return;
     }
     await fbWrite('users', user.id, { ...user, ...updates });
