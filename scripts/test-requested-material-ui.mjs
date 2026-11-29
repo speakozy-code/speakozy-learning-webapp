@@ -40,7 +40,7 @@ const verifiedDriveTranslations = {
   'dict-l2-s5-home-sweet-home': 'ما أجمل العودة إلى البيت', 'dict-l2-s6-suit': 'يناسبك',
   'dict-l3-s1-book': 'يحجز', 'dict-l3-s1-change': 'يغيّر', 'dict-l3-s1-early': 'مبكر',
   'dict-l3-s3-return': 'ذهاب وعودة', 'dict-l3-s4-false': 'غير صحيح', 'dict-l3-s4-true': 'صحيح',
-  'dict-l4-s2-travel': 'يسافر', 'dict-l4-s5-online': 'متصل',
+  'dict-l4-s2-itinerary': 'برنامج الرحلة وجدولها', 'dict-l4-s5-misleading': 'مضلّل وبيدي انطباع غلط',
   'dict-l9-s7-suit': 'يناسبك', 'dict-l10-s5-cut-in': 'يتخطّى الطابور',
   'dict-l11-s2-intrinsic': 'داخلي',
 };
