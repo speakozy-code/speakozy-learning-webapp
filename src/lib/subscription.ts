@@ -20,5 +20,5 @@ export const isSubscribed = (u?: Pick<User, 'role' | 'subscribed'> | null) => !!
 
 /** Free preview limits for people who are not subscribed. */
 export const FREE_SHADOWING_VIDEOS = 1;
-export const FREE_YALLA_PER_LEVEL = 5;
+export const FREE_YALLA_PER_LEVEL = 20;
 export const FREE_TASK_WEEKS = 1;
