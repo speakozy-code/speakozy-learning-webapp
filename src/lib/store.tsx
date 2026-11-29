@@ -115,24 +115,26 @@ function withE1Curriculum(d: AppData): AppData {
 }
 /** Inter 1 vocabulary comes from the bundled Drive curriculum too (words, their quiz questions and the Vocabulary section). */
 const isI1 = (id?: string) => !!id && /^l4-/.test(id);
-function withInter1Words(d: AppData): AppData {
+function withDeckWords(d: AppData, levelIds: string[], isIn: (id: string) => boolean): AppData {
   const B: any = DRIVE_CURRICULUM;
-  const bundled: any[] = (B.dictionary || []).filter((w: any) => (w.sessionIds || []).some(isI1));
+  const bundled: any[] = (B.dictionary || []).filter((w: any) => (w.sessionIds || []).some(isIn));
   if (!bundled.length) return d;
-  const vocab = new Map<string, any>((B.sessions || []).filter((x: any) => x.levelId === 'l4').map((x: any) => [x.id, (x.sections || []).find((z: any) => z.id === `${x.id}-c`)]));
+  const vocab = new Map<string, any>((B.sessions || []).filter((x: any) => levelIds.includes(x.levelId)).map((x: any) => [x.id, (x.sections || []).find((z: any) => z.id === `${x.id}-c`)]));
   const sessions = (d.sessions || []).map((x: any) => (vocab.get(x.id) ? { ...x, sections: (x.sections || []).map((z: any) => (z.id === `${x.id}-c` ? { ...z, body: vocab.get(x.id).body } : z)) } : x));
-  const questions = [...(d.questions || []).filter((q: any) => !(q.levelId === 'l4' && q.scope === 'word' && !q.admin)), ...(B.questions || []).filter((q: any) => q.levelId === 'l4' && q.scope === 'word')];
+  const questions = [...(d.questions || []).filter((q: any) => !(levelIds.includes(q.levelId) && q.scope === 'word' && !q.admin)), ...(B.questions || []).filter((q: any) => levelIds.includes(q.levelId) && q.scope === 'word')];
   const dictionary = [
     ...(d.dictionary || []).flatMap((w: any) => {
       const ids: string[] = w.sessionIds || [];
-      if (!ids.some(isI1)) return [w];
-      const rest = ids.filter((x) => !isI1(x));
+      if (!ids.some(isIn)) return [w];
+      const rest = ids.filter((x) => !isIn(x));
       return rest.length ? [{ ...w, sessionIds: rest }] : [];
     }),
     ...bundled,
   ];
   return { ...d, sessions, questions, dictionary } as AppData;
 }
+const withInter1Words = (d: AppData) => withDeckWords(d, ['l4'], isI1);
+const withPreWords = (d: AppData) => withDeckWords(d, ['l8', 'l9', 'l10'], (id) => /^l(8|9|10)-s\d+$/.test(id));
 /** Shipped shadowing clips: added when missing (an admin edit or hide of the same id is kept). */
 function withDefaultClips(d: AppData): AppData {
   const have = new Set((d.listenClips || []).map((c) => c.id));
@@ -140,7 +142,7 @@ function withDefaultClips(d: AppData): AppData {
   return add.length ? { ...d, listenClips: [...(d.listenClips || []), ...add] } : d;
 }
 function withLevelTasks(d0: AppData): AppData {
-  const d = withInter1Words(withE1Curriculum(withDefaultClips(cleanSessions(withAllLevels(d0)))));
+  const d = withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(cleanSessions(withAllLevels(d0))))));
   const daily = buildDailyTasks(d.levels || [], d.sessions || []);
   // the old imported tasks (LEVEL_TASKS) are retired: drop them and rebuild daily tasks from the level's topics
   const taskIds = new Set([...LEVEL_TASKS.map((t) => t.id), ...daily.map((t) => t.id)]);
