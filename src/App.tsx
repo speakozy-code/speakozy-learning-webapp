@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { useApp } from './lib/store';
 import { Loading, Toast, useToast } from './components/UI';
 import Login from './pages/Login';
+import CompleteProfile from './pages/CompleteProfile';
+import { needsProfileCompletion } from './lib/profileRules';
 import { Layout } from './components/Layout';
 import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, MaterialsPage } from './pages/student';
 import TrialPage from './pages/Trial';
@@ -43,7 +45,7 @@ export function useRoute() {
 }
 
 export default function App() {
-  const { user, ready } = useApp();
+  const { user, ready, demo } = useApp();
   useLang(); // re-render the whole page when the UI language changes
   const route = useRoute();
   const toast = useToast();
@@ -56,6 +58,8 @@ export default function App() {
     if (route === '/trial') return <><TrialPage />{toast.node}<ConsentBanner /></>;
     return <><Login />{toast.node}<ConsentBanner /></>;
   }
+
+  if (!demo && needsProfileCompletion(user)) return <><CompleteProfile />{toast.node}</>;
 
   const parts = route.split('/').filter(Boolean);
   const isAdminArea = parts[0] === 'admin';
