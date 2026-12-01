@@ -1,8 +1,10 @@
 import { PageTour } from '../../components/Tour';
 import { useApp } from '../../lib/store';
 import { Card, Badge, SectionTitle, fmtDay } from '../../components/UI';
-import { sessionStatus, engagementProgress, sessionOpen, levelFullyOpen, levelLabel } from '../../lib/domain';
+import { engagementProgress, sessionOpen, levelFullyOpen, levelLabel } from '../../lib/domain';
 import { SubscribeButtons } from '../../components/Upsell';
+import { sessionView as sessionStatus } from '../../lib/sessionDone';
+import { go } from '../../App';
 
 import { statusTone } from './shared';
 import { tr } from '../../lib/i18n';
@@ -28,6 +30,7 @@ export function Roadmap() {
               <div className="between"><strong>{s.title}</strong><Badge tone={statusTone[st.key]}>{st.key === 'locked' ? tr('لسه ما بدأتش') : tr(st.label)}</Badge></div>
               <p className="muted" style={{ margin: '.3rem 0' }}>{s.topic} · {fmtDay(s.dueAt)}</p>
               <div className="muted" style={{ fontSize: '.8rem' }}>{data.dictionary.filter((w) => (w.sessionIds || []).includes(s.id)).length} {tr('كلمة ·')} {s.sections.length} {tr('أجزاء')}</div>
+              {open && <div style={{ marginTop: '.5rem' }}><button className={`btn btn-sm ${st.key === 'complete' ? 'btn-ghost' : 'btn-primary'}`} onClick={() => go(`/session/${s.id}`)}>{st.key === 'complete' ? tr('مراجعة') : st.key === 'locked' ? tr('ابدأ') : tr('كمّل')}</button></div>}
             </div>
           </div>;
         })}
@@ -43,13 +46,13 @@ export function Roadmap() {
           const sessions = data.sessions.filter((s) => s.levelId === l.id).sort((a, b) => a.order - b.order);
           const full = levelFullyOpen(user, l, data.levels);
           const pct = engagementProgress(data, l.id, user.id);
-          const approved = sessions.filter((s) => sessionStatus(data, s, user.id).key === 'approved').length;
+          const approved = sessions.filter((s) => ['approved', 'complete'].includes(sessionStatus(data, s, user.id).key)).length;
           return <div key={l.id} className={`rm-level is-open ${l.id === user.levelId ? 'is-current' : ''} ${i % 2 ? 'rm-right' : 'rm-left'}`}>
             <div className="rm-marker">{i + 1}</div>
             <div className="rm-body">
               <div className="between"><strong>{levelLabel(l)}</strong><Badge tone={full ? 'green' : 'muted'}>{levelLabel(l)}</Badge></div>
               <p className="muted" style={{ margin: '.3rem 0' }}>{l.description}</p>
-              <div className="rm-dots">{sessions.map((s) => { const st = sessionStatus(data, s, user.id).key; return <span key={s.id} className={`rm-dot ${st === 'approved' ? 'done' : st === 'progress' || st === 'review' || st === 'done' ? 'active' : ''}`} title={s.title} />; })}</div>
+              <div className="rm-dots">{sessions.map((s) => { const st = sessionStatus(data, s, user.id).key; return <span key={s.id} className={`rm-dot ${st === 'approved' || st === 'complete' ? 'done' : st === 'progress' || st === 'review' || st === 'done' ? 'active' : ''}`} title={s.title} />; })}</div>
               {sessions.length
                 ? <div className="muted" style={{ fontSize: '.8rem' }}>{approved} {tr('من')} {sessions.length} {tr('سيشن معتمدة ·')} {pct}{tr('% مكتمل')}</div>
                 : <div className="muted" style={{ fontSize: '.8rem' }}>{tr('🚧 المحتوى قريبًا')}</div>}

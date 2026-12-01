@@ -2,7 +2,7 @@ import { PageTour } from '../../components/Tour';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, fmtDate } from '../../components/UI';
-import { sessionStatus, sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
+import { sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
 import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { WORD_MEANINGS } from '../../lib/wordMeanings';
@@ -19,6 +19,7 @@ import { waGroupShare } from '../../lib/subscription';
 import { Play, Volume2, Star, Check, X } from 'lucide-react';
 
 import { statusTone } from './shared';
+import { sessionView as sessionStatus } from '../../lib/sessionDone';
 
 import { materialPdf, PdfActions } from './materialPdf';
 import { tr, uiDir } from '../../lib/i18n';
@@ -58,6 +59,15 @@ export function SessionPage({ sessionId }: any) {
     })();
     return () => { alive = false; };
   }, [tab, sessionId]);
+  // opening Overview / Practice is saved, so the finished step stays ticked on the next visit
+  useEffect(() => {
+    if (!user || (tab !== 'overview' && tab !== 'practice')) return;
+    const sess = data.sessions.find((x: any) => x.id === sessionId);
+    if (!sess || !sessionOpen(user, sess, data.levels)) return;
+    const sid = stepSeenId(sessionId, tab);
+    if (data.progress.some((p) => p.studentId === user.id && p.sessionId === sessionId && p.sectionId === sid)) return;
+    void put('progress', { studentId: user.id, sessionId, sectionId: sid, completedAt: today() });
+  }, [tab, sessionId, user?.id]);
   const s = data.sessions.find((x: any) => x.id === sessionId);
   if (!user) return null;
   if (!s) return <Empty title={tr('السيشن مش موجودة')} hint={tr('يمكن اتشالت أو الرابط غلط.')} />;
@@ -90,13 +100,15 @@ export function SessionPage({ sessionId }: any) {
   const wRes = wordResult || (priorWord ? { marks: priorWord.marks, score: priorWord.score, max: priorWord.max } : null);
   const gRes = grammarResult || (priorGrammar ? { marks: priorGrammar.marks, score: priorGrammar.score, max: priorGrammar.max } : null);
   const sessionQuiz = bank?.session || [];
+  const sessionQuizTaken = !!priorFor(data, user.id, sessionQuiz as any, (q) => [q.id]);
+  const stepSaved = (t: string) => done.includes(stepSeenId(s.id, t));
   const allWordsStudied = words.length > 0 && words.every((w) => wordDone(w.word));
   const tabs = [
-    { id: 'overview', label: 'Overview', done: seen.includes('overview') },
+    { id: 'overview', label: 'Overview', done: seen.includes('overview') || stepSaved('overview') },
     { id: 'vocabulary', label: `Words${words.length ? ` (${words.length})` : ''}`, done: allWordsStudied },
     { id: 'grammar', label: 'Grammar', done: grammarAll.length > 0 && grammarTaken },
-    { id: 'practice', label: 'Practice', done: seen.includes('practice') },
-    { id: 'quiz', label: `Quiz (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: st.key === 'approved' },
+    { id: 'practice', label: 'Practice', done: seen.includes('practice') || stepSaved('practice') },
+    { id: 'quiz', label: `Quiz (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: sessionQuizTaken },
   ];
   const tabIdx = tabs.findIndex((t) => t.id === tab);
   const nextTab = tabs[tabIdx + 1];
@@ -193,7 +205,7 @@ export function SessionPage({ sessionId }: any) {
     </Card>}
     {tab === 'quiz' ? <Card>
       <div className="between"><div><h3>{tr('كويز السيشن')}</h3><small className="muted">{sessionQuiz.length} {tr('سؤال على الكلمات والجرامر · النقاط على قد درجتك')}</small></div>
-        <Button onClick={() => go(`/quiz/${s.id}`)} disabled={!sessionQuiz.length || locked}>{sessionQuiz.length ? tr('ابدأ الكويز') : tr('مفيش أسئلة لسه')}</Button></div>
+        <Button onClick={() => go(`/quiz/${s.id}`)} disabled={!sessionQuiz.length || locked}>{!sessionQuiz.length ? tr('مفيش أسئلة لسه') : sessionQuizTaken ? tr('مراجعة الكويز') : tr('ابدأ الكويز')}</Button></div>
     </Card> : <>
       {tab === 'vocabulary' && (words.length > 0 ? <div className="stack">
         <div className="vocab-grid">{words.map((w, n) => {

@@ -97,6 +97,10 @@ export function pdfAllowed(user: User, session: { levelId: string; order: number
 
 /** Speaking-practice self-check ticks: a personal checklist only — no points, never part of session progress. */
 export const SPEAK_PREFIX = 'speak:';
+/** Shown once a student finished everything in a session (words, grammar and every quiz). */
+export const COMPLETE_LABEL = 'مكتمل';
+/** A saved "I opened this step" mark (Overview / Practice), kept out of the session-status count like the speaking ticks. */
+export const stepSeenId = (sessionId: string, tab: string) => `${SPEAK_PREFIX}${sessionId}:seen-${tab}`;
 export const speakProgressId = (sessionId: string, n: number) => `${SPEAK_PREFIX}${sessionId}:${n}`;
 export const wordProgressId = (word: string) => `word:${word.toLowerCase()}`;
 export const practiceId = (kind: string, sessionId: string, n: number) => `${kind}:${sessionId}:${n}`;
