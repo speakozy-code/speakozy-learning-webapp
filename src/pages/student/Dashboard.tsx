@@ -5,9 +5,10 @@ import { go } from '../../App';
 import { PageTour } from '../../components/Tour';
 import { CurrentLevelPicker } from '../../components/CurrentLevelPicker';
 import { Card, Badge, Empty, SectionTitle, Progress, fmtDate, fmtDay, isLate } from '../../components/UI';
-import { sessionStatus, engagementProgress, sessionOpen, totalScore, leaderboard } from '../../lib/domain';
+import { engagementProgress, sessionOpen, totalScore, leaderboard } from '../../lib/domain';
 import { dueWords } from '../../lib/srs';
 import { statusTone } from './shared';
+import { sessionView as sessionStatus } from '../../lib/sessionDone';
 import { tr } from '../../lib/i18n';
 
 interface PlanItem { key: string; icon: React.ReactNode; title: React.ReactNode; detail: string; to: string; primary?: boolean; done?: boolean }
@@ -30,7 +31,7 @@ export function StudentDashboard() {
   if (!user) return null;
   const level = data.levels.find((l) => l.id === user.levelId) || data.levels[0];
   const sessions = data.sessions.filter((s) => s.levelId === user.levelId).sort((a, b) => a.order - b.order);
-  const next = sessions.find((s) => sessionOpen(user, s, data.levels) && sessionStatus(data, s, user.id).key !== 'approved');
+  const next = sessions.find((s) => sessionOpen(user, s, data.levels) && !['approved', 'complete'].includes(sessionStatus(data, s, user.id).key));
   const myTasks = data.tasks.filter((t) => t.active && (t.targetType === 'all' || (t.targetType === 'student' && t.targetId === user.id)));
   const doneTaskIds = data.taskCompletions.filter((c) => c.studentId === user.id).map((c) => c.taskId);
   const openTasks = myTasks.filter((t) => !doneTaskIds.includes(t.id));
@@ -39,7 +40,7 @@ export function StudentDashboard() {
   const approved = data.attempts.filter((a) => a.studentId === user.id && a.status === 'approved').length;
   const pending = data.attempts.filter((a) => a.studentId === user.id && a.status === 'pending').length;
   const pct = level ? engagementProgress(data, level.id, user.id) : 0;
-  const approvedSessions = sessions.filter((s) => sessionStatus(data, s, user.id).key === 'approved').length;
+  const approvedSessions = sessions.filter((s) => ['approved', 'complete'].includes(sessionStatus(data, s, user.id).key)).length;
   const dueCount = dueWords(data.savedWords.filter((w) => w.studentId === user.id), new Date().toISOString()).length;
   const board = leaderboard(data);
   const firstName = user.name.split(' ')[0];
