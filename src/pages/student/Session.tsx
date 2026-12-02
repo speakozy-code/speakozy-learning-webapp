@@ -16,6 +16,8 @@ import { whyWrong } from '../../lib/reasons';
 import { priorFor } from '../../lib/review';
 import { SubscribeButtons } from '../../components/Upsell';
 import { waGroupShare } from '../../lib/subscription';
+import { labForLevel, labPartsForSession } from '../../lib/pronunciationLabs';
+import { SessionPronunciation } from '../../components/PronunciationLab';
 import { Play, Volume2, Star, Check, X } from 'lucide-react';
 
 import { statusTone } from './shared';
@@ -103,10 +105,15 @@ export function SessionPage({ sessionId }: any) {
   const sessionQuizTaken = !!priorFor(data, user.id, sessionQuiz as any, (q) => [q.id]);
   const stepSaved = (t: string) => done.includes(stepSeenId(s.id, t));
   const allWordsStudied = words.length > 0 && words.every((w) => wordDone(w.word));
+  const levelTitle = data.levels.find((l) => l.id === s.levelId)?.title;
+  const lab = labForLevel(levelTitle);
+  const levelSessions = data.sessions.filter((x: any) => x.levelId === s.levelId).sort((a: any, b: any) => a.order - b.order);
+  const labParts = lab ? labPartsForSession(levelSessions.findIndex((x: any) => x.id === s.id), levelSessions.length) : [];
   const tabs = [
     { id: 'overview', label: 'Overview', done: seen.includes('overview') || stepSaved('overview') },
     { id: 'vocabulary', label: `Words${words.length ? ` (${words.length})` : ''}`, done: allWordsStudied },
     { id: 'grammar', label: 'Grammar', done: grammarAll.length > 0 && grammarTaken },
+    ...(lab && labParts.length ? [{ id: 'pronunciation', label: 'Pronunciation', done: seen.includes('pronunciation') || stepSaved('pronunciation') }] : []),
     { id: 'practice', label: 'Practice', done: seen.includes('practice') || stepSaved('practice') },
     { id: 'quiz', label: `Quiz (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: sessionQuizTaken },
   ];
@@ -289,6 +296,7 @@ export function SessionPage({ sessionId }: any) {
           {gRes && <div className="result-good" style={{ marginTop: '.6rem' }}>Grammar score: {gRes.score} / {gRes.max}</div>}
         </Card>}
       </>}
+      {tab === 'pronunciation' && lab && <SessionPronunciation lab={lab} parts={labParts} locked={locked} onYouGlish={(word) => openYouglish(word)} />}
       {tab === 'practice' && <div className="stack ltr-scope" dir="ltr">
         <Card className="activity-card">
           <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{talk.length} questions</Badge>} />

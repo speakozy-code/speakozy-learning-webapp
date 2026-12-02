@@ -1,7 +1,7 @@
 import {
   Home, Map, FolderOpen, BookOpen, ListChecks, User,
   LayoutDashboard, Users, Layers, FileText, PenLine, Inbox, Award, Settings,
-  Headphones, AudioLines, Gift, MessageSquareHeart, Mic2, Gamepad2, Library, Brain, ClipboardCheck, BellRing,
+  Headphones, Gift, MessageSquareHeart, Mic2, Gamepad2, Library, Brain, ClipboardCheck, BellRing,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { tr } from '../../lib/i18n';
@@ -19,7 +19,6 @@ export const studentNav: NavItem[] = [
   { path: '/yalla-netkellem', label: 'يلا نتكلم', ic: Mic2 },
   { path: '/tasks', label: 'التاسكات اليومية', ic: ListChecks },
   { path: '/shadowing', label: 'الشادوينج', ic: Headphones },
-  { path: '/pronunciation', label: 'معمل النطق', ic: AudioLines },
   { path: '/play', label: 'العب واتعلم', ic: Gamepad2 },
   { path: '/resources', label: 'المصادر', ic: Library },
   { path: '/trial', label: 'تجربة مجانية', ic: Gift },
@@ -51,7 +50,7 @@ const SHORT_LABELS: Record<string, string> = {
   'خريطة المستويات': 'المستويات', 'تجربة مجانية': 'تجربة', 'آراء طلابنا': 'آراء',
   'المستويات والجلسات': 'المستويات', 'استوديو الجرامر': 'الجرامر', 'تعديل السيشنات': 'السيشنات',
   'مراجعة النتائج': 'المراجعة', 'التاسكات والإشعارات': 'التاسكات', 'التاسكات اليومية': 'التاسكات',
-  'يلا نتكلم': 'نتكلم', 'العب واتعلم': 'العب', 'معمل النطق': 'النطق',
+  'يلا نتكلم': 'نتكلم', 'العب واتعلم': 'العب',
 };
 export const shortLabel = (label: string) => tr(SHORT_LABELS[label] || label.split(' ')[0]);
 

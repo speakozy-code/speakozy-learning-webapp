@@ -273,3 +273,20 @@ export function labForLevel(levelTitle?: string): PronunciationLab | undefined {
   const key = String(levelTitle ?? '').toLowerCase().replace(/\s+/g, '');
   return PRONUNCIATION_LABS.find((lab) => lab.level.toLowerCase().replace(/\s+/g, '') === key);
 }
+
+/** One piece of a level's lab, shown inside one session's "Pronunciation" tab. */
+export type LabPart = { kind: 'rule'; rule: number } | { kind: 'read' } | { kind: 'discuss' } | { kind: 'homework' };
+const LAB_PARTS: LabPart[] = [
+  { kind: 'rule', rule: 0 }, { kind: 'rule', rule: 1 }, { kind: 'rule', rule: 2 }, { kind: 'rule', rule: 3 },
+  { kind: 'read' }, { kind: 'discuss' }, { kind: 'homework' },
+];
+
+/** Splits the level's lab across its sessions in order: the 4 rules first, then read aloud, discussion and homework.
+ *  `index` is the session's 0-based position in the level, `total` the number of sessions in the level. */
+export function labPartsForSession(index: number, total: number): LabPart[] {
+  if (total < 1 || index < 0 || index >= total) return [];
+  const n = LAB_PARTS.length;
+  const start = Math.floor((index * n) / total);
+  const end = Math.max(start + 1, Math.floor(((index + 1) * n) / total));
+  return LAB_PARTS.slice(Math.min(start, n - 1), Math.min(end, n));
+}
