@@ -12,8 +12,10 @@ function speak(text: string) {
 }
 
 /** The "المجموعات" tab of the dictionary: ready-made lists to study and save. */
-export function CollectionsPanel({ subscribed, isSaved, onSave }: {
+export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
   subscribed: boolean;
+  /** opens the YouGlish player inside the page for this word or phrase */
+  onYouGlish: (term: string) => void;
   isSaved: (word: string) => boolean;
   onSave: (item: { word: string; meaning: string; example: string }) => void;
 }) {
@@ -67,9 +69,10 @@ export function CollectionsPanel({ subscribed, isSaved, onSave }: {
       {shown.map(({ item, index }) => {
         const [term, arabic, example, lv, extra] = item;
         const locked = !subscribed && index >= FREE_COLLECTION_ITEMS;
-        if (locked) return <button key={index} type="button" className="collection-item collection-item--locked" onClick={() => setUpsell(true)}>
-          <Lock size={16} aria-hidden="true" /><span className="en" dir="ltr">{term}</span>
-        </button>;
+        if (locked) return <div key={index} className="collection-item collection-item--locked">
+          <button type="button" className="collection-item__lockbtn" onClick={() => setUpsell(true)}><Lock size={16} aria-hidden="true" /><span className="en" dir="ltr">{term}</span></button>
+          <button type="button" className="yg-btn en" onClick={() => onYouGlish(term)}>YouGlish</button>
+        </div>;
         const saved = isSaved(term);
         return <Card key={index} className="collection-item">
           <div className="row between" style={{ alignItems: 'flex-start', gap: '.6rem' }}>
@@ -82,6 +85,7 @@ export function CollectionsPanel({ subscribed, isSaved, onSave }: {
             </div>
             <div className="row" style={{ gap: '.3rem', flex: '0 0 auto' }}>
               <button type="button" className="icon-btn" aria-label={tr('استماع')} onClick={() => speak(example || term)}><Volume2 size={18} /></button>
+              <button type="button" className="yg-btn en" onClick={() => onYouGlish(term)}>YouGlish</button>
               <Button size="sm" variant={saved ? 'ghost' : 'primary'} onClick={() => onSave({ word: term, meaning: arabic, example })}>{saved ? <><Check size={14} /> {tr('محفوظة')}</> : <><Plus size={14} /> {tr('احفظها')}</>}</Button>
             </div>
           </div>

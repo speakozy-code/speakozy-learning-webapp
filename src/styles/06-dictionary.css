@@ -32,3 +32,6 @@
 .collection-item__ar{margin:.5rem 0 0;line-height:1.8}
 .collection-item__ex{margin:.35rem 0 0;font-style:italic;opacity:.85}
 .collection-item--locked{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border:1px dashed var(--line);border-radius:14px;background:transparent;font:inherit;color:inherit;opacity:.7;cursor:pointer}
+.collection-item--locked{justify-content:space-between}
+.collection-item__lockbtn{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0}
+.collection-item .yg-btn{min-height:36px}

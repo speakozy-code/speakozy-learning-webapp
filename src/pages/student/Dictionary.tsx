@@ -133,7 +133,7 @@ export function DictionaryPage() {
       <button type="button" role="tab" aria-selected={tab === 'search'} className={tab === 'search' ? 'on' : ''} onClick={() => setTab('search')}>{tr('بحث في القاموس')}</button>
       <button type="button" role="tab" aria-selected={tab === 'collections'} className={tab === 'collections' ? 'on' : ''} onClick={() => setTab('collections')}>{tr('المجموعات')}</button>
     </div>
-    {tab === 'collections' && <CollectionsPanel subscribed={isSubscribed(user)} isSaved={isSaved} onSave={(item) => toggle({ word: item.word, meaning: item.meaning, arabic: item.meaning, examples: item.example ? [item.example] : [], type: 'phrase', source: 'manual' })} />}
+    {tab === 'collections' && <CollectionsPanel subscribed={isSubscribed(user)} isSaved={isSaved} onSave={(item) => toggle({ word: item.word, meaning: item.meaning, arabic: item.meaning, examples: item.example ? [item.example] : [], type: 'phrase', source: 'manual' })} onYouGlish={(term) => setYg({ word: term, accent: 'us' })} />}
     {tab === 'search' && <>
     <Card className="search-hero">
       <div className="row"><span style={{ fontSize: '1.4rem' }}>🔎</span><input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && q.trim()) { if (isArabicText(q) && arCands[0]) showWord(arCands[0]); else showWord(q); } }} placeholder={tr('اكتب أي كلمة بالإنجليزي أو العربي... مثال: serendipity')} aria-label={tr('دوّر في الديكشنري')} /></div>
