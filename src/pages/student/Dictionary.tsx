@@ -11,6 +11,8 @@ import { Volume2 } from 'lucide-react';
 
 import { phon, easyExamples } from './wordHelpers';
 import { tr } from '../../lib/i18n';
+import { CollectionsPanel } from './Collections';
+import { isSubscribed } from '../../lib/subscription';
 
 export function DictionaryPage() {
   const { user, data, put, remove } = useApp();
@@ -22,6 +24,7 @@ export function DictionaryPage() {
   const [globalTick, setGlobalTick] = useState(0);
   const [arCands, setArCands] = useState<string[]>([]);
   const [yg, setYg] = useState<{ word: string; accent: string } | null>(null);
+  const [tab, setTab] = useState<'search' | 'collections'>('search');
   if (!user) return null;
 
   const all = data.dictionary;
@@ -126,6 +129,12 @@ export function DictionaryPage() {
     <PageTour id="dictionary" />
     <div><h1>{tr('الديكشنري')}</h1><p className="muted">{tr('تقدر تحفظ أي كلمة، أو تسمعها من المتحدثين الأصليين على YouGlish. الديكشنري فيه آلاف الكلمات الجاهزة، ولو مش موجودة بنجيب معناها من المصدر العالمي.')}</p></div>
 
+    <div className="dict-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected={tab === 'search'} className={tab === 'search' ? 'on' : ''} onClick={() => setTab('search')}>{tr('بحث في القاموس')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'collections'} className={tab === 'collections' ? 'on' : ''} onClick={() => setTab('collections')}>{tr('المجموعات')}</button>
+    </div>
+    {tab === 'collections' && <CollectionsPanel subscribed={isSubscribed(user)} isSaved={isSaved} onSave={(item) => toggle({ word: item.word, meaning: item.meaning, arabic: item.meaning, examples: item.example ? [item.example] : [], type: 'phrase', source: 'manual' })} />}
+    {tab === 'search' && <>
     <Card className="search-hero">
       <div className="row"><span style={{ fontSize: '1.4rem' }}>🔎</span><input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && q.trim()) { if (isArabicText(q) && arCands[0]) showWord(arCands[0]); else showWord(q); } }} placeholder={tr('اكتب أي كلمة بالإنجليزي أو العربي... مثال: serendipity')} aria-label={tr('دوّر في الديكشنري')} /></div>
       {suggestions.length > 0 && <div className="dict-suggest">{suggestions.map((d) => <button key={d.id} type="button" className="dict-suggest-item en" dir="ltr" onClick={() => { setQ(d.word); showWord(d.word); }}>{d.word}</button>)}</div>}
@@ -168,6 +177,8 @@ export function DictionaryPage() {
         <div className="row"><Badge>{d.type}</Badge><button className="icon-btn" onClick={() => pronounce(d)}><Volume2 size={16} /></button><Button size="sm" variant={isSaved(d.word) ? 'ghost' : 'primary'} onClick={() => toggle(d)}>{isSaved(d.word) ? '✓' : tr('حفظ')}</Button></div>
       </div>)}</div> : <Empty icon="🔍" title={tr('مفيش نتايج محلية')} hint={tr('هنجرّب المصدر العالمي تلقائيًا، أو تقدر تضيف الكلمة بنفسك.')} />}
     </Card>}
+
+    </>}
 
     <Modal open={!!detail} title={tr('كارت الكلمة')} onClose={() => setDetail(null)}>
       {detail && <div className="stack">
