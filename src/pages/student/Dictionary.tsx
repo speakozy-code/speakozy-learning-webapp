@@ -5,6 +5,7 @@ import { Card, Button, Badge, SectionTitle, Empty, Field, Modal } from '../../co
 import { today } from '../../lib/domain';
 import { go } from '../../App';
 import { lookupWord, allCached, isArabicText, normAr, arabicToEnglish, type LookupEntry } from '../../lib/dictionaryProvider';
+import { fetchWordInfo, translateText, looksLikeSentence, type WordInfo, type TextTranslation } from '../../lib/dictionaryAi';
 import { YOUGLISH_ACCENTS } from '../../lib/youglish';
 import { YouGlishDock } from '../../components/YouGlishDock';
 import { Volume2 } from 'lucide-react';
@@ -25,6 +26,10 @@ export function DictionaryPage() {
   const [arCands, setArCands] = useState<string[]>([]);
   const [yg, setYg] = useState<{ word: string; accent: string } | null>(null);
   const [tab, setTab] = useState<'search' | 'collections'>('search');
+  const [info, setInfo] = useState<WordInfo | null | undefined>(undefined); // undefined = still loading
+  const [ghInfo, setGhInfo] = useState<WordInfo | null>(null);
+  const [moreEx, setMoreEx] = useState(false);
+  const [sentence, setSentence] = useState<TextTranslation | null>(null);
   if (!user) return null;
 
   const all = data.dictionary;
@@ -51,8 +56,12 @@ export function DictionaryPage() {
   useEffect(() => {
     let alive = true;
     const term = q.trim();
-    setGlobalHit(null); setArCands([]);
+    setGlobalHit(null); setArCands([]); setSentence(null);
     if (term.length < 2) return;
+    if (looksLikeSentence(term)) {
+      const t = setTimeout(async () => { const r = await translateText(term); if (alive) setSentence(r); }, 900);
+      return () => { alive = false; clearTimeout(t); };
+    }
     if (isArabicText(term)) {
       const t = setTimeout(async () => { const c = await arabicToEnglish(term); if (alive) setArCands(c); }, 350);
       return () => { alive = false; clearTimeout(t); };
@@ -64,9 +73,31 @@ export function DictionaryPage() {
     return () => { alive = false; clearTimeout(timer); };
   }, [q, globalTick]);
 
+  // every word card gets real examples (with Arabic) and a natural Arabic meaning, produced once per word and cached
+  useEffect(() => {
+    let alive = true;
+    setInfo(undefined); setMoreEx(false);
+    if (detail) fetchWordInfo(detail.word).then((r) => { if (alive) setInfo(r); });
+    return () => { alive = false; };
+  }, [detail?.word]);
+  useEffect(() => {
+    let alive = true;
+    setGhInfo(null);
+    if (globalHit) fetchWordInfo(globalHit.word).then((r) => { if (alive) setGhInfo(r); });
+    return () => { alive = false; };
+  }, [globalHit?.word]);
+  const arMeaning = detail ? (detail.source === 'global' || !detail.arabic ? (info?.arabic || detail.arabic) : detail.arabic) : '';
+  const exampleList = (() => {
+    if (!detail) return [] as { en: string; ar: string }[];
+    const own = easyExamples(detail).map((en) => ({ en, ar: '' }));
+    const seenEx = new Set(own.map((e) => e.en.toLowerCase()));
+    return [...own, ...(info?.examples || []).filter((e) => !seenEx.has(e.en.toLowerCase()))];
+  })();
+
   function isSaved(word: string) { return saved.some((w) => w.word.toLowerCase() === word.toLowerCase()); }
 
   async function showWord(word: string) {
+    if (looksLikeSentence(word)) return; // a sentence is translated below, not looked up
     if (isArabicText(word)) {
       // an Arabic query never goes to the English dictionary as-is: translate it, then open the best English word
       setDetail(null); setLooking(true);
@@ -136,7 +167,7 @@ export function DictionaryPage() {
     {tab === 'collections' && <CollectionsPanel subscribed={isSubscribed(user)} isSaved={isSaved} onSave={(item) => toggle({ word: item.word, meaning: item.meaning, arabic: item.meaning, examples: item.example ? [item.example] : [], type: 'phrase', source: 'manual' })} onYouGlish={(term) => setYg({ word: term, accent: 'us' })} />}
     {tab === 'search' && <>
     <Card className="search-hero">
-      <div className="row"><span style={{ fontSize: '1.4rem' }}>🔎</span><input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && q.trim()) { if (isArabicText(q) && arCands[0]) showWord(arCands[0]); else showWord(q); } }} placeholder={tr('اكتب أي كلمة بالإنجليزي أو العربي... مثال: serendipity')} aria-label={tr('دوّر في الديكشنري')} /></div>
+      <div className="row"><span style={{ fontSize: '1.4rem' }}>🔎</span><input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && q.trim() && !looksLikeSentence(q)) { if (isArabicText(q) && arCands[0]) showWord(arCands[0]); else showWord(q); } }} placeholder={tr('اكتب أي كلمة بالإنجليزي أو العربي... مثال: serendipity')} aria-label={tr('دوّر في الديكشنري')} /></div>
       {suggestions.length > 0 && <div className="dict-suggest">{suggestions.map((d) => <button key={d.id} type="button" className="dict-suggest-item en" dir="ltr" onClick={() => { setQ(d.word); showWord(d.word); }}>{d.word}</button>)}</div>}
       <div className="row" style={{ marginTop: '.7rem', justifyContent: 'flex-end' }}>
         <div className="row"><Button size="sm" variant="ghost" onClick={() => setManual(isArabicText(q) ? { word: '', meaning: q.trim(), type: 'noun', examples: '' } : { word: q.trim(), meaning: '', type: 'noun', examples: '' })}>{tr('+ ضيف كلمة')}</Button><Button size="sm" onClick={() => q.trim() && showWord(q)} disabled={!q.trim() || looking}>{looking ? tr('بندوّر...') : tr('دوّر عالميًا')}</Button></div>
@@ -148,10 +179,20 @@ export function DictionaryPage() {
         <small className="muted">{tr('معناها بالإنجليزي')}</small>
         <div className="row" style={{ flexWrap: 'wrap', marginTop: '.4rem' }}>{arCands.map((w) => <button key={w} type="button" className="word-chip en" dir="ltr" onClick={() => showWord(w)}>{w}</button>)}</div>
       </div>}
+      {looksLikeSentence(q) && <div className="global-hit">
+        <small className="muted">{tr('الترجمة')}</small>
+        {sentence ? <>
+          <div style={{ marginTop: '.3rem', fontSize: '1.1rem' }} className={sentence.direction === 'ar-en' ? 'en' : ''} dir={sentence.direction === 'ar-en' ? 'ltr' : 'rtl'}>{sentence.translation}</div>
+          {sentence.alternatives.length > 0 && <div className="muted" style={{ marginTop: '.4rem', fontSize: '.85rem' }}>{tr('طرق تانية تقولها')}: {sentence.alternatives.map((a, i) => <div key={i} className={sentence.direction === 'ar-en' ? 'en' : ''} dir={sentence.direction === 'ar-en' ? 'ltr' : 'rtl'}>• {a}</div>)}</div>}
+          <div className="row" style={{ marginTop: '.5rem' }}><Button size="sm" variant="ghost" onClick={() => speak(sentence.direction === 'ar-en' ? sentence.translation : q.trim())}><Volume2 size={14} /> {tr('استماع')}</Button></div>
+        </> : <div className="muted" style={{ marginTop: '.3rem' }}>{tr('بنترجم الجملة…')}</div>}
+      </div>}
       {globalHit && <div className="global-hit">
         <div className="row between"><div><small className="muted">{tr('الديكشنري العالمي')}</small>
           <div className="row"><strong className="en" style={{ fontSize: '1.1rem' }}>{globalHit.word}</strong><Badge tone="blue">{globalHit.type}</Badge>{globalHit.phonetic && <span className="en muted" dir="ltr">{phon(globalHit.phonetic)}</span>}</div>
           <div className="en" dir="ltr">{globalHit.meaning}</div>
+          {(ghInfo?.arabic || globalHit.arabic) && <div dir="rtl" style={{ marginTop: '.2rem' }}>{ghInfo?.arabic || globalHit.arabic}</div>}
+          {ghInfo?.examples?.[0] && <div style={{ marginTop: '.3rem' }}><div className="en" dir="ltr" style={{ textAlign: 'left' }}>“{ghInfo.examples[0].en}”</div><div className="muted" dir="rtl" style={{ fontSize: '.85rem' }}>{ghInfo.examples[0].ar}</div></div>}
           {!!(globalHit.synonyms || []).length && <div className="row" style={{ marginTop: '.4rem' }}>{globalHit.synonyms!.slice(0, 6).map((x) => <span key={x} className="word-chip en">{x}</span>)}</div>}
         </div>
           <div className="row">
@@ -185,9 +226,17 @@ export function DictionaryPage() {
         <div className="between"><div><h2 dir="ltr" className="en" style={{ fontSize: '1.9rem' }}>{detail.word}</h2>
           <div className="row"><Badge tone="green">{detail.type}</Badge>{detail.phonetic && <span className="muted" dir="ltr">{phon(detail.phonetic)}</span>}<Badge tone={detail.source === 'global' ? 'blue' : 'muted'}>{detail.source === 'global' ? tr('الديكشنري العالمي') : detail.source === 'manual' ? tr('إضافة يدوية') : tr('من المنهج')}</Badge></div></div>
           <Button variant="ghost" onClick={() => pronounce(detail)}><Volume2 size={16} /> {tr('اسمع النطق')}</Button></div>
-        {detail.arabic && <div className="section-card"><h3>{tr('المعنى بالعربي')}</h3><p dir="rtl" style={{ fontSize: '1.15rem', margin: 0 }}>{detail.arabic}</p></div>}
+        {arMeaning && <div className="section-card"><h3>{tr('المعنى بالعربي')}</h3><p dir="rtl" style={{ fontSize: '1.15rem', margin: 0 }}>{arMeaning}</p></div>}
         <div className="section-card"><h3>{tr('التعريف')}</h3><p className="en" dir="ltr" style={{ margin: 0 }}>{detail.definitions?.[0] || detail.meaning}</p></div>
-        <div className="section-card"><h3>{tr('مثالين')}</h3>{easyExamples(detail).length ? easyExamples(detail).map((ex, i) => <div key={i} className="en" dir="ltr" style={{ textAlign: 'left', lineHeight: 1.9 }}>• {ex}</div>) : <p className="muted">{tr('مفيش أمثلة متاحة.')}</p>}</div>
+        <div className="section-card"><h3>{tr('أمثلة')}</h3>
+          {(moreEx ? exampleList : exampleList.slice(0, 3)).map((ex, i) => <div key={i} style={{ marginBottom: '.5rem' }}>
+            <div className="en" dir="ltr" style={{ textAlign: 'left', lineHeight: 1.8 }}>• {ex.en}</div>
+            {ex.ar && <div className="muted" dir="rtl" style={{ fontSize: '.9rem' }}>{ex.ar}</div>}
+          </div>)}
+          {info === undefined && !exampleList.length && <p className="muted">{tr('بنجيب الأمثلة…')}</p>}
+          {info !== undefined && !exampleList.length && <p className="muted">{tr('مفيش أمثلة متاحة.')}</p>}
+          {!moreEx && exampleList.length > 3 && <Button size="sm" variant="ghost" onClick={() => setMoreEx(true)}>{tr('شوف أمثلة أكتر')} ({exampleList.length - 3})</Button>}
+        </div>
         {detail.phonetic && <div className="section-card"><h3>{tr('النطق المكتوب')}</h3><p className="en" dir="ltr">{phon(detail.phonetic)}</p></div>}
         <div className="section-card"><h3>{tr('اسمعها في الاستخدام')}</h3>
           <div className="youglish-btns">{YOUGLISH_ACCENTS.map((a) => <button key={a.code} type="button" className="yg-btn en" onClick={() => setYg({ word: detail.word, accent: a.code })}>{a.label}</button>)}</div>
