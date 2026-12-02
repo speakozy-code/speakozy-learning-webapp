@@ -1,6 +1,6 @@
 // Pronunciation Labs: 12 complete labs, valid practice answers, and every level title in the curriculum finds its lab.
 import assert from 'node:assert/strict';
-import { PRONUNCIATION_LABS, labForLevel, labPartsForSession } from '../src/lib/pronunciationLabs.ts';
+import { PRONUNCIATION_LABS, labForLevel, labPartsForSession, LAB_ARABIC } from '../src/lib/pronunciationLabs.ts';
 assert.equal(PRONUNCIATION_LABS.length, 12, '12 labs');
 for (const lab of PRONUNCIATION_LABS) {
   assert.equal(lab.rules.length, 4, `lab ${lab.n} has 4 rules`);
@@ -24,4 +24,9 @@ assert.deepEqual(labPartsForSession(0, 7).map(key), ['rule0']);
 assert.deepEqual(labPartsForSession(6, 7).map(key), ['homework']);
 assert.deepEqual(labPartsForSession(5, 6).map(key), ['discuss', 'homework']);
 assert.deepEqual(labPartsForSession(9, 7), [], 'out of range');
+for (const lab of PRONUNCIATION_LABS) {
+  const ar = LAB_ARABIC[lab.n];
+  assert.ok(ar && ar.intro && ar.rules.length === lab.rules.length, `lab ${lab.n} has an Arabic intro and one Arabic explanation per rule`);
+  for (const [idea, trick] of ar.rules) assert.ok(/[\u0600-\u06FF]/.test(idea) && /[\u0600-\u06FF]/.test(trick), `lab ${lab.n} Arabic text is Arabic`);
+}
 console.log('pronunciation lab checks passed');

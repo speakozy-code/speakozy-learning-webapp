@@ -62,3 +62,32 @@
 .lab-read:last-child{border-bottom:0}
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
 .lab-homework{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+/* Pronunciation lab inside the session: full-width blocks, Arabic explanation first */
+.lab-en{display:block;direction:ltr;text-align:left}
+.lab-title{display:block;margin:.5rem 0 .3rem;font-size:1.5rem}
+.lab-ar-intro{margin:.2rem 0 .6rem;line-height:1.9;text-align:right}
+.lab-map{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700}
+.lab-chip{padding:2px 10px;border-radius:999px;background:rgba(18,206,144,.14);color:var(--green)}
+.lab-rule-head{display:flex;align-items:center;gap:.8rem;text-align:left}
+.lab-num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--green);color:#fff;font-size:1.4rem;font-weight:800;line-height:1}
+.lab-num small{font-size:.72rem;color:#fff;opacity:.85}
+.lab-rule-title{display:block;font-size:1.25rem}
+.lab-rule .lab-sounds{display:inline-block;margin-top:.15rem;padding:1px 8px;border-radius:8px;background:rgba(0,0,0,.05)}
+.lab-ar{margin-top:.9rem;padding:.9rem 1rem;border-radius:14px;background:rgba(18,206,144,.08);border:1px solid rgba(18,206,144,.25);text-align:right;line-height:1.95}
+.lab-ar h4{margin:0 0 .3rem;font-size:1rem;color:var(--green)}
+.lab-ar p{margin:0;font-size:1.02rem}
+.lab-ar-tip{margin-top:.6rem;padding:.55rem .8rem;border-radius:10px;background:#fdf1d8;color:#5c3d03}
+.lab-sub small{font-size:.8rem;font-weight:600;opacity:.6;margin-inline-start:.3rem}
+.lab-items{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lab-item{padding:.6rem .7rem;text-align:left}
+.lab-play{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(18,206,144,.14);color:var(--green);cursor:pointer}
+.lab-play:active{transform:scale(.94)}
+.lab-word{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.lab-word strong{font-size:1.08rem}
+.lab-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.lab-word .lab-label{margin-inline-start:0}
+.lab-more{margin-top:.9rem;border-top:1px dashed var(--line);padding-top:.6rem}
+.lab-more summary{cursor:pointer;font-weight:700;opacity:.8}
+.lab-quiz{padding-left:1.2rem;padding-right:0}
+.lab-points{padding-left:1.2rem;padding-right:0}
+.lab-read span{flex:1}
