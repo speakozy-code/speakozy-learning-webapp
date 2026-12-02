@@ -1,0 +1,526 @@
+# slang | meaning | example | level
+awesome | جامد جدًا | That concert was awesome! | A2
+cool | حلو / تمام | Cool, see you at 8. | A2
+dude | يا صاحبي | Dude, where's my phone? | B1
+bro | يا أخويا / يا صاحبي | Thanks, bro! | B1
+guys | يا جماعة (للكل) | Hey guys, what's up? | A2
+gonna | going to | I'm gonna call you later. | A2
+wanna | want to | Do you wanna come? | A2
+gotta | have got to / لازم | I gotta go. | B1
+kinda | نوعًا ما | It's kinda cold. | B1
+sorta | نوعًا ما | I sorta like it. | B1
+lemme | let me | Lemme see. | B1
+dunno | معرفش | I dunno. | B1
+y'know | انت عارف | It's hard, y'know? | B1
+yeah | أيوه | Yeah, sure. | A1
+nope | لأ | Nope, not today. | A2
+yep | أيوه | Yep, that's right. | A2
+hey | أهلًا | Hey! How are you? | A1
+what's up | إيه الأخبار | What's up, man? | A2
+sup | إيه الأخبار (أقصر) | Sup? | B1
+my bad | غلطتي | My bad, I forgot. | B1
+no worries | ولا يهمك | No worries, mate. | A2
+chill | هادي / مرتاح / اهدى | Chill, it's fine. He's a chill guy. | B1
+chill out | اهدى | Chill out! | B1
+hang out | يقضي وقت | Let's hang out tomorrow. | A2
+buddy | صاحب | He's my buddy. | B1
+mate | صاحب (بريطاني) | Cheers, mate! | B1
+pal | صاحب | Hi, pal! | B1
+bestie | أعز صاحب | She's my bestie. | B1
+BFF | أعز صاحب للأبد | We're BFFs. | B1
+squad | الشلة | Me and the squad. | B2
+crew | الشلة | My crew is coming. | B2
+fam | العيلة / الشلة | Love you, fam! | B2
+legit | بجد / حقيقي | That's legit amazing. | B2
+for real | بجد | For real? | B1
+no cap | من غير كدب | No cap, it's the best burger. | B2
+cap | كدب | That's cap! | B2
+lit | جامد / مولّعة | The party was lit! | B2
+fire | جامد جدًا | This song is fire! | B2
+dope | جامد | That's a dope jacket. | B2
+sick | جامد (عكس المعنى) | That trick was sick! | B2
+epic | أسطوري | That was an epic game. | B1
+lame | بايخ / ممل | That joke was lame. | B1
+basic | عادي جدًا / تقليدي | That's so basic. | B2
+extra | مبالغ فيه | She's so extra. | B2
+salty | متضايق / حمقان | Why are you so salty? | B2
+shady | مش مريح / مشبوه | That guy is shady. | B2
+sketchy | مش مضمون / يقلق | This website looks sketchy. | B2
+sus | مشكوك فيه | That's kinda sus. | B2
+vibe | الجو / الإحساس | I love the vibe here. | B1
+vibes | أجواء | Good vibes only. | B1
+vibing | مستمتع بالجو | We're just vibing. | B2
+mood | حالتي بالظبط | "I want to sleep all day." "Mood." | B2
+same | وأنا كمان | "I'm tired." "Same." | B1
+bet | ماشي / اتفقنا | "See you at 5?" "Bet." | B2
+slay | عمل حاجة جامدة | You slayed that presentation! | B2
+lowkey | بشويش / شوية | I'm lowkey hungry. | B2
+highkey | جدًا / بوضوح | I highkey love this song. | B2
+GOAT | الأعظم على مر التاريخ | Messi is the GOAT. | B2
+savage | قاسي بس جامد | That reply was savage. | B2
+ghost | يختفي ومايردش | He ghosted me after the date. | B2
+flex | يتباهى | He's always flexing his car. | B2
+spill the tea | قول الفضايح / الأخبار | Come on, spill the tea! | B2
+tea | الأخبار / الفضايح | What's the tea? | B2
+shook | مصدوم | I'm shook! | B2
+stan | معجب مهووس | I stan this band. | C1
+bae | حبيبي/حبيبتي | Dinner with bae. | B2
+crush | معجب بحد | I have a crush on him. | B1
+FOMO | الخوف إن حاجة تفوتك | I have FOMO. | B2
+YOLO | الحياة مرة | YOLO, let's do it! | B2
+OMG | يا نهار! | OMG, really? | A2
+LOL | بموت من الضحك | That's so funny lol. | A2
+BRB | راجع حالًا | BRB, getting coffee. | B1
+BTW | على فكرة | BTW, I'm late. | B1
+IDK | معرفش | IDK what to do. | B1
+TBH | بصراحة | TBH, I didn't like it. | B1
+IMO | في رأيي | IMO, it's too expensive. | B1
+ASAP | في أسرع وقت | Call me ASAP. | B1
+FYI | للعلم | FYI, the meeting moved. | B1
+NGL | مش هكدب عليك | NGL, that was hard. | B2
+IRL | في الحقيقة (مش أونلاين) | We met IRL. | B2
+DM | رسالة خاصة | Send me a DM. | B1
+selfie | سيلفي | Let's take a selfie. | A2
+binge | يتفرج/ياكل كتير ورا بعض | I binged the whole series. | B1
+hangry | متعصب من الجوع | Feed me, I'm hangry. | B2
+broke | مفلس | I'm broke till payday. | B1
+bucks | دولارات | It costs 20 bucks. | B1
+cash | كاش | I only have cash. | A2
+dough | فلوس | He's got a lot of dough. | C1
+grand | ألف (دولار/جنيه) | It cost five grand. | B2
+rip-off | نصب في السعر | 50 pounds for tea? What a rip-off! | B2
+a steal | لقطة | At that price, it's a steal. | B2
+pricey | غالي | This place is pricey. | B1
+cheap | رخيص / بخيل | Don't be so cheap! | A2
+stingy | بخيل | He's really stingy. | B2
+loaded | غني جدًا | His family is loaded. | B2
+hit the hay | يروح ينام | Time to hit the hay. | B2
+crash | ينام فجأة من التعب / يبات | Can I crash at your place? | B2
+wiped out | مهدود | I'm wiped out. | B2
+beat | تعبان جدًا | I'm beat. | B2
+pumped | متحمس جدًا | I'm so pumped for the match! | B2
+stoked | فرحان جدًا | I'm stoked about the trip. | B2
+psyched | متحمس | I'm psyched! | B2
+bummed | زعلان / محبط | I'm bummed I missed it. | B2
+gutted | مقهور (بريطاني) | I was gutted when we lost. | B2
+freaked out | متخض جدًا | I was freaked out. | B2
+creepy | مرعب / يقلق | That house is creepy. | B1
+weirdo | واحد غريب | He's a bit of a weirdo. | B2
+nerd | دحيح / مهووس بحاجة | I'm a total book nerd. | B1
+geek | مهووس تكنولوجيا | He's a computer geek. | B1
+couch potato | كسول قدام التلفزيون | Don't be a couch potato. | B2
+party animal | بيحب الحفلات | He's a real party animal. | B2
+know-it-all | فاكر نفسه بيعرف كل حاجة | Don't be a know-it-all. | B2
+show-off | بيحب يتفشخر | He's such a show-off. | B2
+drama queen | بيكبّر الأمور | Stop being a drama queen. | B2
+wannabe | بيحاول يبقى زي حد | He's a rapper wannabe. | C1
+newbie | جديد / مبتدئ | I'm a newbie here. | B1
+noob | مبتدئ (ألعاب) | Don't be a noob. | B2
+pro | محترف | He's a pro at this. | A2
+rookie | جديد / مبتدئ | Rookie mistake! | B2
+boss | تحفة / جامد | You handled that like a boss. | B2
+ride | عربية | Nice ride! | B2
+wheels | عربية | Got some new wheels. | C1
+crib | البيت | Come to my crib. | C1
+pad | شقة | Nice pad! | C1
+grub | أكل | Let's get some grub. | C1
+munchies | جوع فجأة لحاجات خفيفة | I've got the munchies. | C1
+junk food | أكل مش صحي | Too much junk food. | A2
+bite | لقمة | Let's grab a bite. | B1
+yummy | طعمه حلو | This is yummy! | A2
+gross | مقرف | Ew, gross! | A2
+ew | يع | Ew! | A2
+yikes | يا خبر! | Yikes, that's bad. | B1
+oops | أوبس | Oops, sorry! | A2
+whoa | واو / استنى | Whoa, slow down! | A2
+wow | واو | Wow, beautiful! | A1
+meh | يعني / مش فارقة | "Did you like it?" "Meh." | B1
+ugh | أوف! | Ugh, Monday again. | A2
+duh | طبعًا يعني! | "Is it hot?" "Duh!" | B1
+whatever | أي حاجة / مش فارقة | Whatever, I don't care. | A2
+totally | تمامًا | Totally! | A2
+literally | حرفيًا (للمبالغة) | I literally died laughing. | B1
+seriously | بجد | Seriously? | A2
+super | جدًا | It's super easy. | A2
+hella | جدًا (أمريكي) | It's hella cold. | C1
+mad | جدًا (نيويورك) / متعصب | That's mad expensive. | C1
+dead | ميت من الضحك | I just saw your video — I'm dead! | B2
+I can't even | مش قادر (من الضحك/الصدمة) | I can't even right now. | B2
+deal with it | اتعامل بقى | Deal with it. | B1
+get a life | شوف لك حاجة تعملها | Get a life! | B2
+get real | خليك واقعي | Oh, get real! | B2
+cut it out | بطّل | Cut it out! | B2
+knock it off | بطّل | Knock it off! | B2
+zip it | اسكت | Zip it! | B2
+beat it | امشي | Beat it! | B2
+bail | يمشي / يكنسل | Sorry, I have to bail. | C1
+flake | يكنسل في آخر لحظة | Don't flake on me. | C1
+flaky | مش بيلتزم | He's so flaky. | C1
+bounce | يمشي | Let's bounce. | C1
+dip | يمشي بسرعة | I gotta dip. | C1
+hit me up | كلمني | Hit me up later. | B2
+text me | ابعتلي رسالة | Text me when you arrive. | A2
+catch you later | أشوفك بعدين | Catch you later! | B1
+later | سلام | Later! | B1
+peace out | سلام | Peace out! | B2
+cheers | شكرًا / سلام (بريطاني) | Cheers! | B1
+ta | شكرًا (بريطاني) | Ta, love. | C1
+blimey | يا نهار (بريطاني) | Blimey, it's late! | C1
+bloody | جدًا (بريطاني، شتيمة خفيفة) | It's bloody cold. | C1
+knackered | مهدود (بريطاني) | I'm knackered. | C1
+gobsmacked | مذهول (بريطاني) | I was gobsmacked. | C1
+cheeky | قليل الأدب بس لطيف | Don't be cheeky! | B2
+fancy | معجب بـ / عايز (بريطاني) | Do you fancy a coffee? | B1
+quid | جنيه استرليني | Ten quid. | B2
+loo | حمام (بريطاني) | Where's the loo? | B1
+telly | تلفزيون (بريطاني) | What's on the telly? | B2
+brekkie | فطار | Brekkie at 8? | C1
+innit | مش كده؟ (بريطاني) | It's cold, innit? | C1
+bruv | يا أخويا (بريطاني) | Calm down, bruv. | C1
+chuffed | مبسوط جدًا (بريطاني) | I'm chuffed to bits. | C1
+skint | مفلس (بريطاني) | I'm skint this month. | C1
+ace | ينجح بامتياز | I aced the test! | B2
+airhead | دماغه فاضية | He's a bit of an airhead. | C1
+all good | كله تمام | "Sorry!" "All good." | B1
+amped | متحمس | I'm amped for tonight. | C1
+around the corner | قريب جدًا | Summer is around the corner. | B1
+as if! | ولا في الأحلام! | You, cook? As if! | B2
+babe | حبيبي/حبيبتي | Thanks, babe. | B2
+backseat driver | بيدّي تعليمات للسواق | Stop being a backseat driver. | C1
+badass | جامد وقوي | She's such a badass. | C1
+ballin' | عايش في نعيم / غني | He's ballin' now. | C1
+banger | أغنية جامدة | This song is a banger! | C1
+bananas | مجنون | This is bananas! | C1
+beef | خناقة / مشكلة بين اتنين | They have beef. | C1
+big deal | حاجة كبيرة (أو مش كبيرة بسخرية) | Big deal! | B1
+big time | جدًا | I messed up big time. | B2
+blow it | يضيّع الفرصة | Don't blow it! | B2
+blown away | مبهور | I was blown away. | B2
+bombed | فشل جامد | I bombed the exam. | C1
+bonkers | مجنون (بريطاني) | You're bonkers! | C1
+booked | مشغول خالص | I'm booked all week. | B2
+boomer | من جيل كبير / دقة قديمة | OK, boomer. | C1
+bougie | متظاهر بالرقي | That café is so bougie. | C1
+brainiac | عبقري | He's a brainiac. | C1
+bread | فلوس | Gotta make that bread. | C1
+buff | عضلات / مهووس بـ | He's buff. a film buff | B2
+bummer | خسارة! | What a bummer! | B2
+busted | اتقفش | You're busted! | B2
+butterflies | قلق / توتر في البطن | I've got butterflies. | B2
+buzzkill | اللي بيبوظ المتعة | Don't be a buzzkill. | C1
+bye-bye | باي | Bye-bye! | A1
+call dibs | يحجز (دوري/مكاني) | I call dibs on the front seat! | C1
+catch some rays | ياخد شمس | Let's catch some rays. | C1
+catfish | حساب مزيف | He got catfished. | C1
+check it out | بص على ده | Check it out! | A2
+chicken | جبان | Don't be chicken! | B2
+chick flick | فيلم رومانسي | It's a chick flick. | C1
+chillax | اهدى (chill + relax) | Chillax, bro. | C1
+clueless | مش فاهم حاجة | I'm clueless about cars. | B2
+cocky | واثق زيادة | He's a bit cocky. | C1
+come again? | نعم؟ قول تاني | Come again? | B2
+cop | ظابط شرطة | The cops are here. | B2
+couldn't care less | مش فارق معايا خالص | I couldn't care less. | B2
+crack up | يموت من الضحك | That cracked me up. | B2
+cram | يذاكر في آخر لحظة | I crammed all night. | B2
+crash and burn | يفشل فشل كبير | The plan crashed and burned. | C1
+cringe | محرج / يكسف | That video is so cringe. | B2
+cringey | محرج | That's cringey. | B2
+cutie | حلو / كيوت | He's a cutie. | B1
+cute | لطيف | So cute! | A2
+dead on | مظبوط بالظبط | You're dead on. | C1
+deets | التفاصيل | Send me the deets. | C1
+diss | يقلل من / يهين | Don't diss my friends. | C1
+ditch | يسيب / يزوّغ | Let's ditch class. | C1
+down to earth | متواضع | She's so down to earth. | B2
+drip | لبس شيك | Look at his drip! | C1
+dump | يسيب (في علاقة) | She dumped him. | B2
+dumpster fire | كارثة | The project is a dumpster fire. | C1
+dweeb | عبيط / غريب | What a dweeb. | C1
+easy peasy | سهلة خالص | Easy peasy! | B1
+eye candy | حلو للعين | That car is eye candy. | C1
+face palm | يا خيبة | Face palm! | C1
+fail | فشل | Epic fail! | B1
+fair enough | ماشي، عندك حق | Fair enough. | B1
+fancy-schmancy | شيك زيادة | A fancy-schmancy restaurant. | C1
+fit | حلو / رشيق (بريطاني) | He's fit! | C1
+fixer-upper | بيت محتاج تشطيب | We bought a fixer-upper. | C1
+flat out | تمامًا / بأقصى سرعة | He flat out refused. | C1
+foodie | بيحب الأكل والمطاعم | I'm a total foodie. | B2
+for sure | أكيد | For sure! | A2
+freebie | حاجة ببلاش | Free pens! Freebies! | B2
+fresh | جديد / شيك | Those sneakers are fresh. | B2
+frenemy | صاحب وعدو | She's my frenemy. | C1
+gag | نكتة | It was just a gag. | C1
+game changer | حاجة تغيّر اللعبة | This app is a game changer. | B2
+get it | فهمت | Get it? | A2
+gig | شغلانة / حفلة | I got a new gig. | C1
+glow up | تحوّل للأحلى | What a glow-up! | C1
+go-to | المفضل اللي ترجعله | My go-to coffee shop. | B2
+goof | يهزر / يغلط | I goofed. | C1
+goofy | أهبل بلطافة | He's goofy. | C1
+grind | الشغل اليومي الشاق | Back to the grind. | C1
+gutsy | جريء | That was gutsy. | C1
+hack | حيلة ذكية | Life hack! | B2
+handy | مفيد / شاطر بإيده | That's handy. | B1
+heads-up | تنبيه | Thanks for the heads-up. | B2
+hit or miss | يا تصيب يا تخيب | The food is hit or miss. | C1
+hooked | مدمن / متعلق | I'm hooked on this show. | B2
+hot | حلو / جذاب / مشهور | It's the hot new app. | B1
+humblebrag | تفشخر متخفي | That's a humblebrag. | C1
+hustle | يشتغل جامد / نصباية | She hustles every day. | C1
+hyped | متحمس / متعمله دعاية | I'm so hyped! | B2
+I'm in | أنا معاكم | Pizza? I'm in! | B1
+I'm out | أنا مش معاكم | I'm out, sorry. | B2
+icy | بارد / شيك | Icy look! | C1
+it's a wrap | خلصنا | That's a wrap! | B2
+jam | أغنية بحبها | This is my jam! | C1
+jerk | واحد رخم | Don't be a jerk. | B2
+jinx | نحس | Don't jinx it! | B2
+joke's on you | الضحك عليك انت | Joke's on you! | B2
+junkie | مدمن (حاجة) | I'm a coffee junkie. | C1
+keep it real | خليك على طبيعتك | Keep it real. | B2
+kick back | يرتاح | Kick back and relax. | C1
+kiddo | يا صغنن | Hey, kiddo! | B2
+killer | جامد جدًا | Killer outfit! | C1
+knock yourself out | اتفضل براحتك | Want my fries? Knock yourself out. | C1
+know-how | خبرة عملية | technical know-how | C1
+la-la land | عالم الأحلام | He's in la-la land. | C1
+legend | أسطورة | You're a legend! | B2
+lifesaver | أنقذتني | You're a lifesaver! | B2
+like | يعني (حشو) | It was, like, amazing. | B1
+loser | فاشل | Don't call him a loser. | B2
+lost it | فقد أعصابه / مات من الضحك | I totally lost it. | B2
+lovey-dovey | رومانسي زيادة | They're so lovey-dovey. | C1
+mainstream | منتشر / تجاري | That's too mainstream. | C1
+meltdown | انهيار / نوبة غضب | He had a meltdown. | C1
+mess | فوضى / مبهدل | My room is a mess. | A2
+mint | جديد زي الفل | in mint condition | C1
+mojo | الحماس / السحر | I lost my mojo. | C1
+moody | مزاجه متقلب | He's so moody. | B2
+my two cents | رأيي المتواضع | Just my two cents. | C1
+nailed it | عملتها صح | You nailed it! | B2
+nap | تعسيلة | I need a nap. | A2
+neat | حلو / منظم | That's neat. | B1
+nitpick | يدقق على الصغيرة | Stop nitpicking. | C1
+no biggie | مش مشكلة | No biggie. | B2
+no brainer | محسومة / سهلة | It's a no-brainer. | B2
+no-show | ماجاش | He was a no-show. | C1
+nosy | حشري | Don't be nosy. | B2
+not my thing | مش بتاعي | Dancing is not my thing. | B1
+nuts | مجنون | You're nuts! | B2
+OG | الأصلي / القديم | He's an OG member. | C1
+on fleek | مظبوط تمامًا (قديمة شوية) | Your eyebrows are on fleek. | C1
+on point | مظبوط | Your outfit is on point. | B2
+on the fence | متردد | I'm on the fence. | B2
+out of it | مش مركز / تعبان | I'm a bit out of it today. | C1
+over it | زهقت منه | I'm so over it. | B2
+pain in the neck | رخم / مزعج | He's a pain in the neck. | B2
+pass | لأ شكرًا | "Dessert?" "Pass." | B1
+peeps | الناس / الأصحاب | Hi, peeps! | C1
+perks | مزايا الشغل | The job has great perks. | B2
+photobomb | يدخل في الصورة فجأة | The dog photobombed us. | C1
+picky | نكدي في الاختيار | He's a picky eater. | B2
+pig out | ياكل كتير جدًا | We pigged out on pizza. | C1
+plus one | ضيفك المرافق | Can I bring a plus-one? | B2
+pooped | تعبان جدًا | I'm pooped. | C1
+pop | يعدّي / مشروب غازي (أمريكي) | I'll pop by. A can of pop. | B2
+props | تحية / تقدير | Props to you! | C1
+psych! | بهزر! | Psych! | C1
+pull an all-nighter | يسهر الليل كله | I pulled an all-nighter. | B2
+push it | يزودها | Don't push it. | B2
+put a pin in it | نأجلها | Let's put a pin in it. | C1
+queen | ملكة / جامدة | Yes, queen! | B2
+rad | جامد (قديمة) | That's rad! | C1
+rain check | نأجلها | Rain check? | B2
+random | غريب / من غير سبب | That was so random. | B1
+receipts | دليل / سكرين شوت | I have the receipts. | C1
+red flag | علامة خطر | That's a red flag. | B2
+green flag | علامة كويسة | Kindness is a green flag. | B2
+relatable | قريب مني / أنا كمان | So relatable. | B2
+rent-free | مش خارج من دماغي | That song lives in my head rent-free. | C1
+ride or die | صاحب للآخر | She's my ride or die. | C1
+rocks | جامد | This place rocks! | B2
+roast | يتريق بهزار | They roasted him at the party. | C1
+rough | صعب / وحش | Rough day? | B1
+rug rat | عيل صغير | Watch the rug rats. | C1
+run-down | تعبان / قديم ومهلهل | I feel run-down. | C1
+scam | نصباية | It's a scam! | B2
+score | يكسب / يلاقي | I scored tickets! | B2
+screw up | يبوّظ | I screwed up. | B2
+screenshot | سكرين شوت | Send me a screenshot. | A2
+shotgun! | أنا قدام! (في العربية) | Shotgun! | C1
+shut up! | لأ بجد! (دهشة) | Shut up! You won? | B2
+side hustle | شغلانة جانبية | My side hustle is design. | B2
+simp | بيتذلل لحد بيحبه | Don't be a simp. | C1
+situationship | علاقة مش واضحة | It's a situationship. | C1
+skip | يزوّغ / يتخطى | I skipped breakfast. | A2
+slacker | كسول | Don't be a slacker. | C1
+sleep on | يستهين بـ / يفكر للصبح | Don't sleep on this album. | C1
+slob | مبهدل وكسول | He's a slob. | C1
+snack | أكلة خفيفة / حلو (عامية) | Grab a snack. | A2
+snooze | تأجيل المنبه / نوم | Hit snooze. | B2
+so-so | يعني نص نص | "How was it?" "So-so." | A2
+sore loser | مش بيقبل الخسارة | Don't be a sore loser. | C1
+spot on | مظبوط بالظبط | Spot on! | C1
+stay in your lane | خليك في حالك | Stay in your lane. | C1
+straight up | بصراحة / فعلًا | Straight up, it was great. | C1
+stressed out | متوتر جدًا | I'm stressed out. | B1
+stuck-up | متكبر | She's so stuck-up. | C1
+suck | وحش جدًا | This weather sucks. | B2
+swag | ستايل / هدايا | Nice swag! | C1
+sweet | حلو / تمام | Sweet! | B1
+take five | خد بريك قصير | Let's take five. | C1
+tea time | وقت الشاي | It's tea time. | A2
+techie | بتاع تكنولوجيا | He's a techie. | B2
+thingy | الحاجة دي (اسمها مش فاكره) | Pass me that thingy. | B2
+throw shade | يقلل من حد بطريقة غير مباشرة | She's throwing shade. | C1
+tight | قريبين جدًا / بخيل | We're tight. | C1
+toast | خلاص انتهى / في مصيبة | If Mum finds out, I'm toast. | C1
+top-notch | ممتاز | Top-notch service. | C1
+touch base | يتواصل سريعًا | Let's touch base. | B2
+trash talk | كلام استفزاز | Stop the trash talk. | C1
+trendy | موضة | a trendy café | B1
+troll | بيستفز الناس أونلاين | Ignore the trolls. | B2
+turn up | يحتفل جامد | Let's turn up! | C1
+twenty-four seven | طول الوقت | He works 24/7. | B1
+uh-oh | أوه أوه (مشكلة) | Uh-oh. | A2
+up for it | مستعد / عايز | Are you up for it? | B2
+upgrade | ترقية | I got an upgrade! | B1
+vibe check | نشوف الجو | Vibe check! | C1
+wack | بايخ / وحش | That's wack. | C1
+wait up | استنى | Wait up! | B2
+what's the deal? | إيه الحكاية؟ | What's the deal with him? | B2
+wheels up | الطيارة طالعة / يلا بينا | Wheels up at 6. | C1
+wiped | مهدود | I'm wiped. | C1
+wrecked | مهدود / متكسر | I'm wrecked. | C1
+yay | هييه! | Yay! | A1
+you bet | أكيد | "Coming?" "You bet!" | B2
+zone out | يسرح | I zoned out in class. | C1
+24/7 | ٢٤ ساعة / طول الوقت | The gym is open 24/7. | B1
+a couple of | كام واحد | Give me a couple of minutes. | A2
+ain't | مش (عامية: isn't/aren't) | It ain't easy. | B2
+all set | كله جاهز | We're all set. | B1
+all-you-can-eat | أوبن بوفيه | an all-you-can-eat buffet | B2
+any day now | قريب جدًا | The baby's due any day now. | B2
+anyhow | على العموم | Anyhow, see you. | B1
+ballpark | تقريبًا | Ballpark figure? | B2
+bash | حفلة | a birthday bash | C1
+beats me | معرفش | Beats me. | B2
+belly laugh | ضحكة من القلب | That gave me a belly laugh. | C1
+big shot | واحد مهم | He thinks he's a big shot. | C1
+blah blah blah | كلام كلام | And blah blah blah. | B1
+blast | وقت حلو جدًا | We had a blast. | B2
+blind date | ميعاد مع حد ماتعرفوش | I went on a blind date. | B2
+bogus | مزيف / بايخ | That's bogus. | C1
+boo | حبيبي/حبيبتي | Hey, boo. | C1
+brain fart | لحظة نسيان | Sorry, brain fart. | C1
+brew | قهوة / شاي | Fancy a brew? | C1
+burnt out | مستنزف | I'm burnt out. | B2
+butt-dial | اتصال بالغلط من الجيب | Sorry, I butt-dialled you. | C1
+by the way | على فكرة | By the way… | A2
+C-ya | سلام (see you) | C-ya! | B1
+can't be bothered | مش قادر أعمل حاجة / كسلان | I can't be bothered to cook. | B2
+catch-up | قعدة نحكي الأخبار | Let's have a catch-up. | B2
+cheapskate | بخيل | Don't be a cheapskate. | C1
+chit-chat | دردشة | a bit of chit-chat | B2
+clean freak | موسوس نضافة | My mum's a clean freak. | C1
+cold feet | تراجع من الخوف | I got cold feet. | B2
+copy that | تمام / فهمت | Copy that. | B2
+crash course | كورس مكثف | a crash course in Excel | B2
+cuppa | كوباية شاي (بريطاني) | Fancy a cuppa? | C1
+cut it | يكفي / ينفع | That won't cut it. | C1
+dead tired | ميت من التعب | I'm dead tired. | B1
+dig | يحب / يفهم | I dig it. | C1
+do the math | احسبها | Do the math! | B2
+doable | ممكن يتعمل | It's doable. | B1
+doozy | حاجة غير عادية (صعبة/حلوة) | That exam was a doozy. | C1
+down | موافق | I'm down. | B2
+dream on | استنى في الحلم | Dream on! | B2
+dressed up | متشيك | Why so dressed up? | B1
+dropout | سايب الدراسة | a college dropout | B2
+eat my dust | هسبقك | Eat my dust! | C1
+eye-opener | فتّح عيني | It was an eye-opener. | C1
+fab | تحفة | You look fab! | B2
+fender bender | خبطة خفيفة | Just a fender bender. | C1
+fishy | فيه إن | Something's fishy. | B2
+fluke | ضربة حظ | It was a fluke. | C1
+folks | الناس / الأهل | My folks live in Tanta. | B2
+for the win (FTW) | أحسن حاجة | Coffee FTW! | C1
+freak | مهووس بـ | a fitness freak | B2
+frenzy | هوس / هيجان | a shopping frenzy | C1
+fun-size | صغير | a fun-size chocolate bar | C1
+gal | بنت | She's a nice gal. | C1
+get a grip | ركّز / لم نفسك | Get a grip! | C1
+get the hang of it | يتعود | You'll get the hang of it. | B1
+gimme | اديني | Gimme that! | B1
+go nuts | يتجنن | The crowd went nuts. | B2
+gobble | ياكل بسرعة | Don't gobble your food. | C1
+good call | قرار صح | Good call! | B2
+grumpy | نكدي | He's grumpy in the morning. | B2
+guilty pleasure | حاجة بتحبها ومكسوف منها | Reality TV is my guilty pleasure. | C1
+gym rat | مدمن جيم | He's a gym rat. | C1
+hands down | من غير منافس | Hands down the best. | C1
+hang tight | استنى شوية | Hang tight. | C1
+hard pass | لأ قطعًا | Hard pass. | C1
+heck | (تخفيف لكلمة hell) | What the heck? | B2
+hiccup | مشكلة صغيرة | a small hiccup | C1
+hit it off | اتفقوا بسرعة | We hit it off. | B2
+hold up | استنى | Hold up! | B2
+holy cow | يا نهار أبيض | Holy cow! | B2
+hot mess | مبهدل خالص | I'm a hot mess today. | C1
+how come? | إزاي يعني؟ | How come you're late? | B1
+hush-hush | سري | It's all hush-hush. | C1
+in a nutshell | باختصار | In a nutshell… | B2
+it's on me | على حسابي | Dinner's on me. | B1
+jazzed | متحمس | I'm jazzed! | C1
+just kidding (JK) | بهزر | JK! | B1
+kick-off | البداية | kick-off meeting | B2
+klutz | إيده تقيلة | I'm such a klutz. | C1
+laid-back | رايق | He's very laid-back. | B2
+let's roll | يلا بينا | Let's roll! | B2
+level up | يطوّر نفسه | Time to level up. | B2
+long story short | من الآخر | Long story short, I quit. | B2
+lowdown | المعلومات المهمة | Give me the lowdown. | C1
+mansplain | يشرح لست بتعالي | Don't mansplain. | C1
+mind-blowing | مذهل | Mind-blowing! | B2
+mouthful | كلمة صعبة النطق | That's a mouthful. | C1
+my treat | على حسابي | It's my treat. | B1
+nada | ولا حاجة | I got nada. | C1
+no clue | معرفش خالص | No clue. | B1
+no kidding | بجد / طبعًا | No kidding! | B2
+not a chance | مستحيل | Not a chance! | B2
+off the charts | فوق الوصف | The energy was off the charts. | C1
+oh snap | يا خبر! | Oh snap! | C1
+okey-dokey | ماشي | Okey-dokey! | B2
+on the house | ببلاش من المحل | Drinks on the house! | B2
+pep talk | كلام تشجيع | Give me a pep talk. | C1
+power nap | تعسيلة سريعة | I took a power nap. | B2
+pretty much | تقريبًا | Pretty much. | B1
+quick fix | حل سريع | There's no quick fix. | B2
+ripped | عضلات | He's ripped. | C1
+rock-bottom | أوطى حاجة | rock-bottom prices | C1
+rookie mistake | غلطة مبتدئين | Rookie mistake. | B2
+scary | مخيف | That's scary. | A2
+screw it | خلاص مش فارقة | Screw it, let's go. | C1
+small talk | كلام سطحي | I hate small talk. | B1
+snail mail | البريد العادي | I sent it by snail mail. | C1
+spill | يقول اللي عنده | Spill! | B2
+stay tuned | خليك متابع | Stay tuned! | B1
+sweet tooth | بيحب الحلو | I have a sweet tooth. | B2
+take a hike | امشي من هنا | Take a hike! | C1
+tech-savvy | شاطر في التكنولوجيا | She's tech-savvy. | B2
+that's the spirit | هي دي الروح | That's the spirit! | B2
+thumbs up | موافق / تمام | Thumbs up! | A2
+to die for | يجنن | This cake is to die for. | C1
+total | تمامًا | a total disaster | B1
+toss-up | محدش عارف مين هيكسب | It's a toss-up. | C1
+under the weather | عيان شوية | I'm under the weather. | B1
+up to you | على راحتك | It's up to you. | A2
+what a drag | إيه الملل ده | What a drag! | C1
+what's cooking? | إيه الأخبار؟ | What's cooking? | C1
+whiz | شاطر جدًا | a maths whiz | C1
+wingman | الصاحب اللي بيساعدك | Be my wingman. | C1
+wrap it up | اختم | Let's wrap it up. | B2
+you rock | انت جامد | You rock! | B1
+zillion | عدد كبير جدًا | I have a zillion emails. | B2

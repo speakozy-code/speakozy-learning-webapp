@@ -1,0 +1,98 @@
+# wrong (term) | why | example (correct) | level | correct
+I am agree | agree فعل، مش صفة، فمش محتاج am | I agree with you. | A1 | I agree
+discuss about | discuss بتاخد مفعول على طول من غير about | Let's discuss the plan. | A2 | discuss the plan
+I am study English | بعد am يا إما ing يا إما مفيش am | I study English. / I'm studying English. | A1 | I study / I'm studying
+He go to work | مع he/she/it الفعل في المضارع بياخد s | He goes to work by metro. | A1 | He goes
+I have 25 years | السن بيتقال بـ be مش have | I'm 25 (years old). | A1 | I am 25
+I am boring | boring = ممل، bored = زهقان | I'm bored, let's go out. | A2 | I'm bored
+open the light | النور بيتقال turn on مش open | Can you turn on the light? | A1 | turn on the light
+close the TV | الأجهزة: turn off / switch off | Please turn off the TV. | A1 | turn off the TV
+make a photo | الصورة: take a photo | Let's take a photo here. | A1 | take a photo
+I want to sleep early today | صح، بس مش sleep early: الأصح go to bed early | I want to go to bed early. | A2 | go to bed early
+married with | married to مش with | She's married to a doctor. | A2 | married to
+depend of | depend on دايمًا | It depends on the weather. | A2 | depend on
+listen music | listen محتاجة to | I listen to music on the metro. | A1 | listen to music
+enter in the room | enter من غير in | He entered the room quietly. | A2 | enter the room
+explain me | explain something to someone | Can you explain it to me? | A2 | explain it to me
+say me | say something / tell someone | Tell me the truth. | A1 | tell me
+How I can help you? | في السؤال الفعل المساعد قبل الفاعل | How can I help you? | A1 | How can I help you?
+Where you live? | السؤال محتاج do/does | Where do you live? | A1 | Where do you live?
+I didn't went | بعد didn't الفعل يرجع للمصدر | I didn't go to work yesterday. | A1 | I didn't go
+He don't like it | مع he/she/it نستخدم doesn't | He doesn't like coffee. | A1 | He doesn't
+more better | better أصلًا مقارنة | This one is much better. | A2 | much better
+the most best | best أصلًا أفضل حاجة | It's the best day ever. | A2 | the best
+I'm here since two hours | المدة مع present perfect و for | I've been here for two hours. | B1 | I've been here for two hours
+Since 3 years | المدة for، since مع نقطة بداية | I've lived here for 3 years. | B1 | for 3 years
+informations | information مش بتتجمع | I need some information. | A2 | information
+advices | advice مش بتتجمع | Can I give you some advice? | A2 | some advice
+furnitures | furniture مش بتتجمع | We bought new furniture. | B1 | furniture
+a news | news مفرد ومش بييجي معاها a | I have some good news. | A2 | some news
+the life is hard | الكلام العام من غير the | Life is hard sometimes. | A2 | Life is hard
+in the next week | next week من غير in ولا the | See you next week. | A1 | next week
+in this morning | this morning من غير in | I saw him this morning. | A1 | this morning
+I went to home | home من غير to | I went home early. | A1 | I went home
+I'm going to the bed | go to bed من غير the | I'm going to bed. | A1 | go to bed
+He is more taller | taller لوحدها مقارنة | He's taller than me. | A1 | taller
+I am interesting in football | interested = مهتم | I'm interested in football. | A2 | interested in
+I look forward to see you | بعد look forward to بنستخدم ing | I look forward to seeing you. | B1 | to seeing you
+I'm used to wake up early | be used to + ing | I'm used to waking up early. | B1 | used to waking up
+It's depend on you | depends فعل لوحده | It depends on you. | A2 | It depends
+Let's to go | بعد let's المصدر من غير to | Let's go! | A1 | Let's go
+I must to study | بعد must المصدر من غير to | I must study tonight. | A2 | I must study
+You should to try | بعد should من غير to | You should try it. | A2 | You should try
+I can to swim | بعد can من غير to | I can swim. | A1 | I can swim
+He said me | said مش بتاخد شخص بعدها مباشرة | He told me he was busy. | A2 | He told me
+I have a question for ask | للهدف: to + فعل | I have a question to ask. | A2 | a question to ask
+She is a good cooker | cooker = البوتاجاز، cook = الطباخ | She's a good cook. | B1 | a good cook
+I will call you when I will arrive | بعد when للمستقبل نستخدم مضارع | I'll call you when I arrive. | B1 | when I arrive
+If I will have time | بعد if للمستقبل نستخدم مضارع | If I have time, I'll come. | B1 | If I have time
+I am agree with you 100% | agree من غير am | I totally agree with you. | A2 | I totally agree
+borrow me your pen | borrow = تستلف، lend = تسلّف | Can you lend me your pen? | A2 | lend me
+learn me English | learn لنفسك، teach لغيرك | Can you teach me English? | A2 | teach me
+I miss the bus | miss = يفوتك، وفي الماضي missed | I missed the bus this morning. | A2 | I missed the bus
+I lost the bus | الأتوبيس بيفوتك: miss | I missed the bus. | A2 | I missed the bus
+make a mistake / do a mistake | الغلط دايمًا make | I made a mistake. | A2 | make a mistake
+do a decision | القرار make | We need to make a decision. | B1 | make a decision
+make homework | الواجب do | Did you do your homework? | A1 | do homework
+I'm very exciting | exciting = مثير، excited = متحمس | I'm so excited for the trip! | A2 | I'm excited
+It was very funny trip | فاضلة a | It was a very fun trip. | A2 | a very fun trip
+fun vs funny | funny = يضحّك، fun = ممتع | The party was fun. | A2 | fun (ممتع)
+How do you call this in English? | الصح What | What do you call this in English? | A2 | What do you call…?
+What is the meaning of? | محتاجة كلمة بعدها | What does this word mean? | A2 | What does it mean?
+I'm thinking to travel | think about / of + ing | I'm thinking of travelling. | B1 | thinking of travelling
+Congratulation | دايمًا جمع | Congratulations on your new job! | A2 | Congratulations
+on the weekend / in the weekend | الأشهر at the weekend (UK) / on the weekend (US) | What are you doing at the weekend? | A2 | at/on the weekend
+in Friday | الأيام بـ on | See you on Friday. | A1 | on Friday
+at 2020 | السنين بـ in | I graduated in 2020. | A1 | in 2020
+in 5 o'clock | الساعة بـ at | The meeting is at 5. | A1 | at 5 o'clock
+I'm waiting you | wait محتاجة for | I'm waiting for you. | A1 | waiting for you
+arrive to Cairo | arrive in (مدينة) / at (مكان) | We arrived in Cairo at night. | A2 | arrive in Cairo
+reach to the office | reach من غير to | I reached the office at 9. | B1 | reach the office
+call to him | call من غير to | I'll call him later. | A1 | call him
+Me and Ahmed went | الفاعل I، وبتيجي في الآخر | Ahmed and I went to the cinema. | A2 | Ahmed and I
+I very like it | very مش بتيجي مع like | I really like it. / I like it very much. | A1 | I really like it
+I'm living here since 2019 | present perfect مع since | I've lived here since 2019. | B1 | I've lived here since
+Every people | every + مفرد | Everyone / All people. | A2 | everyone
+He has a long hairs | hair مفرد هنا | He has long hair. | A2 | long hair
+I have many works | work (شغل) مش بتتجمع | I have a lot of work. | A2 | a lot of work
+Wait me | wait for | Wait for me! | A1 | wait for me
+I'm agree? | اسأل: Do you agree? | Do you agree? | A2 | Do you agree?
+stop to smoke | stop + ing = يبطل | He stopped smoking. | B1 | stopped smoking
+Sorry for disturb | بعد for: ing | Sorry for disturbing you. | B1 | sorry for disturbing
+Thanks God | التعبير Thank God | Thank God you're OK. | A2 | Thank God
+My mother she is a teacher | ماينفعش فاعلين | My mother is a teacher. | A1 | My mother is
+I want that you come | want someone to do | I want you to come. | B1 | I want you to come
+suggest him to go | suggest (that) he go / suggest going | I suggested going by train. | B2 | suggested going
+It's a big shame | مش غلط بس الأشهر It's a shame / What a shame | What a shame! | B1 | What a shame
+The police is coming | police دايمًا جمع | The police are coming. | B1 | The police are
+I'm feeling boring | bored | I'm feeling bored. | A2 | feeling bored
+Can you repeat again? | repeat = again أصلًا | Can you repeat that? | A2 | Can you repeat that?
+return back | return = go back | I returned home late. | B1 | return home
+the reason is because | the reason is that | The reason is that I was sick. | B1 | the reason is that
+I am understand | understand فعل | I understand. | A1 | I understand
+I am not understand | don't | I don't understand. | A1 | I don't understand
+actually = حاليًا ؟ | actually = في الحقيقة، currently = حاليًا | Actually, I'm a nurse. | B1 | currently = حاليًا
+eventually = في النهاية مش احتمال | possibly = ممكن | We eventually found it. | B1 | eventually = في الآخر
+sympathetic = لطيف؟ | sympathetic = متعاطف، nice = لطيف | She was very sympathetic. | B2 | nice = لطيف
+I have a headache in my head | headache كفاية | I have a headache. | A2 | I have a headache
+It's very cold here, isn't? | السؤال الذيلي محتاج it | It's cold, isn't it? | B1 | isn't it?
