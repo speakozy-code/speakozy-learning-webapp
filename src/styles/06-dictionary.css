@@ -35,3 +35,5 @@
 .collection-item--locked{justify-content:space-between}
 .collection-item__lockbtn{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0}
 .collection-item .yg-btn{min-height:36px}
+.collection-item__pairbtns{display:inline-flex;align-items:center;gap:.25rem;padding:.15rem .35rem;border:1px solid var(--line);border-radius:10px}
+.collection-item__pairbtns .icon-btn{display:inline-flex;align-items:center;gap:.25rem;font-weight:700}
