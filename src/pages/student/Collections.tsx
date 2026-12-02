@@ -71,7 +71,7 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
         const locked = !subscribed && index >= FREE_COLLECTION_ITEMS;
         if (locked) return <div key={index} className="collection-item collection-item--locked">
           <button type="button" className="collection-item__lockbtn" onClick={() => setUpsell(true)}><Lock size={16} aria-hidden="true" /><span className="en" dir="ltr">{term}</span></button>
-          <button type="button" className="yg-btn en" onClick={() => onYouGlish(term)}>YouGlish</button>
+          <button type="button" className="yg-btn en" onClick={() => onYouGlish(term.split(' / ')[0])}>YouGlish</button>
         </div>;
         const saved = isSaved(term);
         return <Card key={index} className="collection-item">
@@ -84,8 +84,13 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
               {extra && <div className="collection-item__extra" dir="ltr">{info.extraLabel ? <span className="muted" dir="rtl">{tr(info.extraLabel)}: </span> : null}<span className="en">{extra}</span></div>}
             </div>
             <div className="row" style={{ gap: '.3rem', flex: '0 0 auto' }}>
-              <button type="button" className="icon-btn" aria-label={tr('استماع')} onClick={() => speak(example || term)}><Volume2 size={18} /></button>
-              <button type="button" className="yg-btn en" onClick={() => onYouGlish(term)}>YouGlish</button>
+              {term.includes(' / ') ? term.split(' / ').map((word) => <span key={word} className="collection-item__pairbtns">
+                <button type="button" className="icon-btn" aria-label={`${tr('استماع')} ${word}`} onClick={() => speak(word)}><Volume2 size={16} /> <span className="en" dir="ltr">{word}</span></button>
+                <button type="button" className="yg-btn en" onClick={() => onYouGlish(word)}>YouGlish</button>
+              </span>) : <>
+                <button type="button" className="icon-btn" aria-label={tr('استماع')} onClick={() => speak(example || term)}><Volume2 size={18} /></button>
+                <button type="button" className="yg-btn en" onClick={() => onYouGlish(term)}>YouGlish</button>
+              </>}
               <Button size="sm" variant={saved ? 'ghost' : 'primary'} onClick={() => onSave({ word: term, meaning: arabic, example })}>{saved ? <><Check size={14} /> {tr('محفوظة')}</> : <><Plus size={14} /> {tr('احفظها')}</>}</Button>
             </div>
           </div>

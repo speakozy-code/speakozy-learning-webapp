@@ -10,6 +10,7 @@ import { mergeWords } from './wordFixes';
 import { setGrammarOverrides } from './grammar/index';
 import { uid, today, addScoreOnce, buildStudentAccount, dailyNotifications, withExpiry, withCurrentLevel, subscriptionDaysLeft, cairoToday, arabicDate } from './domain';
 import { isFirebase, fbSignIn, fbSignOut, fbLoadAll, fbWrite, fbDelete } from './firebase';
+import { markNewAccount } from './help';
 import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbChangePassword, sbUpsertRecord, sbDeleteRecord } from './supabase';
 import { englishify } from './translate';
 
@@ -203,11 +204,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       } else {
         let loaded: Record<string, any[]> = {};
+        let freshProfile = false;
         try { loaded = await refresh(); }
         catch (e) {
           // a brand-new Google user has no student role yet, so the doc load is refused ("not authorized"):
           // create the profile first, then load again
-          if (CLOUD === 'supabase' && await sbCurrentAuth()) { await sbEnsureProfile(); loaded = await refresh(); }
+          if (CLOUD === 'supabase' && await sbCurrentAuth()) { await sbEnsureProfile(); loaded = await refresh(); freshProfile = true; }
           else throw e;
         }
         if (CLOUD === 'supabase') {
@@ -220,8 +222,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               await sbEnsureProfile();
               loaded = await refresh();
               found = match(loaded.users);
+              if (found) markNewAccount(found.id);
             }
             if (found) {
+              if (freshProfile) markNewAccount(found.id);
               // phone typed on the sign-up screen before the Google redirect
               try {
                 const ph = localStorage.getItem('speakozy-pending-phone');
@@ -270,7 +274,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const loaded = await refresh();
       const authId = await sbCurrentUserId();
       const account = (loaded.users || []).find((u: any) => (u.email || '').toLowerCase() === email.trim().toLowerCase() || u.id === `auth-${authId}` || u.authId === authId);
-      if (account) setUser(account as User);
+      if (account) { markNewAccount((account as User).id); setUser(account as User); }
       return;
     }
     const d = readDemo();
@@ -289,6 +293,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       d.users.push(account);
     }
     saveDemo(d);
+    markNewAccount(account.id);
     localStorage.setItem('speakozy-user', account.id);
     setData(d);
     setUser(account);

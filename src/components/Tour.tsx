@@ -2,13 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useApp } from '../lib/store';
 import { TOURS } from '../lib/tours';
 import { tr, uiDir } from '../lib/i18n';
-import { onStartTour } from '../lib/help';
+import { onStartTour, isNewAccount, clearNewAccount } from '../lib/help';
 
-const seenKey = (uid: string, id: string) => `speakozy:tour:${uid}:${id}`;
-const wasSeen = (uid: string, id: string) => { try { return localStorage.getItem(seenKey(uid, id)) === '1'; } catch { return true; } };
-const markSeen = (uid: string, id: string) => { try { localStorage.setItem(seenKey(uid, id), '1'); } catch {} };
-
-/** Shows a step-by-step intro the first time a student opens this page; replay it from the account menu ("جولة تعريفية"). */
+/** Step-by-step intro of the page. Opens by itself only once, right after the account is created;
+ *  afterwards only from the account menu ("جولة تعريفية"). */
 export function PageTour({ id }: { id: string }) {
   const { user } = useApp();
   const tour = TOURS[id];
@@ -16,13 +13,13 @@ export function PageTour({ id }: { id: string }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     setOpen(false); setI(0);
-    if (!user || user.role === 'admin' || !tour || wasSeen(user.id, id)) return;
+    if (!user || user.role === 'admin' || !tour || !isNewAccount(user.id)) return;
     const t = window.setTimeout(() => setOpen(true), 700);
     return () => window.clearTimeout(t);
   }, [id, user?.id]);
   useEffect(() => (tour ? onStartTour(() => { setI(0); setOpen(true); }) : undefined), [id, !!tour]);
   if (!user || user.role === 'admin' || !tour) return null;
-  const close = () => { markSeen(user.id, id); setOpen(false); };
+  const close = () => { clearNewAccount(user.id); setOpen(false); };
   const step = tour.steps[i];
   const last = i === tour.steps.length - 1;
   return <>

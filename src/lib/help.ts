@@ -15,6 +15,12 @@ export const startTour = () => {
   window.dispatchEvent(new CustomEvent(TOUR_EVT, { detail }));
   if (!detail.handled) openHelp('guide');
 };
+// The intro tour opens by itself only once: right after the student creates the account (on that device).
+// After that it opens only when asked for from the account menu.
+const welcomeKey = (uid: string) => `speakozy:welcome:${uid}`;
+export const markNewAccount = (uid: string) => { try { localStorage.setItem(welcomeKey(uid), '1'); } catch {} };
+export const isNewAccount = (uid: string) => { try { return localStorage.getItem(welcomeKey(uid)) === '1'; } catch { return false; } };
+export const clearNewAccount = (uid: string) => { try { localStorage.removeItem(welcomeKey(uid)); } catch {} };
 export const onStartTour = (fn: () => void) => {
   const h = (e: Event) => { ((e as CustomEvent).detail as { handled: boolean }).handled = true; fn(); };
   window.addEventListener(TOUR_EVT, h);

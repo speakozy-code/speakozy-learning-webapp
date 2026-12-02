@@ -1,72 +1,54 @@
-# word | tip | example sentence | level | compare with
-ship | i قصيرة سريعة | The ship is in the port. | A2 | sheep (ee طويلة)
-sheep | ee ممدودة زي "إيييي" | Sheep eat grass. | A2 | ship
-sit | i قصيرة | Please sit down. | A1 | seat
-seat | ee طويلة | Is this seat free? | A1 | sit
-live | i قصيرة | I live in Giza. | A1 | leave
-leave | ee طويلة | Don't leave yet. | A1 | live
-full | u قصيرة | The bus is full. | A2 | fool
-pool | oo طويلة | Let's go to the pool. | A2 | pull
-pen | P: نفس من غير صوت، حط إيدك قدام بقك تحس الهوا | Can I borrow a pen? | A1 | Ben
-park | P بنفخة هوا، مش "بارك" بالباء | Let's walk in the park. | A1 | bark
-pear | P (فاكهة الكمثرى) | I ate a pear. | A2 | bear
-pay | P | I'll pay by card. | A1 | bay
-pig | P | The pig is pink. | A2 | big
-pack | P | Pack your bag. | A2 | back
-pull | P | Pull the door. | A2 | bull
-pea | P | green peas | B1 | bee
-van | V: سنانك فوق على شفتك تحت مع صوت | We rented a van. | A2 | fan
-vest | V | Wear a vest. | B1 | best
-very | V، مش "فيري" | I'm very happy. | A1 | ferry
-vine | V | grape vine | B2 | fine
-view | V | a nice view | A2 | few
-vote | V | Did you vote? | B1 | boat
-west | W: بوّق شفايفك زي "وو" ومن غير ما السنان تلمس | They live in the west. | A2 | vest
-wine | W | a glass of wine | B1 | vine
-think | TH: لسانك بين سنانك ونفس من غير صوت | I think so. | A1 | sink
-three | TH، مش "سري" ولا "تري" | three people | A1 | tree
-thank | TH | Thank you. | A1 | tank
-they | TH بصوت (زي ذ) | They are here. | A1 | day
-there | TH بصوت | Over there. | A1 | dare
-these | TH بصوت + ee طويلة | these shoes | A1 | Ds
-bath | TH في الآخر | Take a bath. | A2 | bass
-cat | a مفتوحة (بين آ وإ) | My cat is black. | A1 | cut
-cut | u قصيرة زي "أ" | Cut the bread. | A1 | cat
-hat | a مفتوحة | a red hat | A1 | hut
-bad | a مفتوحة | bad news | A1 | bed
-bed | e | Go to bed. | A1 | bad
-man | a مفتوحة | that man | A1 | men
-men | e | three men | A1 | man
-walk | الـ l مش بتتنطق: "ووك" | Let's walk. | A1 | work
-work | er زي "وِرك" | I work at a bank. | A1 | walk
-word | er | one word | A1 | ward
-heart | ar طويلة | My heart is beating. | A2 | hurt
-hurt | er | Does it hurt? | A2 | heart
-coat | o تتحول لـ"أو" | a winter coat | A2 | caught
-caught | aw طويلة | I caught the bus. | A2 | coat
-light | L | Turn off the light. | A1 | right
-right | R: لسانك مايلمسش سقف بقك | Turn right. | A1 | light
-glass | L | a glass of water | A1 | grass
-grass | R | green grass | A2 | glass
-road | o → "أو" | a busy road | A1 | rod
-chair | CH زي "تش" | Sit on the chair. | A1 | share
-share | SH زي "ش" | Let's share it. | A2 | chair
-watch | W + تش | I watch TV. | A1 | wash
-wash | W + ش | Wash your hands. | A1 | watch
-jam | J زي "دج" | bread and jam | A2 | yam
-yes | Y زي "ي" | Yes, please. | A1 | Jess
-year | Y | next year | A1 | ear
-ear | من غير Y في الأول | My ear hurts. | A1 | year
-sing | NG من غير ما تنطق g | Can you sing? | A2 | sin
-thin | TH | a thin book | A2 | tin
-clothes | "كلوز" تقريبًا، th خفيفة جدًا | new clothes | A2 | close
-comfortable | 3 مقاطع: KUMF-tə-bəl | a comfortable sofa | B1 | com-for-table (غلط)
-vegetable | VEJ-tə-bəl | Eat your vegetables. | A2 | ve-ge-ta-ble (غلط)
-Wednesday | WENZ-day، الـ d الأولى ساكتة | See you on Wednesday. | A1 | Wed-nes-day (غلط)
-island | الـ s ساكتة: EYE-lənd | a small island | B1 | is-land (غلط)
-receipt | الـ p ساكتة: ri-SEET | Can I have a receipt? | B1 | re-ceipt (غلط)
-debt | الـ b ساكتة: det | He's in debt. | B2 | deb-t (غلط)
-doubt | الـ b ساكتة: dowt | I doubt it. | B1 | doub-t (غلط)
-knife | الـ k ساكتة | a sharp knife | A2 | k-nife (غلط)
-know | الـ k ساكتة | I know. | A1 | k-now (غلط)
-salmon | الـ l ساكتة: SAM-ən | grilled salmon | B1 | sal-mon (غلط)
+# word / word | how to tell them apart | examples | level | (optional) note
+ship / sheep | ship: i قصيرة سريعة — sheep: ee ممدودة زي "إيييي" | The ship is in the port. / Sheep eat grass. | A2
+sit / seat | sit: i قصيرة — seat: ee طويلة | Please sit down. / Is this seat free? | A1
+live / leave | live: i قصيرة — leave: ee طويلة | I live in Giza. / Don't leave yet. | A1
+full / fool | full: u قصيرة | The bus is full. | A2
+pull / pool | pull: u قصيرة — pool: oo طويلة ممدودة | Pull the door. / Let's go to the pool. | A2
+pen / Ben | pen: P: نفس من غير صوت، حط إيدك قدام بقك تحس الهوا | Can I borrow a pen? | A1
+park / bark | park: P بنفخة هوا، مش "بارك" بالباء | Let's walk in the park. | A1
+pear / bear | pear: P (فاكهة الكمثرى) | I ate a pear. | A2
+pay / bay | pay: P | I'll pay by card. | A1
+pig / big | pig: P | The pig is pink. | A2
+pack / back | pack: P | Pack your bag. | A2
+pea / bee | pea: P | green peas | B1
+van / fan | van: V: سنانك فوق على شفتك تحت مع صوت | We rented a van. | A2
+vest / best | vest: V | Wear a vest. | B1
+very / ferry | very: V، مش "فيري" | I'm very happy. | A1
+vine / fine | vine: V | grape vine | B2
+view / few | view: V | a nice view | A2
+vote / boat | vote: V | Did you vote? | B1
+west / vest | west: W: بوّق شفايفك زي "وو" ومن غير ما السنان تلمس — vest: V | They live in the west. / Wear a vest. | A2
+wine / vine | wine: W — vine: V | a glass of wine / grape vine | B1
+think / sink | think: TH: لسانك بين سنانك ونفس من غير صوت | I think so. | A1
+three / tree | three: TH، مش "سري" ولا "تري" | three people | A1
+thank / tank | thank: TH | Thank you. | A1
+they / day | they: TH بصوت (زي ذ) | They are here. | A1
+there / dare | there: TH بصوت | Over there. | A1
+bath / bass | bath: TH في الآخر | Take a bath. | A2
+cat / cut | cat: a مفتوحة (بين آ وإ) — cut: u قصيرة زي "أ" | My cat is black. / Cut the bread. | A1
+hat / hut | hat: a مفتوحة | a red hat | A1
+bad / bed | bad: a مفتوحة — bed: e | bad news / Go to bed. | A1
+man / men | man: a مفتوحة — men: e | that man / three men | A1
+walk / work | walk: الـ l مش بتتنطق: "ووك" — work: er زي "وِرك" | Let's walk. / I work at a bank. | A1
+word / ward | word: er | one word | A1
+heart / hurt | heart: ar طويلة — hurt: er | My heart is beating. / Does it hurt? | A2
+coat / caught | coat: o تتحول لـ"أو" — caught: aw طويلة | a winter coat / I caught the bus. | A2
+light / right | light: L — right: R: لسانك مايلمسش سقف بقك | Turn off the light. / Turn right. | A1
+glass / grass | glass: L — grass: R | a glass of water / green grass | A1
+chair / share | chair: CH زي "تش" — share: SH زي "ش" | Sit on the chair. / Let's share it. | A1
+watch / wash | watch: W + تش — wash: W + ش | I watch TV. / Wash your hands. | A1
+jam / yam | jam: J زي "دج" | bread and jam | A2
+year / ear | year: Y — ear: من غير Y في الأول | next year / My ear hurts. | A1
+sing / sin | sing: NG من غير ما تنطق g | Can you sing? | A2
+thin / tin | thin: TH | a thin book | A2
+clothes / close | clothes: "كلوز" تقريبًا، th خفيفة جدًا | new clothes | A2
+comfortable | 3 مقاطع: KUMF-tə-bəl | a comfortable sofa | B1 | com-for-table
+vegetable | VEJ-tə-bəl | Eat your vegetables. | A2 | ve-ge-ta-ble
+Wednesday | WENZ-day، الـ d الأولى ساكتة | See you on Wednesday. | A1 | Wed-nes-day
+island | الـ s ساكتة: EYE-lənd | a small island | B1 | is-land
+receipt | الـ p ساكتة: ri-SEET | Can I have a receipt? | B1 | re-ceipt
+debt | الـ b ساكتة: det | He's in debt. | B2 | deb-t
+doubt | الـ b ساكتة: dowt | I doubt it. | B1 | doub-t
+knife | الـ k ساكتة | a sharp knife | A2 | k-nife
+know | الـ k ساكتة | I know. | A1 | k-now
+salmon | الـ l ساكتة: SAM-ən | grilled salmon | B1 | sal-mon
