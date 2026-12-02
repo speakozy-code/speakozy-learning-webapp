@@ -13,6 +13,7 @@ import { openedFromRecoveryLink, sbOnPasswordRecovery } from './lib/supabase';
 import { ListenAdminPage } from './pages/ListenClips';
 import { PdfAdminPage } from './pages/PdfAdmin';
 import ShadowingPage from './pages/Shadowing';
+import PronunciationPage from './pages/Pronunciation';
 import PlayPage from './pages/Play';
 import ResourcesPage from './pages/Resources';
 import LessonEditor from './pages/LessonEditor';
@@ -103,6 +104,7 @@ export default function App() {
       case 'trial': page = <TrialPage />; break;
       case 'listen': page = <ShadowingPage />; break;
       case 'shadowing': page = <ShadowingPage />; break;
+      case 'pronunciation': page = <PronunciationPage />; break;
       case 'play': page = <PlayPage />; break;
       case 'resources': page = <ResourcesPage />; break;
       case 'testimonials': page = <TestimonialsPage />; break;
