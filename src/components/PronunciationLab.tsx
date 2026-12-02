@@ -2,26 +2,29 @@ import { useState } from 'react';
 import { Volume2, Check, X } from 'lucide-react';
 import { Card, Button, Badge } from './UI';
 import { waGroupShare } from '../lib/subscription';
-import type { PronunciationLab, LabPart } from '../lib/pronunciationLabs';
-import { tr } from '../lib/i18n';
+import { LAB_ARABIC, type PronunciationLab, type LabPart } from '../lib/pronunciationLabs';
+import { tr, uiDir } from '../lib/i18n';
 
 function speak(text: string) {
   try { const u = new SpeechSynthesisUtterance(text.replace(/[↘↗/|]/g, ' ')); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no speech */ }
 }
+
+const partKey = (p: LabPart) => (p.kind === 'rule' ? `rule-${p.rule}` : p.kind);
+const partLabel = (p: LabPart, total: number) => (p.kind === 'rule' ? tr('القاعدة {0} من {1}', [String(p.rule + 1), String(total)]) : p.kind === 'read' ? tr('القراية بصوت عالي') : p.kind === 'discuss' ? tr('مناقشة ولعبة') : tr('الواجب'));
 
 /** The session's share of the level's Pronunciation Lab (a rule with Listen & Repeat and its practice, or the read-aloud / discussion / homework).
  *  Practice gives instant right/wrong only: no points. */
 export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: PronunciationLab; parts: LabPart[]; locked: boolean; onYouGlish: (word: string) => void }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
   const first = parts[0];
+  const ar = LAB_ARABIC[lab.n];
   return <div className="stack lab">
     <Card className="lab-hero">
       <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}><Badge tone="green">Pronunciation Lab {String(lab.n).padStart(2, '0')}</Badge><Badge tone="blue">{lab.cefr} · {lab.level}</Badge></div>
-      <h2 dir="ltr" className="en" style={{ margin: '.5rem 0 .2rem' }}>{lab.title}</h2>
-      {first?.kind === 'rule' && first.rule === 0 && <>
-        <p dir="ltr" className="en" style={{ margin: 0 }}>{lab.intro}</p>
-        <div className="lab-warmup" dir="ltr"><strong>Warm up</strong>{lab.warmUp.map((w) => <p key={w} className="en">{w}</p>)}</div>
-      </>}
+      <h2 dir="ltr" className="lab-en lab-title">{lab.title}</h2>
+      {ar && <p dir="rtl" className="lab-ar-intro">{ar.intro}</p>}
+      <div className="lab-map" dir={uiDir()}><span>{tr('في السيشن دي')}:</span>{parts.map((p) => <span key={partKey(p)} className="lab-chip">{partLabel(p, lab.rules.length)}</span>)}</div>
+      {first?.kind === 'rule' && first.rule === 0 && <div className="lab-warmup lab-en" dir="ltr"><strong>Warm up</strong>{lab.warmUp.map((w) => <p key={w}>{w}</p>)}</div>}
     </Card>
 
     {parts.map((part) => {
@@ -33,21 +36,32 @@ export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: 
         const score = qs.filter(({ item, i }) => picked[i] === item.answer).length;
         return <div key={`rule-${r}`} className="stack">
           <Card className="lab-rule">
-            <div dir="ltr" className="en">
-              <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap' }}><Badge tone="green">Rule {r + 1} / {lab.rules.length}</Badge><strong style={{ fontSize: '1.15rem' }}>{rule.title}</strong><span className="lab-sounds">{rule.sounds}</span></div>
-              <ul className="lab-points">{rule.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <p className="lab-tip"><strong>Tip:</strong> {rule.tip}</p>
-              <h3 className="lab-sub">Listen &amp; Repeat</h3>
-              <div className="lab-items">{rule.items.map(([word, ipa, label], i) => <div key={`${word}-${i}`} className="lab-item">
-                <button type="button" className="icon-btn" aria-label={`${tr('استماع')} ${word}`} onClick={() => speak(word)}><Volume2 size={16} /></button>
-                <div style={{ minWidth: 0 }}><strong>{word}</strong>{ipa && <span className="lab-ipa"> {ipa}</span>}{label && <span className="lab-label">{label}</span>}</div>
-                <button type="button" className="yg-btn" onClick={() => onYouGlish(word.replace(/[^A-Za-z' ]/g, ' ').trim())}>YouGlish</button>
-              </div>)}</div>
+            <div className="lab-rule-head" dir="ltr">
+              <span className="lab-num">{r + 1}<small>/{lab.rules.length}</small></span>
+              <div><strong className="lab-rule-title">{rule.title}</strong><span className="lab-sounds">{rule.sounds}</span></div>
             </div>
+            {ar?.rules[r] && <div className="lab-ar" dir="rtl">
+              <h4>{tr('الفكرة ببساطة')}</h4>
+              <p>{ar.rules[r][0]}</p>
+              <div className="lab-ar-tip"><b>💡 {tr('جرّب الحيلة دي')}:</b> {ar.rules[r][1]}</div>
+            </div>}
+            <h3 className="lab-sub" dir={uiDir()}>🎧 {tr('اسمع وكرّر')} <small dir="ltr">Listen &amp; Repeat</small></h3>
+            <div className="lab-items" dir="ltr">{rule.items.map(([word, ipa, label], i) => <div key={`${word}-${i}`} className="lab-item">
+              <button type="button" className="lab-play" aria-label={`${tr('استماع')} ${word}`} onClick={() => speak(word)}><Volume2 size={18} /></button>
+              <div className="lab-word"><strong>{word}</strong>{(ipa || label) && <span className="lab-meta">{ipa && <span className="lab-ipa">{ipa}</span>}{label && <span className="lab-label">{label}</span>}</span>}</div>
+              <button type="button" className="yg-btn" onClick={() => onYouGlish(word.replace(/[^A-Za-z' ]/g, ' ').trim())}>YouGlish</button>
+            </div>)}</div>
+            <details className="lab-more" dir={uiDir()}>
+              <summary>{tr('الشرح بالإنجليزي')}</summary>
+              <div className="lab-en" dir="ltr">
+                <ul className="lab-points">{rule.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <p className="lab-tip"><strong>Tip:</strong> {rule.tip}</p>
+              </div>
+            </details>
           </Card>
           {qs.length > 0 && <Card>
-            <div dir="ltr" className="en">
-              <div className="row between"><h3 className="lab-sub" style={{ margin: 0 }}>Let's Practise</h3>{answered > 0 && <Badge tone={score === qs.length ? 'green' : 'blue'}>{score} / {qs.length}</Badge>}</div>
+            <div dir="ltr" className="lab-en">
+              <div className="row between"><h3 className="lab-sub" style={{ margin: 0 }}>✍️ Let's Practise <small dir={uiDir()}>{tr('تمرين')}</small></h3>{answered > 0 && <Badge tone={score === qs.length ? 'green' : 'blue'}>{score} / {qs.length}</Badge>}</div>
               <ol className="lab-quiz">{qs.map(({ item, i }) => {
                 const choice = picked[i];
                 return <li key={item.q}>
@@ -66,21 +80,21 @@ export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: 
         </div>;
       }
       if (part.kind === 'read') return <Card key="read">
-        <div dir="ltr" className="en">
-          <h3 className="lab-sub">Read Aloud</h3>
+        <div dir="ltr" className="lab-en">
+          <h3 className="lab-sub">🗣️ Read Aloud</h3>
           <p className="muted" style={{ marginTop: 0 }}>Read aloud, then say it from memory.</p>
           {lab.readAloud.map((s) => <div key={s} className="lab-read"><button type="button" className="icon-btn" aria-label={tr('استماع')} onClick={() => speak(s)}><Volume2 size={16} /></button><span>{s}</span></div>)}
         </div>
       </Card>;
       if (part.kind === 'discuss') return <Card key="discuss">
-        <div dir="ltr" className="en lab-grid">
+        <div dir="ltr" className="lab-en lab-grid">
           <div><h3 className="lab-sub">Let's Discuss</h3><ul className="lab-points">{lab.discuss.map((d) => <li key={d}>{d}</li>)}</ul></div>
           <div><h3 className="lab-sub">Game: {lab.game.title}</h3><ul className="lab-points">{lab.game.steps.map((d) => <li key={d}>{d}</li>)}</ul></div>
         </div>
       </Card>;
       return <Card key="homework" className="lab-homework">
-        <div dir="ltr" className="en">
-          <h3 className="lab-sub">Homework</h3>
+        <div dir="ltr" className="lab-en">
+          <h3 className="lab-sub">📝 Homework</h3>
           <ul className="lab-points">{lab.homework.map((h) => <li key={h}>{h}</li>)}</ul>
         </div>
         {!locked && <a className="btn btn-primary btn-md" href={waGroupShare(tr('واجب معمل النطق {0} — {1}', [String(lab.n), lab.level]))} target="_blank" rel="noreferrer">{tr('ابعت الڤويس على واتساب')}</a>}
