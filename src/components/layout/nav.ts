@@ -21,7 +21,7 @@ export const studentNav: NavItem[] = [
   { path: '/shadowing', label: 'الشادوينج', ic: Headphones },
   { path: '/play', label: 'العب واتعلم', ic: Gamepad2 },
   { path: '/resources', label: 'المصادر', ic: Library },
-  { path: '/trial', label: 'تجربة مجانية', ic: Gift },
+  { path: '/trial', label: 'ابدأ من هنا', ic: Gift },
   { path: '/testimonials', label: 'آراء طلابنا', ic: MessageSquareHeart },
   { path: '/profile', label: 'البروفايل', ic: User },
 ];
@@ -47,7 +47,7 @@ export const STUDENT_MOBILE = ['/', '/roadmap', '/materials', '/dictionary', '/s
 export const STUDENT_PRIMARY = ['/', '/roadmap', '/materials', '/shadowing', '/tasks'];
 
 const SHORT_LABELS: Record<string, string> = {
-  'خريطة المستويات': 'المستويات', 'تجربة مجانية': 'تجربة', 'آراء طلابنا': 'آراء',
+  'خريطة المستويات': 'المستويات', 'ابدأ من هنا': 'ابدأ', 'آراء طلابنا': 'آراء',
   'المستويات والجلسات': 'المستويات', 'استوديو الجرامر': 'الجرامر', 'تعديل السيشنات': 'السيشنات',
   'مراجعة النتائج': 'المراجعة', 'التاسكات والإشعارات': 'التاسكات', 'التاسكات اليومية': 'التاسكات',
   'يلا نتكلم': 'نتكلم', 'العب واتعلم': 'العب',

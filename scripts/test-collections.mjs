@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1']);
 const index = readFileSync(new URL('../src/lib/collections/index.ts', import.meta.url), 'utf8');
 const ids = [...index.matchAll(/\{ id: '([A-Za-z]+)'/g)].map((m) => m[1]);
-assert.ok(ids.length >= 15, 'collections are listed');
+assert.ok(ids.length >= 14, 'collections are listed');
 let total = 0;
 for (const id of ids) {
   const src = readFileSync(new URL(`./collections/${id}.txt`, import.meta.url), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));

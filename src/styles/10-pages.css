@@ -204,3 +204,10 @@ h1 svg{vertical-align:-3px;color:var(--green);margin-inline-end:.3rem}
 .notif-item .notif-main strong{font-size:.92rem}
 .notif-item small{font-size:.72rem}
 .notif-dot{width:.55rem;height:.55rem;border-radius:50%;background:#22c55e;flex:none}
+.feedback-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.feedback-thumb{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1220;cursor:pointer;aspect-ratio:9/16}
+.feedback-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.feedback-lightbox{gap:.6rem;background:rgba(5,9,18,.9)}
+.feedback-lightbox>img{max-height:92vh;max-width:min(520px,80vw);border-radius:14px;object-fit:contain}
+.feedback-lightbox__close{position:absolute;top:.8rem;inset-inline-end:.8rem;color:#fff}
+.feedback-lightbox__nav{color:#fff;flex:0 0 auto}
