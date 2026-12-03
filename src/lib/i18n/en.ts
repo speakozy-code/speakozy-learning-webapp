@@ -788,4 +788,11 @@ export const EN: Record<string, string> = {
   "ابدأ التمرين من جديد": "Start the practice again",
   "واجب معمل النطق {0} — {1}": "Pronunciation Lab {0} homework — {1}",
   "ابعت الڤويس على واتساب": "Send the voice note on WhatsApp",
+  "جدول الأفعال": "Verb table",
+  "دوّر في الجدول (أي شكل للفعل أو المعنى)": "Search the table (any verb form or meaning)",
+  "نوع الأفعال": "Verb type",
+  "كل الأفعال": "All verbs",
+  "الشاذة بس": "Irregular only",
+  "العادية بس": "Regular only",
+  "المعنى": "Meaning",
 };

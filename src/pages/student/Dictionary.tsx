@@ -13,6 +13,7 @@ import { Volume2 } from 'lucide-react';
 import { phon, easyExamples } from './wordHelpers';
 import { tr } from '../../lib/i18n';
 import { CollectionsPanel } from './Collections';
+import { VerbTablePanel } from './VerbTable';
 import { isSubscribed } from '../../lib/subscription';
 
 export function DictionaryPage() {
@@ -25,7 +26,7 @@ export function DictionaryPage() {
   const [globalTick, setGlobalTick] = useState(0);
   const [arCands, setArCands] = useState<string[]>([]);
   const [yg, setYg] = useState<{ word: string; accent: string } | null>(null);
-  const [tab, setTab] = useState<'search' | 'collections'>('search');
+  const [tab, setTab] = useState<'search' | 'collections' | 'verbs'>('search');
   const [info, setInfo] = useState<WordInfo | null | undefined>(undefined); // undefined = still loading
   const [ghInfo, setGhInfo] = useState<WordInfo | null>(null);
   const [moreEx, setMoreEx] = useState(false);
@@ -163,8 +164,10 @@ export function DictionaryPage() {
     <div className="dict-tabs" role="tablist">
       <button type="button" role="tab" aria-selected={tab === 'search'} className={tab === 'search' ? 'on' : ''} onClick={() => setTab('search')}>{tr('بحث في القاموس')}</button>
       <button type="button" role="tab" aria-selected={tab === 'collections'} className={tab === 'collections' ? 'on' : ''} onClick={() => setTab('collections')}>{tr('المجموعات')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'verbs'} className={tab === 'verbs' ? 'on' : ''} onClick={() => setTab('verbs')}>{tr('جدول الأفعال')}</button>
     </div>
     {tab === 'collections' && <CollectionsPanel subscribed={isSubscribed(user)} isSaved={isSaved} onSave={(item) => toggle({ word: item.word, meaning: item.meaning, arabic: item.meaning, examples: item.example ? [item.example] : [], type: 'phrase', source: 'manual' })} onYouGlish={(term) => setYg({ word: term, accent: 'us' })} />}
+    {tab === 'verbs' && <VerbTablePanel />}
     {tab === 'search' && <>
     <Card className="search-hero">
       <div className="row"><span style={{ fontSize: '1.4rem' }}>🔎</span><input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && q.trim() && !looksLikeSentence(q)) { if (isArabicText(q) && arCands[0]) showWord(arCands[0]); else showWord(q); } }} placeholder={tr('اكتب أي كلمة بالإنجليزي أو العربي... مثال: serendipity')} aria-label={tr('دوّر في الديكشنري')} /></div>
