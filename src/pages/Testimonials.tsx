@@ -4,6 +4,7 @@ import { Card, Button, Badge, SectionTitle, Empty } from '../components/UI';
 import { go } from '../App';
 import { MessageSquareHeart } from 'lucide-react';
 import { tr } from '../lib/i18n';
+import { FeedbackGallery } from '../components/FeedbackGallery';
 
 export default function TestimonialsPage() {
   const { user, data, put } = useApp();
@@ -31,6 +32,11 @@ export default function TestimonialsPage() {
   return <div className="stack">
     <div><h1><MessageSquareHeart size={22} /> {tr('آراء طلابنا')}</h1>
       <p className="muted">{tr('كلام حقيقي من طلابنا عن تجربتهم مع المحادثة — اقرأ، وشارك رأيك أنت كمان.')}</p></div>
+
+    <Card>
+      <SectionTitle title={tr('رسائل طلابنا')} />
+      <FeedbackGallery />
+    </Card>
 
     <Card>
       <SectionTitle title={tr('شارك رأيك')} action={<Badge tone="green">{tr('باسمك ومستواك')}</Badge>} />

@@ -7,6 +7,7 @@ import { go } from '../App';
 import { TRIAL_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, MessageCircle, Gift, BookOpen, Headphones, Mic } from 'lucide-react';
 import { tr } from '../lib/i18n';
+import { FeedbackGallery, FEEDBACK_COUNT } from '../components/FeedbackGallery';
 
 const WA = 'https://wa.me/201091060951?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3';
 const PRICING = siteUrl('/pricing');
@@ -33,31 +34,25 @@ export default function TrialPage() {
     </div>}
 
     <Card style={{ background: 'linear-gradient(135deg,#0b1220,#16243c)', color: '#fff', border: 0 }}>
-      <div className="brief-kicker"><Gift size={14} /> {tr('تجربة مجانية')}</div>
-      <h1 style={{ margin: '.3rem 0 .6rem' }}>{tr('جرّب Speakozy قبل ما تشترك')}</h1>
+      <div className="brief-kicker"><Gift size={14} /> {tr('اعرف عننا أكتر')}</div>
+      <h1 style={{ margin: '.3rem 0 .6rem' }}>{tr('ابدأ من هنا')}</h1>
       <p style={{ color: '#c6d4e8', lineHeight: 1.9, margin: 0 }}>
-        {tr('تقدر تشوف سيشن واحد من كل ماتيريال كتجربة، وكمان تقدر تشوف التاسكات اليومية اللي منها الشادوينج والتحدث والاستماع، وتقدر كمان تشوف السيشن التجريبية اللي هنشرح فيها نظام كل سيشن ونظام الكورس بيكون ماشي إزاي.')}
+        {tr('اتفرج على الفيديو التعريفي وتعرّف على Speakozy: إحنا مين، وبنشتغل إزاي، وإيه اللي هتلاقيه جوه الكورس والموقع.')}
       </p>
     </Card>
 
     <Card>
-      <SectionTitle title={tr('السيشن التجريبية')} action={<Badge tone="green"><Play size={12} /> {tr('فيديو')}</Badge>} />
-      <p className="muted" style={{ marginTop: 0 }}>{tr('هنشرح فيها نظام كل سيشن ونظام الكورس بيكون ماشي إزاي.')}</p>
+      <SectionTitle title={tr('إحنا مين؟')} action={<Badge tone="green"><Play size={12} /> {tr('فيديو')}</Badge>} />
+      <p className="muted" style={{ marginTop: 0 }}>{tr('فيديو قصير بيعرّفك بينا ونظام الكورس بيكون ماشي إزاي.')}</p>
       {TRIAL_VIDEO.youtubeId ? <div className="video-frame">
         <iframe referrerPolicy="strict-origin-when-cross-origin" src={youtubeEmbed(TRIAL_VIDEO.youtubeId)} title={TRIAL_VIDEO.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
       </div> : <div className="video-placeholder">
         <Play size={34} />
-        <strong>{tr('السيشن التجريبية هتضاف هنا قريبًا')}</strong>
-        <span className="muted">{tr('ابعتلنا على واتساب وهنبعتلك لينك التجربة أول بأول.')}</span>
+        <strong>{tr('الفيديو التعريفي هيتضاف هنا قريبًا')}</strong>
+        <span className="muted">{tr('ابعتلنا على واتساب لو عايز تعرف أي حاجة.')}</span>
         <SubscribeButtons size="sm" />
       </div>}
     </Card>
-
-    <div className="grid g3">
-      <Card className="stat"><div className="stat-label">{tr('من كل ماتيريال')}</div><div className="stat-value green">{tr('سيشن واحدة')}</div><div className="stat-sub">{tr('تجربة مجانية من كل مستوى —')} {levels.length} {tr('مستويات')}</div></Card>
-      <Card className="stat"><div className="stat-label">{tr('تاسكات يومية')}</div><div className="stat-value green">{tr('شادوينج · تحدث · استماع')}</div><div className="stat-sub">{tr('جرّب نظام التاسكات اليومية بنفسك')}</div></Card>
-      <Card className="stat"><div className="stat-label">{tr('الديكشنري والنطق')}</div><div className="stat-value green">YouGlish</div><div className="stat-sub">{tr('اسمع أي كلمة من متحدثين حقيقيين')}</div></Card>
-    </div>
 
     <Card>
       <SectionTitle title={tr('باقي تفاصيل الكورس')} />
@@ -67,6 +62,11 @@ export default function TrialPage() {
           <p className="muted" style={{ margin: 0, lineHeight: 1.8 }}>{tr(f.body)}</p>
         </div>)}
       </div>
+    </Card>
+
+    <Card>
+      <SectionTitle title={tr('آراء طلابنا')} action={<Badge tone="green">{FEEDBACK_COUNT}</Badge>} />
+      <FeedbackGallery />
     </Card>
 
     <Card>

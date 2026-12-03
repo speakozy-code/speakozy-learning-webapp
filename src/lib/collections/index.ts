@@ -23,7 +23,6 @@ export const COLLECTIONS: CollectionInfo[] = [
   { id: 'slang', title: 'أهم السلانج', hint: 'كلام الشارع والسوشيال' },
   { id: 'american', title: 'تعبيرات من الثقافة الأمريكية', hint: 'هتسمعها في الأفلام والمسلسلات' },
   { id: 'business', title: 'Business English', hint: 'إيميلات، اجتماعات، إنترفيو، وشغل' },
-  { id: 'verbs', title: 'الأفعال الشاذة وتصريفها', hint: 'المصدر · الماضي · التصريف التالت', extraLabel: 'التصريف' },
   { id: 'extreme', title: 'Extreme Adjectives', hint: 'بدل very + صفة', extraLabel: 'بدل' },
   { id: 'confusing', title: 'كلمات بتتلخبط', hint: 'make/do، say/tell وأخواتهم' },
   { id: 'prepositions', title: 'حروف الجر مع الأفعال والصفات', hint: 'interested in، good at، depend on' },
