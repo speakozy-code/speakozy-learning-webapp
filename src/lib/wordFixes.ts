@@ -12,7 +12,6 @@ const JUNK = new Set([
 const OFF_TOPIC = new Set([
   'football|l1-s2', 'name|l1-s5', 'house|l1-s5', 'call|l1-s6', 'small|l1-s4',
   'work|l2-s2', 'usually|l2-s2', 'friend|l2-s2', 'brother|l2-s2',
-  'false|l3-s4', 'true|l3-s4', 'listen|l3-s5', 'phone|l3-s5', 'phrases|l3-s5', 'read|l3-s5', 'listen|l3-s6', 'please|l3-s6', 'advice|l3-s7',
   'good|l8-s1', 'homesick|l8-s1', 'life|l6-s3', 'read|l6-s5', 'great|l7-s3', 'card|l7-s3', 'health|l7-s5',
   'sure|l7-s6', 'believe|l7-s6', 'definitely|l7-s6', 'plays|l7-s7', 'discuss|l11-s1', 'life|l11-s1', 'generation|l11-s1',
   'work|l11-s2', 'find|l11-s2', 'partner|l11-s2',
@@ -22,10 +21,6 @@ const ADD: [string, string, string][] = [
   ['l1-s5', 'mother', 'أم'], ['l1-s5', 'son', 'ابن'], ['l1-s5', 'daughter', 'ابنة'],
   ['l1-s6', 'tall', 'طويل'], ['l1-s6', 'short', 'قصير'],
   ['l2-s2', 'lunch', 'غداء'], ['l2-s2', 'chicken', 'دجاج'], ['l2-s2', 'rice', 'أرز'], ['l2-s2', 'juice', 'عصير'],
-  ['l3-s4', 'medicine', 'دواء'], ['l3-s4', 'fever', 'حمى'],
-  ['l3-s5', 'buy', 'يشتري'], ['l3-s5', 'price', 'سعر'], ['l3-s5', 'size', 'مقاس'],
-  ['l3-s6', 'dish', 'طبق'], ['l3-s6', 'chef', 'طاهٍ'],
-  ['l3-s7', 'match', 'مباراة'], ['l3-s7', 'player', 'لاعب'],
   ['l8-s1', 'young', 'شاب'],
   ['l6-s3', 'success', 'نجاح'], ['l6-s5', 'reply', 'يردّ'],
   ['l7-s3', 'brand', 'علامة تجارية'], ['l7-s3', 'customer', 'عميل'],
