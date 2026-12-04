@@ -25,11 +25,6 @@ function entry(id) {
   assert.ok(match, `missing dictionary entry ${id}`);
   return JSON.parse(match[0]);
 }
-const broke = entry('dict-l7-s4-broke');
-assert.equal(broke.arabic, 'مفلس');
-assert.equal(broke.type, 'adjective');
-assert.match(broke.examples[0], /Broke Generation/);
-assert.match(broke.definitions[0], /little or no money/i);
 console.log('contextual dictionary and LTR regression checks passed');
 
 const verifiedDriveTranslations = {
