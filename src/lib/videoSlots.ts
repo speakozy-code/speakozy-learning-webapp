@@ -1,8 +1,8 @@
 // أماكن فيديوهات اليوتيوب: السيشن التجريبية وفيديوهات الشادوينج لكل مستوى.
 // لما اللينكات توصل، حط معرف الفيديو (youtubeId) هنا.
 export const TRIAL_VIDEO: { youtubeId: string; title: string } = {
-  youtubeId: 'PrxzEC0PrrQ',
-  title: 'السيشن التجريبية — نظام كل سيشن ونظام الكورس',
+  youtubeId: 'xfJvpEpxRtg',
+  title: 'ابدأ من هنا — شرح الموقع',
 };
 
 export type ShadowVideo = { title: string; youtubeId: string };
