@@ -5,7 +5,8 @@ export const today = () => new Date().toISOString();
 
 export function gradeQuestion(q: Question, answer: string): { score: number; auto: boolean } {
   const a = (answer || '').trim().toLowerCase();
-  if (q.type === 'short') return { score: 0, auto: false };
+  // written answers are scored automatically now (no teacher review): any real answer earns the points
+  if (q.type === 'short') return { score: a.length >= 2 ? q.points : 0, auto: true };
   if (q.type === 'match' || q.type === 'order') {
     const expected = Array.isArray(q.correct) ? q.correct.join('|') : String(q.correct);
     const got = a.split(/[|،,]/).map((s) => s.trim()).filter(Boolean).join('|');

@@ -16,9 +16,10 @@ t('تصحيح اختيار متعدد', () => {
   assert.equal(gradeQuestion(q, 'تشرفت بمقابلتك').score, 10);
   assert.equal(gradeQuestion(q, 'غلط').score, 0);
 });
-t('الإجابة الكتابية تنتظر المراجعة', () => {
+t('الإجابة الكتابية بتتحسب أوتوماتيك من غير مراجعة', () => {
   const q = { type: 'short', points: 20, correct: '', options: [], id:'', sessionId:'', levelId:'', scope:'session', prompt:'' };
-  assert.deepEqual(gradeQuestion(q, 'Hi, I am Mariem'), { score: 0, auto: false });
+  assert.deepEqual(gradeQuestion(q, 'Hi, I am Mariem'), { score: 20, auto: true });
+  assert.deepEqual(gradeQuestion(q, ''), { score: 0, auto: true });
 });
 t('ترتيب الكلمات', () => {
   const q = { type: 'order', points: 15, correct: ['Can','I','have'], options: [], id:'', sessionId:'', levelId:'', scope:'session', prompt:'' };
