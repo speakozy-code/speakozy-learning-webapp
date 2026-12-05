@@ -34,8 +34,10 @@ export function TasksPage() {
       if ((existing.status || 'approved') === 'approved') return; // approved by the teacher: can't be undone
       await remove('taskCompletions', existing.id);
     } else {
-      await put('taskCompletions', { taskId: t.id, studentId: user!.id, completedAt: today(), status: 'pending' });
-      await grantScore(user!.id, 'task', scoreRule(data.settings.scoreRules, 'taskPending'), `task-pending-${t.id}`);
+      // no teacher approval: finishing the task earns its points right away
+      await put('taskCompletions', { taskId: t.id, studentId: user!.id, completedAt: today(), status: 'approved' });
+      const pts = scoreRule(data.settings.scoreRules, 'taskPending') + scoreRule(data.settings.scoreRules, 'taskApproved');
+      if (pts > 0) await grantScore(user!.id, 'task', pts, `task-approved-${t.id}`);
     }
   }
   return <div className="stack">

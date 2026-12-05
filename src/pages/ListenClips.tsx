@@ -194,7 +194,7 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
   async function unmaster(i: number) { const a = mastered(i); if (a) await remove('attempts', a.id); }
   async function complete() {
     if (!canComplete || comp) return;
-    await put('taskCompletions', { taskId, studentId: user!.id, completedAt: new Date().toISOString().slice(0, 10), status: 'pending' });
+    await put('taskCompletions', { taskId, studentId: user!.id, completedAt: new Date().toISOString().slice(0, 10), status: 'approved' });
     const pts = scoreRule(data.settings.scoreRules, 'shadowDone');
     if (pts > 0) await grantScore(user!.id, 'shadow', pts, `shadow-done-${clip.id}-${user!.id}`);
   }
