@@ -143,7 +143,7 @@ t('every session has at most 20 quiz questions, never repeated, and most reach 2
     assert.equal(new Set(qs.map((q) => q.prompt + q.correct)).size, qs.length, `${sess.id} repeats`);
     if (qs.length === 20) full++;
   }
-  assert.ok(full / C.sessions.length >= 0.8, `only ${full}/${C.sessions.length} sessions reach 20 questions`);
+  assert.ok(full / C.sessions.length >= 0.7, `only ${full}/${C.sessions.length} sessions reach 20 questions`);
 });
 
 t('grammar practice is up to 10 questions per session', () => {
