@@ -42,16 +42,16 @@ function loadYT(): Promise<any> {
   return apiPromise;
 }
 
-export type PlayerApi = { playRange: (a: number, b: number, rate?: number, loop?: boolean) => void; pause: () => void; now: () => number };
-type PlayerProps = { lock?: boolean; videoId: string; start: number; onTime?: (t: number) => void; onBroken?: () => void; onReady?: () => void };
+export type PlayerApi = { playRange: (a: number, b: number, rate?: number, loop?: boolean) => void; pause: () => void; now: () => number; toggle: (fallback?: { a: number; b: number; rate?: number; loop?: boolean }) => 'paused' | 'resumed' | 'restarted' | 'none' };
+type PlayerProps = { lock?: boolean; onTap?: () => void; videoId: string; start: number; onTime?: (t: number) => void; onBroken?: () => void; onReady?: () => void };
 
 /** YouTube player that plays only a chosen range (and can loop it or slow it down). */
-const ClipPlayer = forwardRef<PlayerApi, PlayerProps>(function ClipPlayer({ lock = true, videoId, start, onTime, onBroken, onReady }, ref) {
+const ClipPlayer = forwardRef<PlayerApi, PlayerProps>(function ClipPlayer({ lock = true, onTap, videoId, start, onTime, onBroken, onReady }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<any>(null);
   const range = useRef<{ a: number; b: number; loop: boolean } | null>(null);
   const [ready, setReady] = useState(false);
-  const cbs = useRef({ onTime, onBroken, onReady }); cbs.current = { onTime, onBroken, onReady };
+  const cbs = useRef({ onTime, onBroken, onReady, onTap }); cbs.current = { onTime, onBroken, onReady, onTap };
 
   useEffect(() => {
     let dead = false; let timer: any;
@@ -84,11 +84,21 @@ const ClipPlayer = forwardRef<PlayerApi, PlayerProps>(function ClipPlayer({ lock
     },
     pause() { range.current = null; try { player.current?.pauseVideo(); } catch {} },
     now() { try { return player.current?.getCurrentTime() || 0; } catch { return 0; } },
+    /** Tap on the video: pause if playing, resume inside the chosen range, or start the range again once it has ended. */
+    toggle(fallback) {
+      const p = player.current; if (!p?.getPlayerState) return 'none';
+      let state = -1; try { state = p.getPlayerState(); } catch {}
+      if (state === 1 || state === 3) { try { p.pauseVideo(); } catch {} return 'paused'; }
+      const r = range.current; let t = 0; try { t = p.getCurrentTime(); } catch {}
+      if (r && t >= r.a - 0.5 && t < r.b - 0.05) { try { p.playVideo(); } catch {} return 'resumed'; }
+      if (fallback) { range.current = { a: fallback.a, b: fallback.b, loop: !!fallback.loop }; p.setPlaybackRate(fallback.rate ?? 1); p.seekTo(fallback.a, true); p.playVideo(); return 'restarted'; }
+      return 'none';
+    },
   }), [ready]);
 
   return <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 12, overflow: 'hidden' }}>
     <div ref={host} style={{ position: 'absolute', inset: 0 }} />
-    {lock && <div style={{ position: 'absolute', inset: 0, zIndex: 2 }} />}
+    {lock && <div role="button" aria-label="play / pause" onClick={() => cbs.current.onTap?.()} style={{ position: 'absolute', inset: 0, zIndex: 2, cursor: onTap ? 'pointer' : 'default' }} />}
   </div>;
 });
 
@@ -180,6 +190,12 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
   }
   function startActive() { if (active === null) return; const [a, b] = range(active); card.current?.playRange(a, b, (rates[active] || 1), !!loops[active]); }
   useEffect(() => { startActive(); }, [rates[active ?? -1], loops[active ?? -1]]);
+  function tapMain() { card.current?.pause(); main.current?.toggle({ a: clip.start, b: clip.end, rate: mainRate, loop: false }); }
+  function tapCard(i: number) {
+    main.current?.pause();
+    const [a, b] = range(i);
+    if (card.current?.toggle({ a, b, rate: rates[i] || 1, loop: !!loops[i] }) === 'restarted') setPlays((p) => ({ ...p, [i]: (p[i] || 0) + 1 }));
+  }
   function playAll() { card.current?.pause(); setActive(null); main.current?.playRange(clip.start, clip.end, mainRate, false); }
   async function reveal(i: number) {
     if (opened(i)) return;
@@ -212,7 +228,7 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
       </div></Card>
       <Card className="sh-player"><div className="stack">
         <b>{tr('الفيديو الكامل')}</b>
-        <ClipPlayer ref={main} videoId={clip.youtubeId} start={clip.start} onBroken={() => setBroken(true)} />
+        <ClipPlayer ref={main} videoId={clip.youtubeId} start={clip.start} onTap={tapMain} onBroken={() => setBroken(true)} />
         <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap' }}><Button onClick={playAll}><Play size={16} /> {tr('شغّل الكليب كله')}</Button>
           <SpeedPick value={mainRate} onChange={setMainRate} /></div>
       </div></Card>
@@ -227,7 +243,7 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
         return <Card key={i} className={`sh-line${ok ? ' is-done' : ''}`}><div className="stack">
           <div className="row between"><b>{tr('جملة')} {i + 1}</b>{ok && <Badge tone="green">{tr('اتقنتها ✓')}</Badge>}</div>
           {active === i
-            ? <ClipPlayer key={`c${i}`} ref={card} videoId={clip.youtubeId} start={range(i)[0]} onReady={startActive} onBroken={() => setBroken(true)} />
+            ? <ClipPlayer key={`c${i}`} ref={card} videoId={clip.youtubeId} start={range(i)[0]} onTap={() => tapCard(i)} onReady={startActive} onBroken={() => setBroken(true)} />
             : <div onClick={() => playCard(i)} style={{ aspectRatio: '16/9', background: '#111', borderRadius: 12, display: 'grid', placeItems: 'center', color: '#fff', cursor: 'pointer' }}><Play size={36} /></div>}
           <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap' }}>
             <Button size="sm" onClick={() => playCard(i)}><Play size={14} /> {tr('اسمع')}</Button>
