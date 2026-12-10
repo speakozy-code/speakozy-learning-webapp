@@ -2,6 +2,7 @@ import type { AppData } from '../types';
 import type { RawQ } from './content/types.ts';
 import { GRAMMAR_QUESTIONS } from './content/grammarQuestions.ts';
 import { TASK_QUESTIONS } from './content/taskQuestions.ts';
+import { TASK_READINGS, TASK_EXTRA_QUESTIONS } from './content/taskReadings.ts';
 import { TALK_QUESTIONS } from './content/talk.ts';
 import { grammarFor } from './grammar/index.ts';
 import { grammarQuestions, shuffle, type GeneratedQuestion } from './grammarQuiz.ts';
@@ -72,6 +73,8 @@ export function getBank(data: Pick<AppData, 'levels' | 'sessions' | 'dictionary'
     for (const s of sessions) {
       const mine: SessionBank['tasks'] = [];
       for (const q of TASK_QUESTIONS[s.id] || []) if (mine.length < 2 && claim(textKey(q))) mine.push({ text: q, source: 'authored' });
+      // reading-task questions and the extra questions of single-lesson weeks are reserved too
+      for (const q of [...(TASK_EXTRA_QUESTIONS[s.id] || []), ...(TASK_READINGS[s.id] || []).map((r) => r[1])]) claim(textKey(q));
       taskPlan.set(s.id, mine);
     }
     for (const s of sessions) {

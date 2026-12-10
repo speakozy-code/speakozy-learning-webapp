@@ -109,24 +109,26 @@ t('admin grants student access by email only, no password', () => {
   assert.throws(() => buildStudentAccount({ name: 'A', email: 'nope', levelId: 'l1', maxLevelId: 'l1' }));
 });
 
-t('daily tasks: 4 per week = next 2 topics x 2 questions, tied to level, topic and week', () => {
+t('daily tasks: 6 per week = 4 questions + 2 readings about that week\'s 2 topics, tied to level, topic and week', () => {
   const tasks = buildDailyTasks(C.levels, C.sessions);
   assert.ok(tasks.length > 0);
   for (const level of C.levels) {
     const topics = C.sessions.filter((x) => x.levelId === level.id).sort((a, b) => a.order - b.order);
     const mine = tasks.filter((x) => x.targetId === level.id);
-    assert.equal(mine.length, topics.length * 2, `${level.id} task count`);
     const weeks = [...new Set(mine.map((x) => x.week))].sort((a, b) => a - b);
     assert.equal(weeks.length, Math.ceil(topics.length / 2), `${level.id} weeks`);
+    assert.equal(mine.length, weeks.length * 6, `${level.id} task count`);
     weeks.forEach((w, wi) => {
       const inWeek = mine.filter((x) => x.week === w);
       const expectedTopics = topics.slice(wi * 2, wi * 2 + 2);
-      assert.equal(inWeek.length, expectedTopics.length * 2, `${level.id} week ${w} size`);
-      if (wi < weeks.length - 1 || topics.length % 2 === 0) assert.equal(inWeek.length, 4);
-      for (const topic of expectedTopics) assert.equal(inWeek.filter((x) => x.sessionIds[0] === topic.id).length, 2, `${topic.id} needs 2 questions`);
+      assert.equal(inWeek.length, 6, `${level.id} week ${w} size`);
+      assert.equal(inWeek.filter((x) => x.kind === 'speaking').length, 4, `${level.id} week ${w} questions`);
+      assert.equal(inWeek.filter((x) => x.kind === 'reading').length, 2, `${level.id} week ${w} readings`);
+      assert.deepEqual([...new Set(inWeek.map((x) => x.sessionIds[0]))], expectedTopics.map((x) => x.id), `${level.id} week ${w} topics`);
+      assert.deepEqual(inWeek.map((x) => x.order), [1, 2, 3, 4, 5, 6].map((n) => wi * 6 + n), `${level.id} week ${w} order`);
     });
   }
-  assert.ok(tasks.every((x) => x.targetType === 'level' && x.week >= 1 && x.topic && x.instructions.length === 1 && x.instructions[0].trim()));
+  assert.ok(tasks.every((x) => x.targetType === 'level' && x.week >= 1 && x.topic && x.instructions.length === (x.kind === 'reading' ? 2 : 1) && x.instructions.every((i) => i.trim())));
   assert.equal(new Set(tasks.map((x) => x.id)).size, tasks.length);
   assert.ok(tasks.filter((x) => x.source === 'authored').every((x) => x.instructions[0].length > 25), 'authored task questions are real prompts');
   assert.ok(tasks.every((x) => x.source === 'authored' || x.badge.includes('General')), 'generated questions are flagged');
