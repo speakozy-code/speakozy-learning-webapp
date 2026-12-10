@@ -4,20 +4,7 @@ import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const testimonials = [
-  // Arabic testimonials first
-  "حقيقي أتمنى منساش المرة اللي دخلت معاكم فيها، كنت في الأول محروج جداً أتكلم، بس مع الوقت مجرد أقل من ساعة بدأت آخد راحتي، وحقيقي من أحسن التجارب اللي مريت بيها في حياتي ♥️",
-  "السلام عليكم ورحمة الله وبركاته، إزيك يا أحمد أخبارك إيه. بجد أنا كنت متخوفة جداً من فكرة إني آخد كورس إنجليزي أونلاين، بس بصراحة الكورس تحفة جداً، وفعلاً مش بحس بملل خالص طول فترة السيشن الساعتين بسبب الـ games والتفاعل المستمر.",
-  "والله الكورس ممتاز جداً ومستوايا من زيرو بقيت بعرف أتكلم وأكوّن جمل ومستوايا بقى أحسن كتير، ومش بحس بوقت الكورس بسبب أسلوب حضرتك البسيط والألعاب اللي في السيشن والتاسكات الفيديوهات ومخلياني مش بسيب يوم غير وأنا عملت حاجة بالإنجلش.",
-  "السيشن أكثر من رائع بنعمل activities كتير و games وده بيساعدنا نتعلم ونتكلم بطلاقة، وكمان shadowing و reading وممكن نصحح الأخطاء لبعض وإحنا بنتكلم، وده كمان بيساعدنا نتعلم من أخطاء بعض ونوصل لمرحلة إننا نتكلم من غير ما نفكر.",
-  "بصراحة قبل ما أنضم للكورس ده كنت بدور على كورس إنجليزي مختلف مش تقليدي ومش ممل. كنت محتاجة مكان يخليني أتعلم براحتي من غير ضغط أو خوف من الغلط. من أول سيشن حسّيت إن الكورس ده تجربة مختلفة فعلًا.",
-  "أكتر حاجة نفعت معايا جداً في الإنجليزي وكسرت حاجز الخوف إني أتكلم، والسيشنات لطيفة جداً وساعدتني كتير إني أطور من الإنجليزي بتاعي.",
-  // English testimonials
-  "The session was really good and well-organized by the instructor. I'm also happy that there were people with different English levels, so everyone could learn from each other.",
-  "The session was really entertaining and enjoyable. Thanks a lot for your efforts with us. And also about the information that you send it to us every day on the group.",
-  "To be honest, I enjoyed today's session. The way you explained the words made everything much clearer and easier to understand. I also liked the variety of ideas you shared.",
-  "As always, the session was amazing, and your explanation was really appreciated. The discussions were very interesting, and each time they become even more enjoyable than before.",
-];
+const feedbackImages = Array.from({ length: 25 }, (_, i) => `/feedback/f${String(i + 1).padStart(2, "0")}.webp`);
 
 const TestimonialsSection = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -25,6 +12,7 @@ const TestimonialsSection = () => {
     [Autoplay({ delay: 3500, stopOnInteraction: true, stopOnMouseEnter: true })]
   );
   
+  const [lightbox, setLightbox] = useState<number | null>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
@@ -53,7 +41,7 @@ const TestimonialsSection = () => {
               تجارب حقيقية
             </span>
             <h2 className="text-3xl md:text-5xl font-black mb-4">آراء طلاب Speakozy</h2>
-            <p className="text-muted-foreground text-center max-w-2xl mx-auto text-lg leading-relaxed">شوف بنفسك تجارب طلابنا الحقيقية</p>
+            <p className="text-muted-foreground text-center max-w-2xl mx-auto text-lg leading-relaxed">رسائل حقيقية من طلابنا — دوس على أي صورة عشان تكبّرها</p>
           </div>
         </Reveal>
 
@@ -77,19 +65,16 @@ const TestimonialsSection = () => {
 
             <div className="overflow-hidden p-4 -m-4" ref={emblaRef}>
               <div className="flex backface-hidden gap-4 md:gap-6 touch-pan-y">
-                {testimonials.map((text, i) => (
-                  <div key={i} className="flex-[0_0_100%] sm:flex-[0_0_45%] lg:flex-[0_0_30%] min-w-0 relative">
-                    <div className="bg-card border border-border rounded-2xl md:rounded-3xl p-5 md:p-8 h-full hover:border-primary/50 transition-all duration-300 shadow-sm shadow-black/5 flex flex-col justify-between min-h-[220px] md:min-h-[250px] relative overflow-hidden group">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500" />
-                      <p className="text-foreground/90 font-medium leading-relaxed text-sm md:text-base" dir={i >= 6 ? "ltr" : "rtl"}>
-                        "{text}"
-                      </p>
-                      <div className="flex items-center gap-1 mt-4 md:mt-6 text-primary">
-                        {"★★★★★".split("").map((s, j) => (
-                          <span key={j} className="text-base md:text-lg drop-shadow-sm">{s}</span>
-                        ))}
-                      </div>
-                    </div>
+                {feedbackImages.map((src, i) => (
+                  <div key={src} className="flex-[0_0_70%] sm:flex-[0_0_40%] lg:flex-[0_0_24%] min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setLightbox(i)}
+                      className="block w-full bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/50 transition-all duration-300"
+                      aria-label={`رأي طالب ${i + 1}`}
+                    >
+                      <img src={src} alt={`رأي طالب ${i + 1}`} loading="lazy" className="w-full h-auto block" />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -98,6 +83,28 @@ const TestimonialsSection = () => {
           </div>
         </Reveal>
       </div>
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            className="absolute top-4 right-4 text-white text-3xl leading-none"
+            onClick={() => setLightbox(null)}
+            aria-label="إغلاق"
+          >
+            ×
+          </button>
+          <img
+            src={feedbackImages[lightbox]}
+            alt={`رأي طالب ${lightbox + 1}`}
+            className="max-h-[90vh] max-w-full rounded-xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </section>
   );
 };
