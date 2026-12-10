@@ -9,7 +9,7 @@ const feedbackImages = Array.from({ length: 25 }, (_, i) => `/feedback/f${String
 const TestimonialsSection = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, direction: "rtl", align: "center", skipSnaps: false },
-    [Autoplay({ delay: 3500, stopOnInteraction: true, stopOnMouseEnter: true })]
+    [Autoplay({ delay: 2200, stopOnInteraction: false, stopOnMouseEnter: false })]
   );
   
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -64,9 +64,9 @@ const TestimonialsSection = () => {
             </button>
 
             <div className="overflow-hidden p-4 -m-4" ref={emblaRef}>
-              <div className="flex backface-hidden gap-4 md:gap-6 touch-pan-y">
+              <div className="flex backface-hidden gap-3 md:gap-4 touch-pan-y">
                 {feedbackImages.map((src, i) => (
-                  <div key={src} className="flex-[0_0_70%] sm:flex-[0_0_40%] lg:flex-[0_0_24%] min-w-0">
+                  <div key={src} className="flex-[0_0_42%] sm:flex-[0_0_26%] lg:flex-[0_0_16%] min-w-0">
                     <button
                       type="button"
                       onClick={() => setLightbox(i)}
