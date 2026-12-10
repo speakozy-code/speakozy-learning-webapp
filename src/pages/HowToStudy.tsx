@@ -3,7 +3,6 @@ import { Card, Badge, SectionTitle } from '../components/UI';
 import { HOWTO_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, GraduationCap } from 'lucide-react';
 import { tr, uiDir } from '../lib/i18n';
-import { OnboardingBanner, OnboardingNext } from '../components/OnboardingStep';
 
 // سكريبت الفيديو مكتوب تحته. كل النصوص هنا بتعدّي على tr().
 const BEFORE = 'بص على كلمات الجلسة وانطقها بصوتك. مش لازم تحفظها، بس خلي ودنك تعرفها. وجهّز سؤال واحد تحب تسأله في الحصة.';
@@ -29,8 +28,6 @@ const REMEMBER = [
 export default function HowToStudyPage() {
   const dir = uiDir();
   return <div className="stack trial-page">
-    <OnboardingBanner step={2} />
-
     <Card style={{ background: 'linear-gradient(135deg,#0b1220,#16243c)', color: '#fff', border: 0 }}>
       <div className="brief-kicker"><GraduationCap size={14} /> {tr('طريقة المذاكرة')}</div>
       <h1 style={{ margin: '.3rem 0 .6rem' }}>{tr('اذاكر ازاي')}</h1>
@@ -77,7 +74,5 @@ export default function HowToStudyPage() {
 
       <p style={{ lineHeight: 1.9, marginBottom: 0 }}><strong>{tr('شكرًا ليكم')}</strong><br />Speakozy team<br /><span dir="ltr">anyone can speak English</span></p>
     </Card>
-
-    <OnboardingNext step={2} />
   </div>;
 }
