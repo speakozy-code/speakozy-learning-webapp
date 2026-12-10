@@ -20,7 +20,6 @@ import TestimonialsPage from './pages/Testimonials';
 import { AdminDashboard, StudentsPage, CurriculumPage, ContentPage, GrammarStudioPage, QuizzesPage, ReviewsPage, OperationsPage, AdminSettingsPage, CertificatesPage, AdminWordsPage, TaskReviewsPage } from './pages/Admin';
 import { tr, useLang } from './lib/i18n';
 import HowToStudyPage from './pages/HowToStudy';
-import { ONBOARDING_ROUTES, useOnboardingPending } from './lib/onboarding';
 
 class ErrorBoundary extends React.Component<any, { error: any }> {
   state = { error: null as any };
@@ -49,12 +48,7 @@ export function useRoute() {
 export default function App() {
   const { user, ready, demo } = useApp();
   useLang(); // re-render the whole page when the UI language changes
-  const rawRoute = useRoute();
-  const onboarding = useOnboardingPending(user);
-  // a first-time student only gets «من نحن» and «اذاكر ازاي» until he finishes them
-  const held = onboarding && !ONBOARDING_ROUTES.includes(rawRoute);
-  const route = held ? '/trial' : rawRoute;
-  useEffect(() => { if (held) window.location.hash = '#/trial'; }, [held, rawRoute]);
+  const route = useRoute();
   const toast = useToast();
   const [recovering, setRecovering] = useState(openedFromRecoveryLink);
   useEffect(() => sbOnPasswordRecovery(() => setRecovering(true)), []);

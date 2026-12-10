@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ListChecks, Brain, ChevronLeft, Check } from 'lucide-react';
+import { BookOpen, ListChecks, Brain, ChevronLeft, Check, Info, GraduationCap } from 'lucide-react';
 import { useApp } from '../../lib/store';
 import { go } from '../../App';
 import { PageTour } from '../../components/Tour';
@@ -55,6 +55,10 @@ export function StudentDashboard() {
 
   return <div className="stack">
     <PageTour id="dashboard" />
+    <div className="grid g2">
+      <button className="btn btn-primary" style={{ padding: '1rem', fontSize: '1.05rem' }} onClick={() => go('/how-to-study')}><GraduationCap size={20} /> {tr('اذاكر ازاي')}</button>
+      <button className="btn btn-primary" style={{ padding: '1rem', fontSize: '1.05rem' }} onClick={() => go('/trial')}><Info size={20} /> {tr('من نحن')}</button>
+    </div>
     <div className="home-grid">
       <section className="home-plan">
         <p className="home-hello">{tr('أهلًا يا')} {firstName}</p>

@@ -7,8 +7,6 @@ import { go } from '../App';
 import { TRIAL_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, MessageCircle, Gift, BookOpen, Headphones, Mic } from 'lucide-react';
 import { tr } from '../lib/i18n';
-import { OnboardingBanner, OnboardingNext } from '../components/OnboardingStep';
-import { useOnboardingPending } from '../lib/onboarding';
 import { FeedbackGallery } from '../components/FeedbackGallery';
 import { FEEDBACK_COUNT } from '../lib/feedbackQuotes';
 
@@ -29,15 +27,12 @@ const COURSE_FACTS = [
 
 export default function TrialPage() {
   const { user, data } = useApp();
-  const onboarding = useOnboardingPending(user);
   const levels = [...data.levels].sort((a, b) => a.order - b.order);
   return <div className="stack trial-page">
     {!user && <div className="trial-topbar">
       <div className="auth-brand"><span className="brand-dot" /> SPEAKOZY</div>
       <Button size="sm" onClick={() => go('/')}>{tr('تسجيل الدخول')}</Button>
     </div>}
-
-    <OnboardingBanner step={1} />
 
     <Card style={{ background: 'linear-gradient(135deg,#0b1220,#16243c)', color: '#fff', border: 0 }}>
       <div className="brief-kicker"><Gift size={14} /> {tr('اعرف عننا أكتر')}</div>
@@ -83,7 +78,7 @@ export default function TrialPage() {
       <p className="muted" style={{ lineHeight: 1.8 }}>{tr('من E1 لحد Upper 2 — كل مستوى فيه جلسات مباشرة وكلمات وجرامر وتمارين محادثة، وتاسكات يومية على الجروب.')}</p>
     </Card>
 
-    {onboarding ? <OnboardingNext step={1} /> : <Card style={{ textAlign: 'center' }}>
+    <Card style={{ textAlign: 'center' }}>
       <h2 style={{ marginTop: 0 }}>{tr('جاهز تبدأ؟')}</h2>
       <p className="muted">{tr('احجز تحديد مستوى مجاني، أو شوف الباقات واختار اللي يناسبك.')}</p>
       <div className="row" style={{ justifyContent: 'center' }}>
@@ -92,6 +87,6 @@ export default function TrialPage() {
         <a className="btn btn-ghost" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={14} /> {tr('واتساب')}</a>
         {!user && <Button variant="ghost" onClick={() => go('/')}>{tr('سجّل دلوقتي')}</Button>}
       </div>
-    </Card>}
+    </Card>
   </div>;
 }
