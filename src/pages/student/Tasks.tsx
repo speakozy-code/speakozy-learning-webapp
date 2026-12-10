@@ -85,6 +85,7 @@ export function TasksPage() {
                     </div>
                     {taskLocked(t) ? <div className="lock-cover" dir={uiDir()}>{tr('🔒 اشترك معانا علشان تكمل')}</div> : <div className="task-instructions" dir="ltr">
                       {(t.instructions || []).map((ins, i) => <div key={i} className="task-ins"><span>{ins}</span></div>)}
+                      {t.url && <a className="btn btn-primary btn-sm" dir={uiDir()} href={t.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: '.5rem' }}>▶ {tr('افتح الفيديو على يوتيوب')}</a>}
                       {t.source === 'generated' && <div className="muted" dir={uiDir()} style={{ fontSize: '.78rem', marginTop: '.4rem', textAlign: 'right' }}>{tr('سؤال عام على موضوع السيشن — ملف السيشن مفيهوش سؤال محادثة لده.')}</div>}
                     </div>}
                   </div>;

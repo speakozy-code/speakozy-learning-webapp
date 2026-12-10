@@ -5,6 +5,7 @@ import { getBank, questionKey, GRAMMAR_PRACTICE_SIZE, SESSION_QUIZ_SIZE } from '
 import { GRAMMAR_QUESTIONS as G } from '../src/lib/content/grammarQuestions.ts';
 import { TASK_QUESTIONS as T } from '../src/lib/content/taskQuestions.ts';
 import { TASK_READINGS as R, TASK_EXTRA_QUESTIONS as X } from '../src/lib/content/taskReadings.ts';
+import { TASK_LISTENING as L } from '../src/lib/content/taskListening.ts';
 import { TALK_QUESTIONS } from '../src/lib/content/talk.ts';
 import { fixWords, mergeWords } from '../src/lib/wordFixes.ts';
 import { setGrammarOverrides, grammarFor } from '../src/lib/grammar/index.ts';
@@ -57,7 +58,7 @@ t('ids are unique inside the site', () => {
   }
 });
 
-t('daily tasks are authored: 4 questions + 2 readings a week, all different from every practice text', () => {
+t('daily tasks are authored: 4 questions + 2 readings (listening from Pre 3 up) a week, all different from every practice text', () => {
   const tasks = buildDailyTasks(C.levels, C.sessions);
   const texts = new Set();
   for (const s of C.sessions) {
@@ -65,9 +66,12 @@ t('daily tasks are authored: 4 questions + 2 readings a week, all different from
     const mine = tasks.filter((x) => x.sessionIds?.[0] === s.id);
     const lone = C.sessions.filter((x) => x.levelId === s.levelId).length % 2 === 1 && s.order === C.sessions.filter((x) => x.levelId === s.levelId).length;
     assert.equal((X[s.id] || []).length, lone ? 2 : 0, `${s.id} extra questions`);
-    assert.equal((R[s.id] || []).length, lone ? 2 : 1, `${s.id} readings`);
+    const listening = C.levels.find((l) => l.id === s.levelId).order >= 6;
+    assert.equal((R[s.id] || []).length, listening ? 0 : lone ? 2 : 1, `${s.id} readings`);
+    assert.equal((L[s.id] || []).length, listening ? (lone ? 2 : 1) : 0, `${s.id} listening clips`);
     assert.equal(mine.filter((x) => x.kind === 'speaking').length, lone ? 4 : 2, `${s.id} questions`);
-    assert.equal(mine.filter((x) => x.kind === 'reading').length, lone ? 2 : 1, `${s.id} reading tasks`);
+    assert.equal(mine.filter((x) => x.kind === (listening ? 'listening' : 'reading')).length, lone ? 2 : 1, `${s.id} reading/listening tasks`);
+    assert.equal(mine.filter((x) => x.kind === 'listening').every((x) => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(x.url) && x.title.includes('Listening')), true, `${s.id} listening links`);
     assert.ok(mine.every((x) => x.source === 'authored'), `${s.id} tasks must be authored`);
   }
   for (const [id, list] of Object.entries(R)) for (const [text, q] of list) {
@@ -75,6 +79,8 @@ t('daily tasks are authored: 4 questions + 2 readings a week, all different from
     assert.ok(w >= 40 && w <= 100, `${id} reading length ${w}`);
     assert.ok(q.trim().length > 20, `${id} reading question`);
   }
+  const urls = Object.values(L).flat().map((v) => v.url);
+  assert.equal(new Set(urls).size, urls.length, 'every listening video is used once');
   for (const x of tasks) {
     const parts = x.kind === 'reading' ? [x.instructions[0], x.instructions[1]] : [x.instructions[0]];
     for (const p of parts) { const k = norm(p); assert.ok(!texts.has(k), `task repeats: ${p}`); texts.add(k); }
