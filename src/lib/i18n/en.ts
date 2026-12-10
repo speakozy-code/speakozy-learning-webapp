@@ -784,6 +784,6 @@ export const EN: Record<string, string> = {
   "فيديو قصير بيعرّفك بينا ونظام الكورس بيكون ماشي إزاي.": "A short video that introduces us and how the course works.",
   "الفيديو التعريفي هيتضاف هنا قريبًا": "The intro video will be added here soon",
   "ابعتلنا على واتساب لو عايز تعرف أي حاجة.": "Message us on WhatsApp if you want to know anything.",
-  "رأي طالب": "Student feedback",
+  "طالب في Speakozy": "A Speakozy student",
   "رسائل طلابنا": "Messages from our students",
 };
