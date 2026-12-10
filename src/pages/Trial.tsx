@@ -7,7 +7,8 @@ import { go } from '../App';
 import { TRIAL_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, MessageCircle, Gift, BookOpen, Headphones, Mic } from 'lucide-react';
 import { tr } from '../lib/i18n';
-import { FeedbackGallery, FEEDBACK_COUNT } from '../components/FeedbackGallery';
+import { FeedbackGallery } from '../components/FeedbackGallery';
+import { FEEDBACK_COUNT } from '../lib/feedbackQuotes';
 
 const WA = 'https://wa.me/201091060951?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3';
 const PRICING = siteUrl('/pricing');
