@@ -2,7 +2,13 @@
 // لما اللينكات توصل، حط معرف الفيديو (youtubeId) هنا.
 export const TRIAL_VIDEO: { youtubeId: string; title: string } = {
   youtubeId: 'xfJvpEpxRtg',
-  title: 'ابدأ من هنا — شرح الموقع',
+  title: 'من نحن — شرح الموقع',
+};
+
+// فيديو «اذاكر ازاي» — تبويب لوحده، والسكريبت مكتوب تحته.
+export const HOWTO_VIDEO: { youtubeId: string; title: string } = {
+  youtubeId: 'VNvUhZ-NFKc',
+  title: 'اذاكر ازاي',
 };
 
 export type ShadowVideo = { title: string; youtubeId: string };

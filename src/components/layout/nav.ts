@@ -1,7 +1,7 @@
 import {
   Home, Map, FolderOpen, BookOpen, ListChecks, User,
   LayoutDashboard, Users, Layers, FileText, PenLine, Inbox, Award, Settings,
-  Headphones, Gift, MessageSquareHeart, Mic2, Gamepad2, Library, Brain, ClipboardCheck, BellRing,
+  Headphones, Info, GraduationCap, MessageSquareHeart, Mic2, Gamepad2, Library, Brain, ClipboardCheck, BellRing,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { tr } from '../../lib/i18n';
@@ -12,6 +12,8 @@ export const WA_LINK = 'https://wa.me/201091060951?text=%D8%A3%D8%B1%D9%8A%D8%AF
 
 export const studentNav: NavItem[] = [
   { path: '/', label: 'الرئيسية', ic: Home },
+  { path: '/trial', label: 'من نحن', ic: Info },
+  { path: '/how-to-study', label: 'اذاكر ازاي', ic: GraduationCap },
   { path: '/roadmap', label: 'خريطة المستويات', ic: Map },
   { path: '/materials', label: 'الماتيريال', ic: FolderOpen },
   { path: '/dictionary', label: 'الديكشنري', ic: BookOpen },
@@ -21,7 +23,6 @@ export const studentNav: NavItem[] = [
   { path: '/shadowing', label: 'الشادوينج', ic: Headphones },
   { path: '/play', label: 'العب واتعلم', ic: Gamepad2 },
   { path: '/resources', label: 'المصادر', ic: Library },
-  { path: '/trial', label: 'ابدأ من هنا', ic: Gift },
   { path: '/testimonials', label: 'آراء طلابنا', ic: MessageSquareHeart },
   { path: '/profile', label: 'البروفايل', ic: User },
 ];
@@ -47,7 +48,7 @@ export const STUDENT_MOBILE = ['/', '/roadmap', '/materials', '/dictionary', '/s
 export const STUDENT_PRIMARY = ['/', '/roadmap', '/materials', '/shadowing', '/tasks'];
 
 const SHORT_LABELS: Record<string, string> = {
-  'خريطة المستويات': 'المستويات', 'ابدأ من هنا': 'ابدأ', 'آراء طلابنا': 'آراء',
+  'خريطة المستويات': 'المستويات', 'من نحن': 'من نحن', 'آراء طلابنا': 'آراء',
   'المستويات والجلسات': 'المستويات', 'استوديو الجرامر': 'الجرامر', 'تعديل السيشنات': 'السيشنات',
   'مراجعة النتائج': 'المراجعة', 'التاسكات والإشعارات': 'التاسكات', 'التاسكات اليومية': 'التاسكات',
   'يلا نتكلم': 'نتكلم', 'العب واتعلم': 'العب',
