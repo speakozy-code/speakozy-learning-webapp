@@ -1,12 +1,15 @@
 import type { AppData, Task } from '../types';
 import { TASK_QUESTIONS } from './content/taskQuestions.ts';
 import { TASK_READINGS, TASK_EXTRA_QUESTIONS } from './content/taskReadings.ts';
+import { TASK_LISTENING } from './content/taskListening.ts';
 import { grammarFor } from './grammar/index.ts';
 
 export const TASKS_PER_WEEK = 6;
 export const TOPICS_PER_WEEK = 2;
 export const QUESTIONS_PER_WEEK = 4;
 export const READINGS_PER_WEEK = 2;
+/** From this level order on (Pre 3) the 2 weekly reading tasks are listening tasks (a YouTube video to listen to and summarize). */
+export const LISTENING_FROM_LEVEL_ORDER = 6;
 
 const cleanTitle = (s: { title?: string; topic?: string; id: string }) =>
   String(s.title || s.topic || s.id).replace(/^\s*session\s+\d+\s*[|—:-]\s*/i, '').replace(/^\d+\.\s*/, '').trim();
@@ -25,7 +28,8 @@ function genericQuestion(topic: string, n: number): string {
 
 /**
  * Daily tasks, built from the level's own topics (sessions) in their order. Every week = the next 2 topics and has 6 tasks:
- * 4 speaking questions (2 per topic) + 2 reading tasks (1 per topic). A week that has a single topic (the last lesson of a
+ * 4 speaking questions (2 per topic) + 2 reading tasks (1 per topic) — from Pre 3 up the 2 reading tasks are "Listening" tasks (a YouTube
+ * video about the topic: listen, then summarize what you heard). A week that has a single topic (the last lesson of a
  * 7-lesson level) gets 4 questions and 2 readings about that one topic.
  * Everything is authored per lesson (content/taskQuestions.ts, content/taskReadings.ts) and never reused in Practice/Quiz;
  * if a topic has fewer questions than needed, the gap is filled with a clearly flagged generic question about that same topic.
@@ -56,6 +60,26 @@ export function buildDailyTasks(levels: AppData['levels'], sessions: AppData['se
             order: (week - 1) * TASKS_PER_WEEK + ++pos,
             source: fromDeck ? 'authored' : 'generated',
           });
+        }
+        if (level.order >= LISTENING_FROM_LEVEL_ORDER) {
+          const clips = TASK_LISTENING[s.id] || [];
+          for (let n = 0; n < perTopicR; n++) {
+            const v = clips[n];
+            out.push({
+              ...base,
+              kind: 'listening',
+              id: `dt-${s.id}-l${n + 1}`,
+              title: `${topic} — Listening${perTopicR > 1 ? ` ${n + 1}` : ''}`,
+              badge: v ? '🎧 Listening task' : '🧩 General listening',
+              instructions: v
+                ? [`Open the video and listen: "${v.title}"`, 'Listen (you can replay it), then summarize what you heard: the main idea, three details, and your opinion.']
+                : [`Find a short video about "${topic.toLowerCase()}", listen, and summarize what you heard.`, 'Say the main idea, three details, and your opinion.'],
+              url: v?.url,
+              order: (week - 1) * TASKS_PER_WEEK + ++pos,
+              source: v ? 'authored' : 'generated',
+            });
+          }
+          continue;
         }
         const readings = TASK_READINGS[s.id] || [];
         for (let n = 0; n < perTopicR; n++) {

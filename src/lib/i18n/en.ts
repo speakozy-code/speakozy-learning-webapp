@@ -648,6 +648,7 @@ export const EN: Record<string, string> = {
   "علّم إنها ما خلصتش": "Mark as not done",
   "علّم إنها خلصت": "Mark as done",
   "🔒 اشترك معانا علشان تكمل": "🔒 Subscribe with us to continue",
+  "افتح الفيديو على يوتيوب": "Open the video on YouTube",
   "سؤال عام على موضوع السيشن — ملف السيشن مفيهوش سؤال محادثة لده.": "A general question on the session topic — the session file has no speaking question for it.",
   "مفيش تاسكات لـ {0} لسه": "No tasks for {0} yet",
   "تاسكات المستوى هتظهر هنا أول ما تتضاف لمستواك.": "Level tasks will appear here as soon as they're added for your level.",
