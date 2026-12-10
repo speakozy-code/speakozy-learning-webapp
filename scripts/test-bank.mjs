@@ -4,6 +4,7 @@ import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
 import { getBank, questionKey, GRAMMAR_PRACTICE_SIZE, SESSION_QUIZ_SIZE } from '../src/lib/questionBank.ts';
 import { GRAMMAR_QUESTIONS as G } from '../src/lib/content/grammarQuestions.ts';
 import { TASK_QUESTIONS as T } from '../src/lib/content/taskQuestions.ts';
+import { TASK_READINGS as R, TASK_EXTRA_QUESTIONS as X } from '../src/lib/content/taskReadings.ts';
 import { TALK_QUESTIONS } from '../src/lib/content/talk.ts';
 import { fixWords, mergeWords } from '../src/lib/wordFixes.ts';
 import { setGrammarOverrides, grammarFor } from '../src/lib/grammar/index.ts';
@@ -56,16 +57,28 @@ t('ids are unique inside the site', () => {
   }
 });
 
-t('daily tasks are authored, 2 per lesson, and differ from every practice text', () => {
+t('daily tasks are authored: 4 questions + 2 readings a week, all different from every practice text', () => {
   const tasks = buildDailyTasks(C.levels, C.sessions);
   const texts = new Set();
   for (const s of C.sessions) {
     assert.equal((T[s.id] || []).length, 2, `${s.id} needs 2 task questions`);
     const mine = tasks.filter((x) => x.sessionIds?.[0] === s.id);
-    assert.equal(mine.length, 2);
+    const lone = C.sessions.filter((x) => x.levelId === s.levelId).length % 2 === 1 && s.order === C.sessions.filter((x) => x.levelId === s.levelId).length;
+    assert.equal((X[s.id] || []).length, lone ? 2 : 0, `${s.id} extra questions`);
+    assert.equal((R[s.id] || []).length, lone ? 2 : 1, `${s.id} readings`);
+    assert.equal(mine.filter((x) => x.kind === 'speaking').length, lone ? 4 : 2, `${s.id} questions`);
+    assert.equal(mine.filter((x) => x.kind === 'reading').length, lone ? 2 : 1, `${s.id} reading tasks`);
     assert.ok(mine.every((x) => x.source === 'authored'), `${s.id} tasks must be authored`);
   }
-  for (const x of tasks) { const k = norm(x.instructions[0]); assert.ok(!texts.has(k), `task repeats: ${x.instructions[0]}`); texts.add(k); }
+  for (const [id, list] of Object.entries(R)) for (const [text, q] of list) {
+    const w = text.trim().split(/\s+/).length;
+    assert.ok(w >= 40 && w <= 100, `${id} reading length ${w}`);
+    assert.ok(q.trim().length > 20, `${id} reading question`);
+  }
+  for (const x of tasks) {
+    const parts = x.kind === 'reading' ? [x.instructions[0], x.instructions[1]] : [x.instructions[0]];
+    for (const p of parts) { const k = norm(p); assert.ok(!texts.has(k), `task repeats: ${p}`); texts.add(k); }
+  }
   for (const s of C.sessions) for (const q of bank.get(s.id).speaking) assert.ok(!texts.has(norm(q)), `speaking repeats a task: ${q}`);
   for (const list of Object.values(TALK_QUESTIONS)) for (const q of list) assert.ok(!texts.has(norm(q)), `Yalla repeats a task: ${q}`);
 });

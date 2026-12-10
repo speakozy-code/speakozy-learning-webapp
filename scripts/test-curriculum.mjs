@@ -66,7 +66,7 @@ t('seed exposes the imported curriculum to the app', () => {
   assert.equal(d.sessions.length, C.sessions.length);
   assert.equal(d.dictionary.length, C.dictionary.length + 1, 'Only the independently reviewed extra vocabulary is added on top of the Drive words');
   assert.equal(d.grammarNotes.length, 0, 'auto-imported lesson objectives must not appear as grammar notes');
-  assert.equal(d.tasks.filter(t => t.targetType === 'level' && t.targetId === 'l2').length, 14, '7 topics x 2 questions');
+  assert.equal(d.tasks.filter(t => t.targetType === 'level' && t.targetId === 'l2').length, 24, '7 topics = 4 weeks x (4 questions + 2 readings)');
 });
 
 t('every session has hand-written grammar with Arabic explanation and examples', () => {
