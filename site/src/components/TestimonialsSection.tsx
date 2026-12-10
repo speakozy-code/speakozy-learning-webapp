@@ -46,7 +46,7 @@ const TestimonialsSection = () => {
         </Reveal>
 
         <Reveal delay={150}>
-          <div className="relative max-w-6xl mx-auto px-8 md:px-12">
+          <div className="relative max-w-6xl mx-auto px-2 md:px-12">
             
             <button
               onClick={scrollNext}
@@ -66,7 +66,7 @@ const TestimonialsSection = () => {
             <div className="overflow-hidden p-4 -m-4" ref={emblaRef}>
               <div className="flex backface-hidden gap-4 md:gap-6 touch-pan-y">
                 {feedbackImages.map((src, i) => (
-                  <div key={src} className="flex-[0_0_70%] sm:flex-[0_0_40%] lg:flex-[0_0_24%] min-w-0">
+                  <div key={src} className="flex-[0_0_92%] sm:flex-[0_0_40%] lg:flex-[0_0_24%] min-w-0">
                     <button
                       type="button"
                       onClick={() => setLightbox(i)}
