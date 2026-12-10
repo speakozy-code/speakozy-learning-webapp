@@ -10,6 +10,7 @@ import { dueWords } from '../../lib/srs';
 import { statusTone } from './shared';
 import { sessionView as sessionStatus } from '../../lib/sessionDone';
 import { tr } from '../../lib/i18n';
+import { FeedbackMarquee } from '../../components/FeedbackGallery';
 
 interface PlanItem { key: string; icon: React.ReactNode; title: React.ReactNode; detail: string; to: string; primary?: boolean; done?: boolean }
 
@@ -103,6 +104,11 @@ export function StudentDashboard() {
           <strong className="champ-points">{b.points} pts</strong>
         </div>)}
       </div> : <Empty title={tr('مفيش طلاب في الترتيب لسه')} />}
+    </Card>
+
+    <Card>
+      <SectionTitle title={tr('آراء طلابنا')} action={<button className="icon-btn" onClick={() => go('/testimonials')}>{tr('الكل ←')}</button>} />
+      <FeedbackMarquee />
     </Card>
 
     {late.length > 0 && <Card className="danger-zone">

@@ -207,6 +207,12 @@ h1 svg{vertical-align:-3px;color:var(--green);margin-inline-end:.3rem}
 .feedback-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
 .feedback-thumb{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1220;cursor:pointer;aspect-ratio:9/16}
 .feedback-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.feedback-marquee{overflow:hidden;margin:0 -.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.feedback-marquee__track{display:flex;gap:.7rem;width:max-content;animation:feedback-scroll 90s linear infinite}
+.feedback-marquee:hover .feedback-marquee__track,.feedback-marquee:active .feedback-marquee__track,.feedback-marquee:focus-within .feedback-marquee__track{animation-play-state:paused}
+.feedback-marquee__item{flex:0 0 auto;width:150px}
+@keyframes feedback-scroll{to{transform:translateX(calc(-50% - .35rem))}}
+@media (prefers-reduced-motion:reduce){.feedback-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.feedback-marquee__track{animation:none}}
 .feedback-lightbox{gap:.6rem;background:rgba(5,9,18,.9)}
 .feedback-lightbox>img{max-height:92vh;max-width:min(520px,80vw);border-radius:14px;object-fit:contain}
 .feedback-lightbox__close{position:absolute;top:.8rem;inset-inline-end:.8rem;color:#fff}
