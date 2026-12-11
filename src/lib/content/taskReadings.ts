@@ -73,7 +73,8 @@ export const TASK_EXTRA_QUESTIONS: Record<string, string[]> = {
   'l9-s7': ['Tell me about a shop or an app you have used for a long time. How long have you used it and why?', 'Have you ever bought something you didn\'t need? What was it, and have you used it since?'],
   'l10-s7': ['What are the best and worst ways to spend money? Give your opinion using much, many, either ... or and neither ... nor.', 'Imagine you receive 100,000 pounds. Say what you will do with it and what you won\'t do.'],
   'l4-s7': ['Do you know someone with a bad habit? Say what will happen unless they stop.', 'What do you carry or do in case something goes wrong? Give three examples.'],
-  'l5-s7': ['Describe how your shopping habits are changing. Use The more ..., the more ...', 'Give advice on how to shop smart. What should someone do before buying an expensive item?'],
-  'l6-s7': ['Tell me about something that was hard to get used to. How long did it take?', 'What did you use to believe about your body or mind that you don\'t believe now?'],
+  'l5-s7': ['Tell me about a mystery or an urban legend from your country. Why do people believe it?', 'Which is more convincing: a strange story you heard or a rumour online? Use The more ..., the more ...'],
+  'l6-s7': ['Tell me about a piece of art or music that struck a chord with you. Why?', 'What creative hobby would you like to take up, and how long would it take to get used to it?'],
+  'l11-s7': ['Describe the style you were going to try but did not. What happened?', 'What did you think the next big fashion trend would be? Were you right?'],
   'l7-s7': ['Talk about a habit that is difficult to break. Why do people keep it?', 'Compare how you managed your time last year and how you manage it now.'],
 };

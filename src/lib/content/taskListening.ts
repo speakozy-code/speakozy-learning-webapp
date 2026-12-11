@@ -31,16 +31,16 @@ export const TASK_LISTENING: Record<string, TaskListening[]> = {
   'l5-s3': [yt('1jgT2Wgsox8', 'The decluttering trend: how do I declutter? — 6 Minute English')],
   'l5-s4': [yt('cTsfzLTBuo0', 'Morality of charity')],
   'l5-s5': [yt('1iHeeMlOsyc', 'Why we forget the things we learn — 6 Minute English')],
-  'l5-s6': [yt('_zmMl7T8164', 'Can AI solve crime? — 6 Minute English')],
-  'l5-s7': [yt('vOuhs1mA0xo', 'How advertisers make us spend money — 6 Minute English'), yt('EcTdPfg4wO8', 'Is retail therapy good for you? — 6 Minute English')],
+  'l5-s6': [yt('UEH3oRSgVXQ', 'Can you stop a disaster? — 6 Minute English')],
+  'l5-s7': [yt('mEoSi6l99OE', 'Mystery flying objects — 6 Minute English'), yt('oEYdFShk3Bw', 'Conspiracy theories — 6 Minute English')],
   // ───────── Inter 3 · B2 ─────────
   'l6-s1': [yt('V2eW5jGQe8I', 'Are you unhappy at work? — 6 Minute English')],
   'l6-s2': [yt('sv9DItmJvlI', 'How do climate scientists make predictions? — 6 Minute English')],
-  'l6-s3': [yt('nx2BboYL2Y0', 'Dreaming of being a chef — 6 Minute English')],
+  'l6-s3': [yt('COB_5wL_xv4', 'Is happiness the key to success? — 6 Minute English')],
   'l6-s4': [yt('wAV-vbHLn3Q', 'Making male friends — 6 Minute English')],
-  'l6-s5': [yt('NhVXCMjhmho', 'Is talking on the phone embarrassing? — 6 Minute English')],
+  'l6-s5': [yt('pEO9-iPZQWA', 'Climate and extreme weather — 6 Minute English')],
   'l6-s6': [yt('M4CIveEDtmk', 'How offenders are sentenced in England and Wales')],
-  'l6-s7': [yt('fG7dJ6A3l7w', 'Food and mood — 6 Minute English'), yt('FZDImEiPgMk', 'Feed your brain — 6 Minute English')],
+  'l6-s7': [yt('4KcXgXgSxDI', 'Becoming a musician — 6 Minute English'), yt('bizx7atWYkQ', 'How creative should we be? — 6 Minute English')],
   // ───────── Upper 1 · B2+ ─────────
   'l7-s1': [yt('16hzMhzgaM0', 'Life in the modern office — 6 Minute English')],
   'l7-s2': [yt('qi0EVKFugGI', 'Unlocking the secrets of the subconscious mind')],
@@ -52,4 +52,9 @@ export const TASK_LISTENING: Record<string, TaskListening[]> = {
   // ───────── Upper 2 · B2+ ─────────
   'l11-s1': [yt('uxtXEuK05-w', 'What is the key to happiness? — 6 Minute English')],
   'l11-s2': [yt('9xbXP5LMmUs', 'How to stay motivated — 6-Minute English Podcast')],
+  'l11-s3': [yt('oTPZWpQ9pbA', 'Cultural differences and body language — 6 Minute English')],
+  'l11-s4': [yt('Fez57g8jMNM', 'Why laughter is the best medicine — 6 Minute English')],
+  'l11-s5': [yt('iWNrrXmzXsQ', 'What makes a superhero? — 6 Minute English')],
+  'l11-s6': [yt('N3SgpY3nyO8', 'Relaxing drug laws: a good idea? — 6 Minute English')],
+  'l11-s7': [yt('3-icphihD6Y', 'Could you give up fast fashion? — 6 Minute English'), yt('xZxmMQCZsu4', 'High heels: fashion or oppression? — 6 Minute English')],
 };

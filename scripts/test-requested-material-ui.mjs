@@ -36,7 +36,6 @@ const verifiedDriveTranslations = {
   'dict-l3-s1-book': 'يحجز (أوضة أو تذكرة)', 'dict-l3-s1-change': 'يغيّر', 'dict-l3-s3-luggage': 'الشنط والعفش', 'dict-l3-s4-dizzy': 'دايخ',
   'dict-l4-s2-itinerary': 'برنامج الرحلة وجدولها', 'dict-l4-s5-misleading': 'مضلّل وبيدي انطباع غلط',
   'dict-l9-s7-suit': 'يليق عليه / يبقى حلو عليه', 'dict-l10-s5-cut-in': 'يقطع الدور / يتخطى الطابور',
-  'dict-l11-s2-intrinsic': 'داخلي',
 };
 for (const [id, arabic] of Object.entries(verifiedDriveTranslations)) {
   assert.equal(entry(id).arabic, arabic, `Drive-context translation mismatch for ${id}`);

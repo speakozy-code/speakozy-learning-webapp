@@ -90,9 +90,24 @@ D('Past modals للتخمين: must have + pp (متأكد)، might/may/could hav
 D('Present Perfect لعادات لسه مستمرة أو نتيجتها حاضرة. Past Simple لعادات انتهت في وقت محدد.', 'نتكلم عن عادات: I have bitten my nails since I was a child. I quit smoking last year.', 'since/for → Present Perfect. last year/ago → Past Simple.', 'I have quit smoking last year. الصح: I quit smoking last year.'),
 ],
 'l11-s1': [
-D('عبارات الرأي: In my opinion / As I see it / I think that / To be honest. للموافقة: I agree. للاختلاف: I see it differently. وللسبب: because / that\'s why / for example.', 'نقول رأينا ونبرره: In my opinion, money doesn\'t buy happiness because …', 'ابدأ بالرأي، ثم السبب، ثم مثال. وسهّل الاختلاف بعبارات مؤدبة: I see your point, but …', 'It is wrong! (حاد). الأحسن: I see it differently.'),
+D("الجملة المشقوقة بتقسم الجملة العادية لجزئين عشان نركّز على جزء: What-cleft تبدأ بـ What وبعدها is/was، وIt-cleft تبدأ بـ It is/was وبعدها الكلمة المبرزة + who/that.", "نبرز اللي يهمنا في الكلام: What matters most is your health. It was last summer that I felt really happy.", "who للأشخاص وthat للأشياء والأماكن والأوقات. في السؤال الفعل الأول: Was it your idea that…?", "What I need it is a holiday. الصح: What I need is a holiday."),
 ],
 'l11-s2': [
-D('Did + فاعل + use to + فعل؟ للأسئلة عن العادات القديمة. والسؤال المبني للمجهول: be + فاعل + pp؟', 'نسأل عن الماضي والمبني للمجهول: Did you use to play outside? Where was the film made?', 'did بتشيل علامة الماضي من use: Did you use to (مش used to). وفي passive بنقدّم be.', 'Did you used to live here? الصح: Did you use to live here?'),
+D("would rather + فعل أصلي = أفضّل. + شخص + Past Simple = أفضّل إن حد تاني يعمل. + have + V3 = كنت أفضّل في الماضي. It's time + to + فعل = وقته. It's time + فاعل + Past Simple = كان المفروض من بدري.", "نقول تفضيلاتنا ونحفّز بعض: I'd rather study tonight than watch TV. It's time you stopped wasting time.", "بعد would rather ما نحطش to. و Past Simple هنا مش معناه ماضي، معناه تفضيل دلوقتي أو في المستقبل.", "I'd rather to stay home. الصح: I'd rather stay home."),
+],
+'l11-s3': [
+D("الـparticiple clause بتختصر جملة فرعية: بدل (While I was walking…) نقول Walking…. لازم الفاعل يبقى نفسه في الجزئين.", "بنحكي بشكل أقصر: Having visited Japan, she knew the customs.", "verb+ing = نشط ومع بعض، past participle = مبني للمجهول، having + V3 = خلص قبل. النفي: not قبل الـparticiple.", "Walked into the room, she smiled. الصح: Walking into the room, she smiled."),
+],
+'l11-s4': [
+D("whatever/whoever/whenever/wherever = \"أي… مهما كان\". however + صفة أو ظرف = مهما كانت الدرجة. no matter + كلمة استفهام = نفس المعنى.", "نقول إن الشيء مش بيغيّر النتيجة: Whatever you say, I laugh. No matter where we are, he tells a joke.", "بعد however لازم صفة أو ظرف قبل الفاعل. no matter ما بتتبعش بـ -ever (No matter whatever غلط).", "However you are tired, come. الصح: However tired you are, come."),
+],
+'l11-s5': [
+D("الـmixed conditional بيربط شرط من زمن بنتيجة من زمن تاني: شرط ماضي (had + V3) ونتيجة حاضرة (would + فعل)، أو شرط حاضر (past simple) ونتيجة ماضية (would have + V3).", "نشكر شخص غيّر حياتنا: If it weren't for my mentor, I wouldn't be here.", "مع be في الشرط الحاضر نقول were لكل الضمائر. could / might بدل would لو النتيجة مش مؤكدة.", "If it wasn't for him. الأفضل: If it weren't for him."),
+],
+'l11-s6': [
+D("لما نبدأ الجملة بتعبير نفي بنعكس ترتيب المساعد والفاعل زي السؤال. Hardly / No sooner بيجي بعدهم had + فاعل + V3 ثم when / than.", "نتكلم بأسلوب قوي ورسمي ونجادل في النقاش: Not only is it illegal, but it is also dangerous.", "لو مفيش مساعد في الجملة الأصلية نضيف do/does/did (Rarely do doctors prescribe). وبعد Hardly نقول when، وبعد No sooner نقول than.", "Never I have seen this. الصح: Never have I seen this."),
+],
+'l11-s7': [
+D("Future in the past = مستقبل من وجهة نظر الماضي: was going to (خطة)، would (توقع)، was about to (على وشك)، was -ing (ترتيب)، was to (مصير).", "نحكي خطط وتوقعات كانت في الماضي: I was going to buy a tailored suit, but it was too expensive.", "was going to بتدل غالبًا إن الخطة ماحصلتش. was about to بتدل إن حاجة قاطعت اللحظة.", "I knew the sale will end soon. الصح: I knew the sale would end soon."),
 ],
 };
