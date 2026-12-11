@@ -53,7 +53,6 @@ l1-s2|Photographer|noun|مصوّر|A person who takes photos.|He is a photograph
 l1-s2|Firefighter|noun|رجل إطفاء|A person who puts out fires.|He is a firefighter.
 l1-s2|Accountant|noun|محاسب|A person who works with money and numbers.|He is an accountant.
 l1-s2|Hairdresser|noun|حلّاقة / مصففة شعر|A person who cuts and styles hair.|She is a hairdresser.
-l1-s2|President|noun|رئيس الدولة|The leader of a country.|El-Sisi is a good president.
 l1-s3|Eleven|number|أحد عشر|The number 11.|I have eleven books.
 l1-s3|Twelve|number|اثنا عشر|The number 12.|There are twelve months in a year.
 l1-s3|Thirteen|number|ثلاثة عشر|The number 13.|My cousin is thirteen.
@@ -114,6 +113,18 @@ l1-s6|New / Old|adjective|جديد / قديم|New is not used before. Old is use
 l1-s6|Easy / Difficult|adjective|سهل / صعب|Easy is not hard. Difficult is hard to do.|An easy test. A difficult game.
 l1-s6|Beautiful|adjective|جميلة|Very nice to look at.|She is so beautiful.
 l1-s6|Friendly|adjective|ودودة|Kind and nice to other people.|She is so friendly.
+l1-s6|Black|adjective|أسود|The colour of night.|A black cat.
+l1-s6|Blue|adjective|أزرق|The colour of the sky and the sea.|A blue car.
+l1-s6|Brown|adjective|بني|The colour of chocolate.|A brown bag.
+l1-s6|Green|adjective|أخضر|The colour of grass.|Green trees.
+l1-s6|Orange|adjective|برتقالي|The colour of an orange.|An orange T-shirt.
+l1-s6|Pink|adjective|وردي|A light red colour.|A pink dress.
+l1-s6|Purple|adjective|بنفسجي|A colour between red and blue.|A purple flower.
+l1-s6|Red|adjective|أحمر|The colour of blood.|A red apple.
+l1-s6|White|adjective|أبيض|The colour of milk.|A white shirt.
+l1-s6|Yellow|adjective|أصفر|The colour of the sun.|A yellow banana.
+l1-s6|Tired|adjective|تعبان|Needing to rest or sleep.|I am tired today.
+l1-s6|Favourite|adjective|المفضّل|The one you like the most.|Blue is my favourite colour.
 l1-s7|Wake up|verb|يصحى من النوم|To stop sleeping.|I wake up early.
 l1-s7|Take a shower|verb|ياخد دش|To wash your body under water.|I take a shower every morning.
 l1-s7|Have breakfast|verb|يفطر|To eat the first meal of the day.|I have breakfast in the morning.
@@ -129,4 +140,20 @@ l1-s7|Watch|verb|يشاهد|To look at something for a long time.|I watch TV.
 l1-s7|Study|verb|يذاكر|To learn from books and lessons.|I study English every day.
 l1-s7|Feel|verb|يشعر|To have an emotion or a body feeling.|I feel tired.
 l1-s7|Sleep|verb|ينام|To rest with your eyes closed at night.|I go to sleep at ten.
+l1-s7|January|noun|يناير|A month of the year.|My birthday is in January.
+l1-s7|February|noun|فبراير|A month of the year.|My birthday is in February.
+l1-s7|March|noun|مارس|A month of the year.|My birthday is in March.
+l1-s7|April|noun|أبريل|A month of the year.|My birthday is in April.
+l1-s7|May|noun|مايو|A month of the year.|My birthday is in May.
+l1-s7|June|noun|يونيو|A month of the year.|My birthday is in June.
+l1-s7|July|noun|يوليو|A month of the year.|My birthday is in July.
+l1-s7|August|noun|أغسطس|A month of the year.|My birthday is in August.
+l1-s7|September|noun|سبتمبر|A month of the year.|My birthday is in September.
+l1-s7|October|noun|أكتوبر|A month of the year.|My birthday is in October.
+l1-s7|November|noun|نوفمبر|A month of the year.|My birthday is in November.
+l1-s7|December|noun|ديسمبر|A month of the year.|My birthday is in December.
+l1-s7|Winter|noun|الشتاء|The cold season.|It is cold in winter.
+l1-s7|Spring|noun|الربيع|The season after winter.|Flowers grow in spring.
+l1-s7|Summer|noun|الصيف|The hot season.|We go to the beach in summer.
+l1-s7|Autumn|noun|الخريف|The season before winter.|Leaves fall in autumn.
 `.trim();
