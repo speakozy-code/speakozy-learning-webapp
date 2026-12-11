@@ -52,15 +52,17 @@ D('الكلام المنقول بيرجع خطوة للخلف: am/is → was، w
 D('Future Continuous: will be + -ing (هيكون بيعمل في وقت معين). Future Perfect: will have + pp (هيكون خلّص قبل وقت معين).', 'نتكلم عن المستقبل البعيد: This time next year I will be working abroad. By 2030 I will have finished my degree.', 'by + وقت لـFuture Perfect. this time next week لـFuture Continuous.', 'By next year I will be finish. الصح: By next year I will have finished.'),
 ],
 'l6-s3': [
-D('Present Perfect للتجارب والنتائج المتصلة بالحاضر. Past Simple لوقت محدد مضى. نستخدمهم مع بعض في نفس القصة.', 'نقدّم تجربة ثم نحكي تفاصيلها: I have been to Dubai. I went there in 2019.', 'اسأل نفسك: الوقت محدد؟ لو آه → Past Simple. لو مش محدد → Present Perfect.', 'I have visited Dubai in 2019. الصح: I visited Dubai in 2019.'),
+D('So + مساعد + فاعل لو الجملة موجبة (So do I). Neither + مساعد + فاعل لو الجملة سالبة (Neither do I). والمساعد بيكرر زمن الجملة الأولى.', 'نوافق على كلام حد: I love pizza. So do I. / I don\'t watch TV. Neither do I.', 'Neither سلبية فمنزودش not. وقصيرها Me too / Me neither.', 'So I do. الصح: So do I.'),
 ],
 'l6-s4': [
 D('Defining: معلومة ضرورية لتحديد الاسم (من غير فاصلة، ممكن that). Non-defining: معلومة إضافية بين فاصلتين (who/which بس، من غير that).', 'نضيف معلومة: The man who called is here. My brother, who lives in Dubai, is an engineer.', 'لو شلنا الجملة الإضافية والمعنى لسه واضح → non-defining. وما بنقولش that بعد فاصلة.', 'My father, that is 60, works. الصح: My father, who is 60, works.'),
+D('might / could + have + V3 = مش متأكد (50%). must have + V3 = شبه متأكد إنها حصلت. can\'t have + V3 = متأكد إنها ماحصلتش.', 'نخمّن عن الماضي: He might have fallen asleep. He must have seen it! She can\'t have sent that.', 'دايمًا have + V3 بعد الـmodal. وmust have مش معناها لازم، معناها غالبًا حصل.', 'He must has seen it. الصح: He must have seen it.'),
 ],
 'l6-s5': [
-D('must have / might have / may have / could have / can\'t have + pp. تخمين عن الماضي بدرجات تأكد.', 'نحل لغز حصل: He must have forgotten. She can\'t have seen the message.', 'must have = أكيد. can\'t have = مستحيل. might have = احتمال.', 'He must forgot. الصح: He must have forgotten.'),
+D('due to / owing to + اسم (سبب)، As a result / Consequently, + جملة جديدة (نتيجة)، despite + اسم أو V-ing (تناقض)، whereas + جملة (فرق بين حاجتين).', 'نصف الكوارث وأسبابها ونتايجها: The flight was cancelled due to the storm. It rained. As a result, the road closed.', 'despite من غير of. وdue to بعدها اسم مش جملة كاملة.', 'Despite of the rain. الصح: Despite the rain.'),
 ],
 'l6-s6': [
+D('Passive بكل الأزمنة (8 صيغ): is stolen، was stolen، is being + pp، was being + pp، has/had been + pp، will be + pp، must be + pp.', 'نكتب تقرير الشرطة: The suspect has been arrested. The case will be closed.', 'be بتتغير حسب الزمن وبعدها V3 دايمًا. by لو عايز تذكر الفاعل.', 'The suspect arrested. الصح: The suspect was arrested.'),
 D('have/get + مفعول + past participle. معناها حد تاني عمل الحاجة بدالنا.', 'نتكلم عن خدمات: I had my car repaired. She is getting her hair cut.', 'ما بنقولش I repaired my car لو الميكانيكي هو اللي صلحها. والفعل بيجي past participle.', 'I had repaired my car. الصح: I had my car repaired.'),
 ],
 'l6-s7': [
