@@ -39,11 +39,11 @@ D('be allowed to = مسموح. had better + الفعل الأصلي = الأحس
 D('to / in order to / so that + هدف. to + الفعل الأصلي. so that + جملة. for + اسم أو -ing.', 'نقول ليه بنعمل حاجة: I use apps to practise English. I study so that I can pass.', 'for + -ing للوظيفة العامة (a tool for cutting). to للهدف الشخصي (I went to buy bread).', 'I went there for to see him. الصح: I went there to see him.'),
 ],
 'l5-s6': [
-D('Passive بكل الأزمنة: is/are + pp (حاضر)، was/were + pp (ماضي)، has/have been + pp (present perfect)، will be + pp (مستقبل)، is being + pp (مستمر).', 'نتكلم عن الجرائم والأحداث: The thief was arrested. The case has been solved.', 'اتعلم مين الفاعل مش مهم. لاحظ been مع perfect وbeing مع continuous.', 'The man has arrested. الصح: The man has been arrested.'),
+D('Passive بكل الأزمنة (8 صيغ): are caused، was taken، is/was being + pp (مستمر)، has/had been + pp (perfect)، will be + pp (مستقبل)، must be + pp (modals).', 'نكتب تقارير الحوادث والأخبار: The driver was taken to hospital. The building has been evacuated.', 'اتعلم مين الفاعل مش مهم، والـbe هي اللي بتتغير حسب الزمن وبعدها V3 دايمًا.', 'The car hit by a truck. الصح: The car was hit by a truck.'),
 ],
 'l5-s7': [
-D('The + مقارنة، the + مقارنة: كل ما … كل ما. وكمان comparative and comparative: more and more, bigger and bigger.', 'نعبّر عن تغيير مستمر أو علاقة: The more you practise, the better you get.', 'بنكرر the في الجملتين. وللتغيير: it\'s getting colder and colder.', 'The more you study, more you learn. الصح: …the more you learn.'),
-D('much / far / a lot + مقارنة = بفرق كبير. a bit / slightly / a little + مقارنة = بفرق صغير.', 'نحدد حجم الفرق: This is much cheaper. That is slightly bigger.', 'ما نستخدمش very مع المقارنة، استخدم much أو far.', 'very better / very cheaper. الصح: much better / much cheaper.'),
+D('The + مقارنة، the + مقارنة: كل ما … كل ما. The scarier the story, the more famous it becomes.', 'نعبّر عن سبب ونتيجة: The darker the night is, the scarier the story feels.', 'بنكرر the في الجملتين. وماتقولش The more scary… الصح The scarier…', 'The more scary, more famous. الصح: The scarier, the more famous.'),
+D('much / far / way + مقارنة = بفرق كبير. a bit / a little / slightly + مقارنة = بفرق صغير.', 'نحدد حجم الفرق: This story is way scarier. That is slightly shorter.', 'ما نستخدمش very مع المقارنة، استخدم much أو far أو way.', 'very scarier. الصح: far scarier.'),
 ],
 'l6-s1': [
 D('الكلام المنقول بيرجع خطوة للخلف: am/is → was، will → would، can → could، present → past، have → had. والظروف: now → then، tomorrow → the next day، here → there.', 'ننقل كلام حد: "I am tired," he said → He said he was tired.', 'say بدون مفعول، tell + شخص: He told me. في الأسئلة بنرتّب كأنها جملة خبرية: He asked where I lived.', 'He said me that … / He asked where did I live. الصح: He told me … / He asked where I lived.'),
