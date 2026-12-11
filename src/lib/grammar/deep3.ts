@@ -1,15 +1,14 @@
 import { D } from './dtypes.ts';
 export const DEEP3: Record<string, string[]> = {
 'l4-s1': [
-D('Present Perfect (have/has + past participle) لحاجة ليها علاقة بالحاضر ومن غير وقت محدد. Past Simple لحاجة انتهت في وقت محدد.', 'نقارن: I have used Instagram for five years (لسه). I started in 2019 (وقت محدد).', 'مع yesterday, last week, in 2020, ago → Past Simple. مع already, yet, ever, so far → Present Perfect.', 'I have seen him yesterday. الصح: I saw him yesterday.'),
+D("some- للإيجاب والعروض، any- للأسئلة والنفي، no- لمعنى النفي (من غير فعل منفي)، every- للكل (فعل مفرد). مع one/body للأشخاص، thing للأشياء، where للأماكن.", "نتكلم من غير ما نحدد: Someone has hacked my account. Is anyone online? Nobody replied. Everybody is here.", "no- معناها نفي فما نحطش بعدها فعل منفي. و-one و-body نفس المعنى. Everyone وeverything بياخدوا فعل مفرد.", "I didn't see nobody. الصح: I didn't see anybody (أو I saw nobody)."),
 ],
 'l4-s2': [
 D('because + جملة (because it was raining). because of / due to + اسم (because of the rain). as = because في بداية الجملة.', 'نشرح سبب حاجة: We cancelled the trip because of the weather.', 'بعد because جملة كاملة، بعد because of اسم أو -ing. due to أكتر رسمية.', 'because of it was late. الصح: because it was late.'),
 D('so + نتيجة (so we stayed). therefore / as a result / that\'s why في بداية جملة جديدة بعد فاصلة أو نقطة.', 'نقول النتيجة: It was cold, so I wore a jacket. The flight was late. As a result, we missed it.', 'السبب قبل النتيجة مع so. وفي that\'s why بتيجي النتيجة بعدها.', 'I was ill, because I stayed home. (السبب والنتيجة معكوسين). الصح: I was ill, so I stayed home.'),
 ],
 'l4-s3': [
-D('a lot of / much / many = كتير. a few (معدود) وa little (غير معدود) = قليل بس كفاية. few وlittle = قليل جداً (سلبي).', 'نسأل ونقول الكمية: I eat a few vegetables. There is little sugar.', 'a few = بعض، few = تقريباً مفيش. وكمان a little وlittle.', 'a few water / a little eggs. الصح: a little water / a few eggs.'),
-D('too + الصفة = أكتر من اللازم (سلبي). الصفة + enough = كفاية. enough + اسم.', 'نحكم هل الكمية مناسبة: It is too hot. She is old enough to drive.', 'enough بعد الصفة (tall enough) وقبل الاسم (enough time). too مش بتتزاد معاها very.', 'too much hot / enough tall. الصح: too hot / tall enough.'),
+D("الجملة الموجبة بتاخد tag منفي، والمنفية بتاخد tag موجب. الـtag = المساعد + الضمير، ويتبع زمن الجملة (do/does/did/is/are/can...).", "نتأكد من معلومة أو نكمل المحادثة: You like coffee, don't you? He doesn't drive, does he? Let's go, shall we?", "الـtag بيستخدم الضمير مش الاسم (She likes it, doesn't she?). وLet's = shall we؟ وI am = aren't I؟", "She likes coffee, don't she? الصح: She likes coffee, doesn't she?"),
 ],
 'l4-s4': [
 D('Passive: be + past participle. المفعول بيبقى الفاعل. بنذكر الفاعل بـ by لو مهم.', 'لما الفاعل مش مهم أو مجهول: The film was made in 2019. English is spoken here.', 'be بتتغير حسب الزمن: is made (حاضر)، was made (ماضي). وما بنضيفش by لو الفاعل واضح.', 'The car was stole. الصح: The car was stolen.'),
