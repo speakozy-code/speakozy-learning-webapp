@@ -45,12 +45,16 @@ D('already = خلصت (وبدري). just = لسه خلصت. yet = لسه ما خ
 ],
 'l10-s1': [
 D('had + past participle. للحدث اللي حصل قبل حدث تاني في الماضي.', 'نرتّب أحداث في الماضي: When I arrived, the film had already started.', 'الحدث الأقدم → Past Perfect، الأحدث → Past Simple. بتيجي مع before, after, by the time, already.', 'When I arrived, the film started. (الترتيب مش واضح). الصح: …had started.'),
+D('Whose بتسأل عن المالك، والرد بضمير الملكية: mine, yours, his, hers, ours, theirs.', 'نعرف الحاجة بتاعة مين: Whose phone is this? It is mine.', 'ضمير الملكية بيقف لوحده ومفيش اسم بعده (mine مش my).', 'It is my. الصح: It is mine.'),
+D('then = وقتها/زمان، now = دلوقتي، here = قريب مني، there = بعيد عني.', 'نقارن زمان بدلوقتي: Then, people wrote letters. Now, we send messages.', 'then بتيجي مع الماضي وnow مع الحاضر.', 'Now, people wrote letters. الصح: Then, people wrote letters.'),
 ],
 'l10-s2': [
 D('الصفات القوية (extreme) معناها very + الصفة العادية: exhausted = very tired. وبتاخد absolutely/really مش very.', 'نعبّر بقوة: The film was absolutely fantastic.', 'ما نقولش very exhausted. وmost extreme adjectives: freezing, boiling, delighted, furious, enormous.', 'very exhausted / very delicious. الصح: absolutely exhausted / absolutely delicious.'),
 ],
 'l10-s3': [
 D('much مع غير المعدود (much time)، many مع الجمع المعدود (many friends)، a lot of مع الاتنين.', 'نسأل ونقول الكمية: How much money? How many people? She has a lot of friends.', 'much وmany بيتستخدموا في النفي والسؤال. في الإثبات الأفضل a lot of.', 'I don\'t have many money. الصح: I don\'t have much money.'),
+D('some في المثبت، any في النفي والأسئلة (مع المعدود وغير المعدود).', 'There are some students. There aren\'t any oranges. Is there any water?', 'some وany بيتستخدموا مع الجمع المعدود ومع غير المعدود.', 'There aren\'t some dogs. الصح: There aren\'t any dogs.'),
+D('a few مع المعدود، a little مع غير المعدود، ومعناهم شوية كفاية.', 'a few potatoes، a little cheese.', 'few وlittle لوحدهم معناهم قليل جداً (سلبي).', 'a few sugar. الصح: a little sugar.'),
 ],
 'l10-s4': [
 D('كلمات الحشو (fillers) زي well, you know, I mean, kind of, sort of, actually, anyway. بتديّ وقت للتفكير.', 'نتكلم بشكل طبيعي زي الناطقين: Well, I mean, it was kind of difficult.', 'استخدمها بحساب. كتر الحشو بيخلي الكلام ضعيف. وكل كلمة ليها وظيفة: anyway لتغيير الموضوع.', 'تكرار "like like like" في كل جملة. اختار حشو متنوع وقليل.'),
