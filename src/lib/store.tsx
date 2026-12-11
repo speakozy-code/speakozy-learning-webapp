@@ -137,6 +137,8 @@ function withDeckWords(d: AppData, levelIds: string[], isIn: (id: string) => boo
 const withInter1Words = (d: AppData) => withDeckWords(d, ['l4'], isI1);
 const withE3Words = (d: AppData) => withDeckWords(d, ['l3'], (id) => /^l3-s\d+$/.test(id));
 const withPreWords = (d: AppData) => withDeckWords(d, ['l8', 'l9', 'l10'], (id) => /^l(8|9|10)-s\d+$/.test(id));
+/** E2, Inter 2, Inter 3, Upper 1 and Upper 2 vocabulary also comes from the bundled Drive decks. */
+const withUpperWords = (d: AppData) => withDeckWords(d, ['l2', 'l5', 'l6', 'l7', 'l11'], (id) => /^l(2|5|6|7|11)-s\d+$/.test(id));
 /** Shipped shadowing clips: added when missing (an admin edit or hide of the same id is kept). */
 function withDefaultClips(d: AppData): AppData {
   const have = new Set((d.listenClips || []).map((c) => c.id));
@@ -144,7 +146,7 @@ function withDefaultClips(d: AppData): AppData {
   return add.length ? { ...d, listenClips: [...(d.listenClips || []), ...add] } : d;
 }
 function withLevelTasks(d0: AppData): AppData {
-  const d = withE3Words(withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(cleanSessions(withAllLevels(d0)))))));
+  const d = withUpperWords(withE3Words(withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(cleanSessions(withAllLevels(d0))))))));
   const daily = buildDailyTasks(d.levels || [], d.sessions || []);
   // the old imported tasks (LEVEL_TASKS) are retired: drop them and rebuild daily tasks from the level's topics
   const taskIds = new Set([...LEVEL_TASKS.map((t) => t.id), ...daily.map((t) => t.id)]);
