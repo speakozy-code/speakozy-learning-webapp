@@ -2,7 +2,7 @@ import { tr } from './i18n/index.ts';
 import { grammarFor } from './grammar/index.ts';
 
 const STOP = new Set(['the', 'and', 'for', 'with', 'verb', 'form', 'forms', 'questions', 'question', 'negative', 'positive', 'vs', 'simple']);
-const tokens = (t: string) => t.toLowerCase().split(/[^a-z']+/).filter((w) => w.length >= 3 && !STOP.has(w));
+const tokens = (t: string) => t.toLowerCase().split(/[^a-z']+/).filter((w) => (w.length >= 3 || w === 'an') && !STOP.has(w));
 
 /** The "📌 القاعدة" line of a topic's detailed Arabic explanation. */
 const ruleLine = (ar: string) => (ar.split('\n').find((l) => l.startsWith('📌')) || ar.split('\n')[0] || '').replace(/^📌\s*/, '');
@@ -18,8 +18,11 @@ export function whyWrong(q: { id: string; prompt: string; correct: any; scope?: 
   const topics = grammarFor(sessionId);
   const hay = (q.prompt + ' ' + correct).toLowerCase();
   const scored = topics.map((t) => ({ t, score: tokens(t.title + ' ' + t.formula).filter((w) => hay.includes(w)).length }));
-  const best = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score)[0];
-  const picked = best ? [best.t] : topics;
+  const articleQ = /\b(a|an)\s+[a-z]/.test(String(correct).toLowerCase()) && /\b(a|an)\b/.test(String(correct).toLowerCase().split(' ')[0]);
+  const article = articleQ ? topics.find((t) => /^a\s*\/\s*an/i.test(t.title)) : undefined;
+  const best = article ? { t: article } : scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score)[0];
+  // never dump every rule of the session: no clear match means no rule line (unless the session has a single topic)
+  const picked = best ? [best.t] : topics.length === 1 ? topics : [];
   const rules = picked.map((t) => `${picked.length > 1 ? `[${t.title}] ` : ''}${ruleLine(t.ar)}`).join('\n');
   return `${tr('✅ الإجابة الصح: {0}', [correct])}${rules ? `\n${tr('السبب — {0}', [rules])}` : ''}`;
 }
