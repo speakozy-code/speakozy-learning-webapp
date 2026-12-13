@@ -16,7 +16,7 @@ D('we / you / they + aren\'t (are not) + باقي الجملة.', 'لما تنف
 D('السؤال: Are + we / you / they + باقي الجملة؟ والإجابة: Yes, we are. / No, they aren\'t. والجنسية بتنتهي غالباً بـ an أو ish أو ese.', 'لما تسأل عن ناس أو تقول جنسية: Are they office workers? I am from Italy. I am Italian.', 'الدولة اسم (Italy) والجنسية صفة (Italian). وحط the قبل the UK وthe USA.', 'I am Egypt. الصح: I am Egyptian.'),
 ],
 'l1-s4': [
-D('a قبل الصوت الساكن، وan قبل صوت العلة (a, e, i, o, u).', 'لما تتكلم عن حاجة واحدة: a bag, a phone, an umbrella, an apple.', 'الحكم بالصوت مش بالحرف. والصفة ما بتاخدش s: a big bag.', 'a umbrella. الصح: an umbrella.'),
+D('a قبل الصوت الساكن، وan قبل صوت العلة. العبرة بالنطق مش بالحرف: an hour (الـ h مش بتتنطق) لكن a university (بتبدأ بصوت y).', 'لما تتكلم عن حاجة واحدة: a bag, a phone, an umbrella, an apple.', 'الحكم بالصوت مش بالحرف. والصفة ما بتاخدش s: a big bag.', 'a umbrella. الصح: an umbrella.'),
 D('الجمع: نزود s لمعظم الكلمات، es بعد ch / s / sh / x، وies بدل y بعد حرف ساكن.', 'لما تتكلم عن أكتر من حاجة: keys, watches, countries.', 'key بتنتهي بحرف علة + y فبناخد s بس.', 'two watchs. الصح: two watches.'),
 D('the + الاسم لما نقصد حاجة واحدة معروفة.', 'في الأوامر والكلام اليومي: Look at the board! Close the door!', 'the بتتنطق بنفس الشكل مع الاسم المفرد والجمع.', 'Close a door! (الباب المعروف). الصح: Close the door!'),
 D('I / you / we / they + have، وhe / she / it + has.', 'لما تقول إيه اللي معاك أو عندك: I have a passport. She has an umbrella.', 'has بس مع he وshe وit.', 'She have a key. الصح: She has a key.'),
