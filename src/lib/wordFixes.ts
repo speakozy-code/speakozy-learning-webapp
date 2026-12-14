@@ -30,7 +30,12 @@ const ADD: [string, string, string][] = [
   ['l11-s1', 'joy', 'فرح'], ['l11-s1', 'optimism', 'تفاؤل'], ['l11-s1', 'wellbeing', 'رفاهية'],
   ['l11-s2', 'goal', 'هدف'], ['l11-s2', 'purpose', 'غاية'], ['l11-s2', 'encourage', 'يشجّع'],
 ];
-const isContraction = (w: string) => /^[a-z]+'(s|t|ll|d|ve|re|m)$/i.test(w) || /'ve$/i.test(w);
+// only real contractions (it's, don't, I'm ...) are junk; shop nouns such as Baker's / Butcher's are vocabulary
+const CONTRACTION_BASE = /^(i|you|he|she|it|we|they|that|there|here|what|who|where|how|let|[a-z]+n)$/i;
+const isContraction = (w: string) => {
+  const m = w.match(/^([a-z]+)'(s|t|ll|d|ve|re|m)$/i);
+  return !!m && (CONTRACTION_BASE.test(m[1]) || m[2].toLowerCase() !== 's');
+};
 
 export function fixWords(list: DictionaryEntry[]): DictionaryEntry[] {
   const out: DictionaryEntry[] = [];
