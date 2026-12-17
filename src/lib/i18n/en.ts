@@ -40,6 +40,8 @@ export const EN: Record<string, string> = {
   "لتفاصيل الاشتراك": "Subscription details",
   "🔔 فعّل الإشعارات علشان نفكرك باللي فاتك: كلمات المراجعة، المهام، وانتهاء الاشتراك — حتى لو التطبيق مقفول": "🔔 Turn on notifications so we can remind you of what you missed: review words, tasks and subscription end — even when the app is closed",
   "فعّل الإشعارات": "Turn on notifications",
+  "🆕 جديد: تاب «تطوّر أكتر» في كل سيشن، وتقدر تسجّل ريكورد لإجابتك تحت كل سؤال في Practice.": "🆕 New: a “Go further” tab in every session, and you can record your answer under every question in Practice.",
+  "تمام": "Got it",
   "🔕 الإشعارات مقفولة — فعّلها من إعدادات المتصفح عشان نفكرك بمهامك": "🔕 Notifications are blocked — turn them on from your browser settings so we can remind you of your tasks",
   "الإشعارات": "Notifications",
   "مفيش إشعارات": "No notifications",

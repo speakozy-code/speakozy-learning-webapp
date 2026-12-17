@@ -1,9 +1,19 @@
+import { useState } from 'react';
 import { SubscribeButtons } from '../Upsell';
 import { tr, uiDir } from '../../lib/i18n';
 
+const NEWS_KEY = 'speakozy:whatsnew:2026-12-17';
+const newsSeen = () => { try { return localStorage.getItem(NEWS_KEY) === '1'; } catch { return false; } };
+
 /** Subscription + push-permission banners shown under the header. */
 export function Notices({ showSubscribe, push }: { showSubscribe: boolean; push: { show: boolean; denied: boolean; enable: () => void; msg: string } }) {
+  const [news, setNews] = useState(() => !newsSeen());
+  const closeNews = () => { try { localStorage.setItem(NEWS_KEY, '1'); } catch {} setNews(false); };
   return <>
+    {news && <div className="sub-notice" dir={uiDir()}>
+      <span>{tr('🆕 جديد: تاب «تطوّر أكتر» في كل سيشن، وتقدر تسجّل ريكورد لإجابتك تحت كل سؤال في Practice.')}</span>
+      <button className="btn btn-primary btn-sm" onClick={closeNews}>{tr('تمام')}</button>
+    </div>}
     {showSubscribe && <div className="sub-banner" dir={uiDir()}>
       <div className="sub-banner-text"><span className="sub-banner-ic" aria-hidden="true">✨</span><div><strong>{tr('انت غير مشترك في الكورس')}</strong><small>{tr('لتفاصيل الاشتراك')}</small></div></div>
       <SubscribeButtons size="sm" />
