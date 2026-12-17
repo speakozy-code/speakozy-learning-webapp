@@ -13,3 +13,7 @@
 .tour-actions{display:flex;gap:.5rem;flex-direction:row}
 .tour-actions .btn{flex:1}
 @media(max-width:980px){.tour-card{bottom:5.2rem}}
+
+/* the card never blocks the page: no overlay, the page keeps scrolling behind it, and on phones it stays small */
+.tour-card{max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:980px){.tour-card{padding:.75rem .9rem}.tour-body{font-size:.88rem;line-height:1.6}.tour-title{font-size:1.02rem}.tour-dots{margin:.5rem 0}}

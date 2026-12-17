@@ -1,4 +1,4 @@
-import { newYearThemeOn } from './offer';
+import { newYearThemeOn } from './offer.ts';
 
 /**
  * New Year look: sets/clears <html data-ny>. All the colours live in CSS rules scoped to that attribute

@@ -5,7 +5,7 @@ import { go } from '../../App';
 import { PageTour } from '../../components/Tour';
 import { CurrentLevelPicker } from '../../components/CurrentLevelPicker';
 import { Card, Badge, Empty, SectionTitle, Progress, fmtDate, fmtDay, isLate } from '../../components/UI';
-import { engagementProgress, sessionOpen, totalScore, leaderboard } from '../../lib/domain';
+import { engagementProgress, sessionOpen, totalScore, leaderboard, upcomingDate, sessionsDone } from '../../lib/domain';
 import { dueWords } from '../../lib/srs';
 import { statusTone } from './shared';
 import { sessionView as sessionStatus } from '../../lib/sessionDone';
@@ -40,14 +40,15 @@ export function StudentDashboard() {
   const approved = data.attempts.filter((a) => a.studentId === user.id && a.status === 'approved').length;
   const pending = data.attempts.filter((a) => a.studentId === user.id && a.status === 'pending').length;
   const pct = level ? engagementProgress(data, level.id, user.id) : 0;
-  const approvedSessions = sessions.filter((s) => ['approved', 'complete'].includes(sessionStatus(data, s, user.id).key)).length;
+  const { done: approvedSessions } = sessionsDone(data, user.levelId, user.id);
+  const nextDate = next ? upcomingDate(next.dueAt) : '';
   const dueCount = dueWords(data.savedWords.filter((w) => w.studentId === user.id), new Date().toISOString()).length;
   const board = leaderboard(data);
   const firstName = user.name.split(' ')[0];
 
   const plan: PlanItem[] = [
     next
-      ? { key: 'session', icon: <BookOpen size={22} />, title: <>{tr('كمّل')} <bdi dir="ltr">{next.title}</bdi></>, detail: next.topic ? `${next.topic} · ${fmtDay(next.dueAt)}` : fmtDay(next.dueAt), to: `/session/${next.id}`, primary: true }
+      ? { key: 'session', icon: <BookOpen size={22} />, title: <>{tr('كمّل')} <bdi dir="ltr">{next.title}</bdi></>, detail: [next.topic, nextDate && fmtDay(nextDate)].filter(Boolean).join(' · '), to: `/session/${next.id}`, primary: true }
       : { key: 'session', icon: <BookOpen size={22} />, title: tr('افتح خريطة المستويات'), detail: tr('مفيش سيشن مفتوحة دلوقتي'), to: '/roadmap', primary: true },
     { key: 'tasks', icon: <ListChecks size={22} />, title: tr('التاسكات اليومية'), detail: openTasks.length ? (late.length ? tr('{0} مفتوحة · {1} متأخرة', [openTasks.length, late.length]) : tr('{0} مفتوحة', [openTasks.length])) : tr('خلّصت كل التاسكات'), to: '/tasks', done: openTasks.length === 0 },
     { key: 'words', icon: <Brain size={22} />, title: tr('مراجعة الكلمات'), detail: dueCount ? tr('{0} كلمة مستنياك', [dueCount]) : tr('مفيش كلمات مستحقة'), to: '/words', done: dueCount === 0 },
@@ -84,10 +85,10 @@ export function StudentDashboard() {
     <div className="grid g2">
       <Card>
         <SectionTitle title={tr('السيشن الجاية')} action={<button className="icon-btn" onClick={() => go('/roadmap')}>{tr('شوف الكل ←')}</button>} />
-        {next ? <div className="stack">
+        {next && nextDate ? <div className="stack">
           <div className="row between"><strong>{next.title}</strong><Badge tone={statusTone[sessionStatus(data, next, user.id).key]}>{tr(sessionStatus(data, next, user.id).label)}</Badge></div>
-          <small className="muted">{next.topic} · {fmtDay(next.dueAt)}</small>
-        </div> : <Empty title={tr('مفيش سيشنات متاحة دلوقتي')} hint={tr('هتظهر هنا أول ما الأدمن يفتحلك سيشن جديدة.')} />}
+          <small className="muted">{next.topic} · {fmtDay(nextDate)}</small>
+        </div> : <Empty title={tr('مفيش سيشن قادمة متسجلة')} />}
       </Card>
       <Card>
         <SectionTitle title={tr('آخر الإشعارات')} action={<button className="icon-btn" onClick={() => go('/notifications')}>{tr('الكل ←')}</button>} />

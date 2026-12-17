@@ -1,5 +1,5 @@
 import type { User } from '../types';
-import { CONTACT_WHATSAPP } from './contact';
+import { CONTACT_WHATSAPP } from './contact.ts';
 
 /**
  * Marketing-site links follow the host the app runs on. The old *.vercel.app

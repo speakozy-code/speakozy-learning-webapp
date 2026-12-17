@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { LEVELS_COUNT } from './offer';
+import { LEVELS_COUNT } from './offer.ts';
 import { DEFAULT_CLIPS } from './defaultClips';
 import { DRIVE_CURRICULUM } from './driveCurriculum';
 import type { AppData, User } from '../types';

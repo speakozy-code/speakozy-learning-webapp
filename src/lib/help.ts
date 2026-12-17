@@ -18,7 +18,10 @@ export const startTour = () => {
 // The intro tour opens by itself only once: right after the student creates the account (on that device).
 // After that it opens only when asked for from the account menu.
 const welcomeKey = (uid: string) => `speakozy:welcome:${uid}`;
-export const markNewAccount = (uid: string) => { try { localStorage.setItem(welcomeKey(uid), '1'); } catch {} };
+// Once the tour has opened by itself for a user it never does again (not after navigating, not after a refresh, not after a new sign-in).
+const seenKey = (uid: string) => `speakozy:welcome-seen:${uid}`;
+export const markNewAccount = (uid: string) => { try { if (localStorage.getItem(seenKey(uid)) === '1') return; localStorage.setItem(welcomeKey(uid), '1'); } catch {} };
+export const markTourSeen = (uid: string) => { try { localStorage.setItem(seenKey(uid), '1'); localStorage.removeItem(welcomeKey(uid)); } catch {} };
 export const isNewAccount = (uid: string) => { try { return localStorage.getItem(welcomeKey(uid)) === '1'; } catch { return false; } };
 export const clearNewAccount = (uid: string) => { try { localStorage.removeItem(welcomeKey(uid)); } catch {} };
 export const onStartTour = (fn: () => void) => {
