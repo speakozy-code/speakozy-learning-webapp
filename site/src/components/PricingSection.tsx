@@ -10,7 +10,7 @@ import {
   LogIn,
   ExternalLink,
 } from "lucide-react";
-import { LIST_PRICE, OFFER_PRICE, WEEKS, SESSIONS, GROUP_MIN, GROUP_MAX, LEVELS_COUNT, arNum, offerActive, currentPrice } from "../../../src/lib/offer";
+import { LIST_PRICE, OFFER_PRICE, WEEKS, SESSIONS, GROUP_MIN, GROUP_MAX, LEVELS_COUNT, VIP_STANDARD_PRICE, VIP_STANDARD_LIST_PRICE, VIP_PREMIUM_PRICE, VIP_PREMIUM_LIST_PRICE, arNum, offerActive, currentPrice } from "../../../src/lib/offer";
 
 const groupFeatures = [
   "مناسب من سن ١٥ سنة فأكثر",
@@ -43,15 +43,15 @@ const vipTiers = [
   {
     name: "Standard VIP",
     duration: "٦٠ دقيقة / جلسة",
-    price: "٢٬٤٩٩",
-    original: "٣٬٥٠٠",
+    price: arNum(VIP_STANDARD_PRICE),
+    original: arNum(VIP_STANDARD_LIST_PRICE),
     highlight: false,
   },
   {
     name: "Premium VIP",
     duration: "٩٠ دقيقة / جلسة",
-    price: "٣٬٢٩٩",
-    original: "٤٬٠٠٠",
+    price: arNum(VIP_PREMIUM_PRICE),
+    original: arNum(VIP_PREMIUM_LIST_PRICE),
     highlight: true,
   },
 ];

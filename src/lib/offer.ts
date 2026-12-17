@@ -19,6 +19,12 @@ export const GROUP_MAX = 6;
 /** Turns the New Year look on/off (it also switches itself off when the offer ends). */
 export const NEW_YEAR_THEME = true;
 
+/** VIP Mentorship prices (unchanged by the New Year offer). */
+export const VIP_STANDARD_PRICE = 2499;
+export const VIP_STANDARD_LIST_PRICE = 3500;
+export const VIP_PREMIUM_PRICE = 3329;
+export const VIP_PREMIUM_LIST_PRICE = 4000;
+
 export const OFFER_ENDS_MS = Date.parse(OFFER_ENDS_AT);
 export const offerActive = (now: number = Date.now()) => now < OFFER_ENDS_MS;
 export const newYearThemeOn = (now: number = Date.now()) => NEW_YEAR_THEME && offerActive(now);
