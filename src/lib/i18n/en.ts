@@ -197,7 +197,7 @@ export const EN: Record<string, string> = {
   "سجّل دخولك عشان التسجيل يتحفظ.": "Sign in so your recording can be saved.",
   "مقدرناش نحفظ التسجيل. جرّب تاني.": "We couldn't save the recording. Try again.",
   "جاري الحفظ…": "Saving…",
-  "اتحفظ في حسابك والمدرّس يقدر يسمعه.": "Saved to your account. Your teacher can listen to it.",
+  "اتحفظ في حسابك. تقدر تسمعه تاني وتشوف تقدمك.": "Saved to your account. You can listen again and track your progress.",
   "تسجيلاتك المحفوظة": "Your saved recordings",
   "الفيديو مش متاح دلوقتي": "The video isn't available right now",
   "هنصلّحه قريب.": "We'll fix it soon.",

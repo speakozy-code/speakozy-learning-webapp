@@ -76,7 +76,7 @@ function SpeakPrompt({ q, n, sessionId, saved, onSaved, onDeleted }: { q: string
     </div>
     {url && <audio controls src={url} style={{ width: '100%' }} />}
     {status === 'saving' && <small className="muted">{tr('جاري الحفظ…')}</small>}
-    {status === 'saved' && <small style={{ color: '#15803d' }}>{tr('اتحفظ في حسابك والمدرّس يقدر يسمعه.')}</small>}
+    {status === 'saved' && <small style={{ color: '#15803d' }}>{tr('اتحفظ في حسابك. تقدر تسمعه تاني وتشوف تقدمك.')}</small>}
     {err && <small style={{ color: '#b91c1c' }}>{err}</small>}
     {saved.length > 0 && <div className="stack" style={{ gap: '.4rem' }}><small className="muted">{tr('تسجيلاتك المحفوظة')}</small>{saved.map((r) => <SavedClip key={r.id} r={r} onDelete={onDeleted} />)}</div>}
   </div>;
