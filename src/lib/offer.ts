@@ -15,6 +15,8 @@ export const LEVELS_COUNT = 12;
 export const TRIAL_DAYS = 5;
 /** Only accounts created at or after this moment get a trial (older accounts keep today's behaviour). */
 export const TRIAL_FROM = '2026-12-17T00:00:00+02:00';
+/** Students who have studied with Speakozy (shown on the home page stats). */
+export const STUDENTS_COUNT = 1700;
 export const WEEKS = 4;
 export const SESSIONS = 8;
 export const SESSION_HOURS = 2;

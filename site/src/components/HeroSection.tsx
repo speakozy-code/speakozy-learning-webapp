@@ -119,18 +119,18 @@ const CountUp = ({ target, suffix = "" }: { target: number; suffix?: string }) =
 
 const HeroSection = () => (
   <section className="min-h-[85vh] flex items-center justify-center relative overflow-hidden py-6 md:py-12">
-    <div className="absolute inset-0 opacity-[0.03]" style={{
+    <div className="absolute inset-0 opacity-[0.03] motion-grid" style={{
       backgroundImage: "linear-gradient(hsl(0 0% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 50%) 1px, transparent 1px)",
       backgroundSize: "60px 60px"
     }} />
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px]" />
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] motion-breathe" />
     
     <div className="container mx-auto px-4 relative z-10">
       <div className="flex flex-col-reverse md:flex-row-reverse items-center gap-12 md:gap-16">
         
         {/* Reel / Video representation on Left physically (Right organically via RTL flex-row-reverse hack) */}
-        <Reveal className="w-full md:w-5/12 flex justify-center mt-8 md:mt-0" delay={200}>
-          <div className="w-full max-w-sm aspect-[9/16] bg-black border-2 border-primary/30 rounded-[2.5rem] shadow-2xl overflow-hidden transition-transform hover:scale-[1.02]">
+        <Reveal className="w-full md:w-5/12 flex justify-center mt-8 md:mt-0" delay={200} variant="zoom">
+          <div className="motion-float w-full max-w-sm aspect-[9/16] bg-black border-2 border-primary/30 rounded-[2.5rem] shadow-2xl overflow-hidden transition-transform hover:scale-[1.02]">
             <iframe
               src="https://www.youtube.com/embed/GFrNp1Xi2TQ?rel=0&modestbranding=1&playsinline=1"
               title="Speakozy Reel"

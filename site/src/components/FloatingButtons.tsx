@@ -32,7 +32,7 @@ const FloatingButtons = () => {
         href={waLink()}
         target="_blank"
         rel="noopener noreferrer"
-        className="pointer-events-auto flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-all duration-300"
+        className="wa-pulse pointer-events-auto flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-all duration-300"
         aria-label="Contact us on WhatsApp"
       >
         <MessageCircle className="w-7 h-7" />

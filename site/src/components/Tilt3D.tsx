@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** A card that rises into view in 3D and then tilts toward the pointer. Pure CSS 3D, no library. */
+/** A card that rises into view in 3D and then tilts toward the pointer (mouse hover, or a finger resting on it). Pure CSS 3D, no library. */
 const Tilt3D = ({ children, className = "", max = 9 }: { children: ReactNode; className?: string; max?: number }) => {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -16,7 +16,7 @@ const Tilt3D = ({ children, className = "", max = 9 }: { children: ReactNode; cl
 
   const move = (e: React.PointerEvent) => {
     const el = inner.current;
-    if (!el || e.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
@@ -34,7 +34,7 @@ const Tilt3D = ({ children, className = "", max = 9 }: { children: ReactNode; cl
 
   return (
     <div ref={outer} className={`t3d-rise ${shown ? "t3d-in" : ""} ${className}`}>
-      <div ref={inner} className="t3d-tilt" onPointerMove={move} onPointerLeave={leave}>
+      <div ref={inner} className="t3d-tilt" onPointerMove={move} onPointerLeave={leave} onPointerCancel={leave} onPointerUp={(e) => { if (e.pointerType === "touch") setTimeout(leave, 450); }}>
         {children}
         <span className="t3d-glare" aria-hidden="true" />
       </div>

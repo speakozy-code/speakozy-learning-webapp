@@ -15,6 +15,7 @@ import SiteFooter from "./components/SiteFooter";
 import FloatingButtons from "./components/FloatingButtons";
 import ScrollToTop from "./components/ScrollToTop";
 import Analytics from "./components/Analytics";
+import { ScrollProgress, RouteFade } from "./components/Motion";
 
 const queryClient = new QueryClient();
 
@@ -27,7 +28,9 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Analytics />
+          <ScrollProgress />
           <FloatingButtons />
+          <RouteFade>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/pricing" element={<Pricing />} />
@@ -38,6 +41,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </RouteFade>
           <SiteFooter />
         </BrowserRouter>
       </TooltipProvider>
