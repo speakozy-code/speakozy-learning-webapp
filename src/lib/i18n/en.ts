@@ -719,6 +719,7 @@ export const EN: Record<string, string> = {
   "✅ الإجابة الصح: {0}": "✅ Correct answer: {0}",
   "معنى «{0}»: {1}": "Meaning of “{0}”: {1}",
   "السبب — {0}": "Reason — {0}",
+  "📝 الجملة كاملة: {0}": "📝 Full sentence: {0}",
   "المساعدة": "Help",
   "محتاج مساعدة؟": "Need help?",
   "تعليمات الموقع": "Site guide",
