@@ -4,6 +4,7 @@ import { Card, Button, Badge } from './UI';
 import { waGroupShare } from '../lib/subscription';
 import { LAB_ARABIC, type PronunciationLab, type LabPart } from '../lib/pronunciationLabs';
 import { tr, uiDir } from '../lib/i18n';
+import { InfoBox, Sentences } from './GrammarExplain';
 
 function speak(text: string) {
   try { const u = new SpeechSynthesisUtterance(text.replace(/[↘↗/|]/g, ' ')); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no speech */ }
@@ -22,7 +23,7 @@ export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: 
     <Card className="lab-hero">
       <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}><Badge tone="green">Pronunciation Lab {String(lab.n).padStart(2, '0')}</Badge><Badge tone="blue">{lab.cefr} · {lab.level}</Badge></div>
       <h2 dir="ltr" className="lab-en lab-title">{lab.title}</h2>
-      {ar && <p dir="rtl" className="lab-ar-intro">{ar.intro}</p>}
+      {ar && <div className="gx" dir="rtl"><InfoBox kind="rule" label={tr('عن المعمل ده')}><Sentences text={ar.intro} /></InfoBox></div>}
       <div className="lab-map" dir={uiDir()}><span>{tr('في السيشن دي')}:</span>{parts.map((p) => <span key={partKey(p)} className="lab-chip">{partLabel(p, lab.rules.length)}</span>)}</div>
       {first?.kind === 'rule' && first.rule === 0 && <div className="lab-warmup lab-en" dir="ltr"><strong>Warm up</strong>{lab.warmUp.map((w) => <p key={w}>{w}</p>)}</div>}
     </Card>
@@ -40,10 +41,9 @@ export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: 
               <span className="lab-num">{r + 1}<small>/{lab.rules.length}</small></span>
               <div><strong className="lab-rule-title">{rule.title}</strong><span className="lab-sounds">{rule.sounds}</span></div>
             </div>
-            {ar?.rules[r] && <div className="lab-ar" dir="rtl">
-              <h4>{tr('الفكرة ببساطة')}</h4>
-              <p>{ar.rules[r][0]}</p>
-              <div className="lab-ar-tip"><b>💡 {tr('جرّب الحيلة دي')}:</b> {ar.rules[r][1]}</div>
+            {ar?.rules[r] && <div className="gx lab-gx" dir="rtl">
+              <InfoBox kind="rule" label={tr('الفكرة ببساطة')}><Sentences text={ar.rules[r][0]} /></InfoBox>
+              <InfoBox kind="note" label={`💡 ${tr('جرّب الحيلة دي')}`}><Sentences text={ar.rules[r][1]} /></InfoBox>
             </div>}
             <h3 className="lab-sub" dir={uiDir()}>🎧 {tr('اسمع وكرّر')} <small dir="ltr">Listen &amp; Repeat</small></h3>
             <div className="lab-items" dir="ltr">{rule.items.map(([word, ipa, label], i) => <div key={`${word}-${i}`} className="lab-item">
@@ -54,8 +54,10 @@ export function SessionPronunciation({ lab, parts, locked, onYouGlish }: { lab: 
             <details className="lab-more" dir={uiDir()}>
               <summary>{tr('الشرح بالإنجليزي')}</summary>
               <div className="lab-en" dir="ltr">
-                <ul className="lab-points">{rule.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <p className="lab-tip"><strong>Tip:</strong> {rule.tip}</p>
+                <div className="gx" dir="ltr">
+                  {rule.points.map((p, k) => <InfoBox key={p} kind="rule" label={`Point ${k + 1}`} dir="ltr"><span>{p}</span></InfoBox>)}
+                  <InfoBox kind="note" label="Tip" dir="ltr"><span>{rule.tip}</span></InfoBox>
+                </div>
               </div>
             </details>
           </Card>

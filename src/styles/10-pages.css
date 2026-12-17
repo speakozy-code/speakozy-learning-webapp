@@ -225,3 +225,11 @@ h1 svg{vertical-align:-3px;color:var(--green);margin-inline-end:.3rem}
 .grammar-formula{display:grid;gap:.3rem}
 .gf-row{padding:.1rem 0}
 .gf-row+.gf-row{border-top:1px dashed color-mix(in srgb,var(--green) 35%,transparent);padding-top:.35rem}
+
+/* objectives + pronunciation lab boxes (same look as the grammar boxes) */
+.obj-boxes{margin:.6rem 0 0}
+.obj-boxes .gx-body{line-height:1.7}
+.lab-gx{margin-top:.9rem}
+.lab .gx{margin:.3rem 0 .6rem}
+.lab-more .gx-box{background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.gx-sent{margin:0 0 .35rem}.gx-sent:last-child{margin-bottom:0}
