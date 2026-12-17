@@ -11,6 +11,7 @@ import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { WORD_MEANINGS } from '../../lib/wordMeanings';
 import { grammarFor } from '../../lib/grammar/index.ts';
+import { GrammarExplain, GrammarFormula } from '../../components/GrammarExplain';
 import { SESSION_QUIZ_SIZE } from '../../lib/sessionQuizzes';
 import { YOUGLISH_ACCENTS } from '../../lib/youglish';
 import { YouGlishDock } from '../../components/YouGlishDock';
@@ -270,8 +271,8 @@ export function SessionPage({ sessionId }: any) {
         {slides.length ? <div className="stack">{slides.map((t: any, i: number) => i === Math.min(gSlide, slides.length - 1) && <Card key={`${s.id}-${i}`} className="grammar-topic">
           <div className="grammar-kicker">GRAMMAR · {i + 1} / {slides.length}</div>
           <h2 className="en" dir="ltr">{t.title}</h2>
-          {t.rule && <div className="grammar-formula en" dir="ltr">{t.rule}</div>}
-          {t.detail && <p className="grammar-explain" dir="rtl">{t.detail}</p>}
+          {t.rule && <GrammarFormula rule={t.rule} />}
+          {t.detail && <GrammarExplain text={t.detail} />}
           {t.examples?.length > 0 && <div className="grammar-examples">
             <div className="grammar-label" dir="ltr">Examples</div>
             {t.examples.map((ex: string, k: number) => <button key={k} type="button" className="grammar-example en" dir="ltr" onClick={() => speak(ex)} title={tr('استمع')}><Volume2 size={16} aria-hidden="true" /><span>{ex}</span></button>)}

@@ -4,6 +4,7 @@ import { Card, Button, Badge, SectionTitle, Empty, Tabs, Field, Modal } from '..
 import { uid } from '../lib/domain';
 import { getBank } from '../lib/questionBank';
 import { grammarFor, builtInGrammar, hasGrammarOverride } from '../lib/grammar/index';
+import { GrammarExplain } from '../components/GrammarExplain';
 import type { GrammarNote } from '../types';
 
 type Scope = 'grammar' | 'word' | 'session';
@@ -133,7 +134,7 @@ export default function LessonEditor() {
           <div className="row between"><h3 className="en" dir="ltr" style={{ margin: 0 }}>{n.order}. {n.title}</h3>
             {edited && <div className="row"><Button size="sm" variant="ghost" onClick={() => setTopic({ ...n, examplesText: (n.examples || []).join('\n'), mistakesText: (n.mistakes || []).map((m: string[]) => `${m[0]} => ${m[1]}`).join('\n') })}>تعديل</Button><Button size="sm" variant="danger" onClick={() => confirm('حذف الموضوع ده؟') && remove('grammarNotes', n.id)}>حذف</Button></div>}</div>
           {n.rule && <div className="en muted" dir="ltr" style={{ fontSize: '.88rem' }}>{n.rule}</div>}
-          {n.detail && <div className="grammar-explain" dir="rtl" style={{ fontSize: '.85rem', marginTop: '.4rem', maxHeight: 160, overflow: 'auto' }}>{n.detail}</div>}
+          {n.detail && <div style={{ marginTop: '.4rem', maxHeight: 220, overflow: 'auto' }}><GrammarExplain text={n.detail} compact /></div>}
         </div>)}</div> : <Empty title="مفيش جرامر في السيشن دي" />}
       </Card>}
 
