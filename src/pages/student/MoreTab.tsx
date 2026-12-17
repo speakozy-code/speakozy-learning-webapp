@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Mic, Square, Copy, Check, Volume2, Play } from 'lucide-react';
 import { Card, Badge, Button } from '../../components/UI';
 import { tr } from '../../lib/i18n';
 import type { MoreContent, MoreQuestion } from '../../lib/content/more';
+import { saveRecording, listMyRecordings, recordingUrl, deleteRecording, type Recording } from '../../lib/recordings';
 
 const speak = (t: string) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
 
@@ -33,17 +34,33 @@ function Mcq({ title, list, hint }: { title: string; list: MoreQuestion[]; hint?
   </div></Card>;
 }
 
-function SpeakPrompt({ q, n }: { q: string; n: number }) {
-  const [rec, setRec] = useState(false); const [url, setUrl] = useState(''); const [copied, setCopied] = useState(false); const [err, setErr] = useState('');
-  const mr = useRef<MediaRecorder | null>(null); const chunks = useRef<Blob[]>([]);
+function SavedClip({ r, onDelete }: { r: Recording; onDelete: (r: Recording) => void }) {
+  const [url, setUrl] = useState('');
+  useEffect(() => { let on = true; recordingUrl(r.path).then((u) => on && setUrl(u)); return () => { on = false; }; }, [r.path]);
+  return <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+    {url ? <audio controls src={url} style={{ flex: 1, minWidth: 180 }} /> : <small className="muted">…</small>}
+    <small className="muted">{new Date(r.created_at).toLocaleDateString()}</small>
+    <Button size="sm" variant="ghost" onClick={() => onDelete(r)}>{tr('مسح')}</Button>
+  </div>;
+}
+
+function SpeakPrompt({ q, n, sessionId, saved, onSaved, onDeleted }: { q: string; n: number; sessionId: string; saved: Recording[]; onSaved: (r: Recording) => void; onDeleted: (r: Recording) => void }) {
+  const [rec, setRec] = useState(false); const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'local'>(''); const [url, setUrl] = useState(''); const [copied, setCopied] = useState(false); const [err, setErr] = useState('');
+  const mr = useRef<MediaRecorder | null>(null); const chunks = useRef<Blob[]>([]); const t0 = useRef(0);
   async function start() {
-    setErr('');
+    setErr(''); setStatus(''); setUrl('');
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       const m = new MediaRecorder(s); chunks.current = [];
       m.ondataavailable = (e) => chunks.current.push(e.data);
-      m.onstop = () => { s.getTracks().forEach((t) => t.stop()); setUrl(URL.createObjectURL(new Blob(chunks.current, { type: m.mimeType || 'audio/webm' }))); };
-      m.start(); mr.current = m; setRec(true);
+      m.onstop = async () => {
+        s.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks.current, { type: m.mimeType || 'audio/webm' });
+        setUrl(URL.createObjectURL(blob)); setStatus('saving');
+        try { onSaved(await saveRecording(sessionId, n - 1, q, blob, (Date.now() - t0.current) / 1000)); setStatus('saved'); }
+        catch (e: any) { setStatus('local'); setErr(e?.message === 'not-signed-in' ? tr('سجّل دخولك عشان التسجيل يتحفظ.') : tr('مقدرناش نحفظ التسجيل. جرّب تاني.')); }
+      };
+      t0.current = Date.now(); m.start(); mr.current = m; setRec(true);
     } catch { setErr(tr('مش قادر أفتح المايك. اسمح للموقع بالمايك أو جاوب مع الذكاء الاصطناعي.')); }
   }
   function stop() { try { mr.current?.stop(); } catch {} setRec(false); }
@@ -54,16 +71,22 @@ function SpeakPrompt({ q, n }: { q: string; n: number }) {
   return <div className="stack" style={{ gap: '.5rem', padding: '.75rem', border: '1px solid var(--border, #e5e7eb)', borderRadius: 12 }}>
     <b className="en" dir="ltr">{n}. {q}</b>
     <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap' }}>
-      {!rec ? <Button size="sm" onClick={start}><Mic size={14} /> {tr('سجّل إجابتك')}</Button> : <Button size="sm" variant="danger" onClick={stop}><Square size={14} /> {tr('وقّف التسجيل')}</Button>}
+      {!rec ? <Button size="sm" onClick={start} disabled={status === 'saving'}><Mic size={14} /> {tr('سجّل إجابتك')}</Button> : <Button size="sm" variant="danger" onClick={stop}><Square size={14} /> {tr('وقّف التسجيل')}</Button>}
       <Button size="sm" variant="ghost" onClick={copy}>{copied ? <Check size={14} /> : <Copy size={14} />} {tr('انسخ السؤال للذكاء الاصطناعي')}</Button>
     </div>
     {url && <audio controls src={url} style={{ width: '100%' }} />}
+    {status === 'saving' && <small className="muted">{tr('جاري الحفظ…')}</small>}
+    {status === 'saved' && <small style={{ color: '#15803d' }}>{tr('اتحفظ في حسابك والمدرّس يقدر يسمعه.')}</small>}
     {err && <small style={{ color: '#b91c1c' }}>{err}</small>}
+    {saved.length > 0 && <div className="stack" style={{ gap: '.4rem' }}><small className="muted">{tr('تسجيلاتك المحفوظة')}</small>{saved.map((r) => <SavedClip key={r.id} r={r} onDelete={onDeleted} />)}</div>}
   </div>;
 }
 
 /** Optional extra practice for one session (words as cards, a paragraph, questions, speaking and YouTube links). Never counts for points. */
-export function MoreTab({ more, onYouglish }: { more: MoreContent; onYouglish?: (w: string) => void }) {
+export function MoreTab({ more, sessionId, onYouglish }: { more: MoreContent; sessionId: string; onYouglish?: (w: string) => void }) {
+  const [saved, setSaved] = useState<Recording[]>([]);
+  useEffect(() => { let on = true; listMyRecordings(sessionId).then((l) => on && setSaved(l)); return () => { on = false; }; }, [sessionId]);
+  const remove = async (r: Recording) => { await deleteRecording(r); setSaved((l) => l.filter((x) => x.id !== r.id)); };
   return <div className="stack">
     <div className="note" dir={undefined}>{tr('ده تدريب إضافي اختياري. مفيهوش نقط ومش بيأثر على تقدمك في الكورس.')}</div>
 
@@ -93,7 +116,7 @@ export function MoreTab({ more, onYouglish }: { more: MoreContent; onYouglish?: 
 
     <Card><div className="stack">
       <div><b>{tr('اتكلم')}</b><div className="muted" style={{ fontSize: '.85rem' }}>{tr('جاوب بصوتك: سجّل نفسك واسمع الإجابة، أو انسخ السؤال وجاوب مع أي ذكاء اصطناعي يصحّح لك.')}</div></div>
-      {more.speaking.map((q, i) => <SpeakPrompt key={i} q={q} n={i + 1} />)}
+      {more.speaking.map((q, i) => <SpeakPrompt key={i} q={q} n={i + 1} sessionId={sessionId} saved={saved.filter((r) => r.question_index === i)} onSaved={(r) => setSaved((l) => [r, ...l])} onDeleted={remove} />)}
     </div></Card>
 
     <Card><div className="stack">

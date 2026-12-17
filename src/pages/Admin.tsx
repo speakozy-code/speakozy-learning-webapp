@@ -1,5 +1,6 @@
 import { SHADOWING_VIDEOS } from '../lib/videoSlots';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { listAllRecordings, recordingUrl, deleteRecording, type Recording } from '../lib/recordings';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, Stat, SectionTitle, Empty, Tabs, Field, Modal, Table, fmtDate, fmtDay, isLate } from '../components/UI';
 import { uid, today, totalScore, levelProgress, needsReview, buildStudentAccount, scoreRule, subscriptionExpired, extendEnd, cairoToday, arabicDate } from '../lib/domain';
@@ -230,6 +231,23 @@ export function QuizzesPage() {
   </div>;
 }
 
+function RecordingRow({ r, name, onDelete }: { r: Recording; name: string; onDelete: (r: Recording) => void }) {
+  const [url, setUrl] = useState('');
+  useEffect(() => { let on = true; recordingUrl(r.path).then((u) => on && setUrl(u)); return () => { on = false; }; }, [r.path]);
+  return <tr><td>{name}</td><td>{r.session_id}</td><td dir="auto">{r.question}</td><td>{url ? <audio controls src={url} style={{ width: 220 }} /> : '…'}</td><td>{fmtDate(r.created_at)}</td><td><Button size="sm" variant="danger" onClick={() => onDelete(r)}>مسح</Button></td></tr>;
+}
+
+function SpeakingRecordings() {
+  const { data } = useApp();
+  const [rows, setRows] = useState<Recording[] | null>(null);
+  useEffect(() => { listAllRecordings().then(setRows); }, []);
+  const remove = async (r: Recording) => { await deleteRecording(r); setRows((l) => (l || []).filter((x) => x.id !== r.id)); };
+  if (!rows) return <Card><p className="muted">جاري التحميل…</p></Card>;
+  return <Card>{rows.length ? <Table head={['الطالب', 'السيشن', 'السؤال', 'التسجيل', 'التاريخ', '']}>
+    {rows.map((r) => <RecordingRow key={r.id} r={r} name={data.users.find((u) => u.id === r.student_id)?.name || '—'} onDelete={remove} />)}
+  </Table> : <Empty title="مفيش تسجيلات لسه" />}</Card>;
+}
+
 export function ReviewsPage() {
   const { data, put, log, grantScore } = useApp();
   const [tab, setTab] = useState('pending');
@@ -247,8 +265,8 @@ export function ReviewsPage() {
   }
   return <div className="stack">
     <div><h1>مراجعة النتائج</h1><p className="muted">حل الكويز مش نجاح تلقائي. الاعتماد النهائي بيحصل هنا.</p></div>
-    <Tabs tabs={[{ id: 'pending', label: `Awaiting review (${pending.length})` }, { id: 'done', label: 'اتراجع' }]} active={tab} onChange={setTab} />
-    <Card>{list.length ? <Table head={['الطالب', 'السيشن', 'السؤال', 'الإجابة', 'النتيجة', 'إجراء']}>
+    <Tabs tabs={[{ id: 'pending', label: `Awaiting review (${pending.length})` }, { id: 'done', label: 'اتراجع' }, { id: 'recordings', label: 'تسجيلات الكلام' }]} active={tab} onChange={setTab} />
+    {tab === 'recordings' ? <SpeakingRecordings /> : <Card>{list.length ? <Table head={['الطالب', 'السيشن', 'السؤال', 'الإجابة', 'النتيجة', 'إجراء']}>
       {list.map((a) => {
         const st = data.users.find((u) => u.id === a.studentId);
         const q = data.questions.find((x) => x.id === a.questionId);
@@ -256,7 +274,7 @@ export function ReviewsPage() {
         return <tr key={a.id}><td>{st?.name || '—'}</td><td>{s?.title || '—'}</td><td>{q?.prompt || '—'}</td><td dir="auto">{a.answer}</td>
           <td>{a.autoScore}/{a.maxScore}</td><td>{a.status === 'pending' ? <div className="row"><Button size="sm" onClick={() => decide(a, 'approved')}>اعتماد</Button><Button size="sm" variant="danger" onClick={() => decide(a, 'rejected')}>رفض</Button></div> : <Badge tone={a.status === 'approved' ? 'green' : 'red'}>{a.status === 'approved' ? 'معتمد' : 'مرفوض'}</Badge>}</td></tr>;
       })}
-    </Table> : <Empty title="مفيش نتايج هنا" />}</Card>
+    </Table> : <Empty title="مفيش نتايج هنا" />}</Card>}
   </div>;
 }
 

@@ -312,7 +312,7 @@ export function SessionPage({ sessionId }: any) {
           <a className="btn btn-primary btn-sm" href={waGroupShare(tr('فويس نوت Speakozy — {0}', [s.title]))} target="_blank" rel="noreferrer">{tr('افتح الواتساب وابعت')}</a>
         </Card>
       </div>}
-      {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} onYouglish={openYouglish} />}
+      {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} sessionId={s.id} onYouglish={openYouglish} />}
       {tab === 'overview' && <div className="stack" dir="ltr">
         <article className="brief-card">
           <div className="brief-kicker">Objectives</div>
