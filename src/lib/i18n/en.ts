@@ -503,6 +503,7 @@ export const EN: Record<string, string> = {
   "النطق المكتوب": "Written pronunciation",
   "في السيشن دي": "In this session",
   "الفكرة ببساطة": "The idea, simply",
+  "عن المعمل ده": "About this lab",
   "جرّب الحيلة دي": "Try this trick",
   "اسمع وكرّر": "Listen and repeat",
   "الشرح بالإنجليزي": "English explanation",

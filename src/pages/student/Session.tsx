@@ -11,7 +11,7 @@ import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { WORD_MEANINGS } from '../../lib/wordMeanings';
 import { grammarFor } from '../../lib/grammar/index.ts';
-import { GrammarExplain, GrammarFormula } from '../../components/GrammarExplain';
+import { GrammarExplain, GrammarFormula, InfoBox } from '../../components/GrammarExplain';
 import { SESSION_QUIZ_SIZE } from '../../lib/sessionQuizzes';
 import { YOUGLISH_ACCENTS } from '../../lib/youglish';
 import { YouGlishDock } from '../../components/YouGlishDock';
@@ -29,6 +29,10 @@ import { sessionView as sessionStatus } from '../../lib/sessionDone';
 
 import { materialPdf, PdfActions } from './materialPdf';
 import { tr, uiDir } from '../../lib/i18n';
+
+/** colour and label of an objective box, by what it asks the student to do */
+const objKind = (t: string): 'rule' | 'use' | 'note' | 'slip' => /^Avoid|mistake/i.test(t) ? 'slip' : /^Learn|new words/i.test(t) ? 'use' : /^Use /i.test(t) ? 'note' : 'rule';
+const OBJ_LABEL = { rule: 'Speaking', use: 'Words', note: 'Grammar', slip: 'Check yourself' } as const;
 
 export function SessionPage({ sessionId }: any) {
   const { user, data, put, remove, grantScore, log } = useApp();
@@ -318,7 +322,7 @@ export function SessionPage({ sessionId }: any) {
         <article className="brief-card">
           <div className="brief-kicker">Objectives</div>
           <h3>Lesson objectives</h3>
-          <ul className="brief-list">{overview.objectives.map((item, i) => <li key={i} className="en" dir="ltr">{item}</li>)}</ul>
+          <div className="gx obj-boxes">{overview.objectives.map((item, i) => <InfoBox key={i} kind={objKind(item)} label={`${i + 1} · ${OBJ_LABEL[objKind(item)]}`} dir="ltr"><span className="en">{item}</span></InfoBox>)}</div>
         </article>
         <Card className="brief-card kind-summary">
           <div className="brief-kicker">Summary</div>

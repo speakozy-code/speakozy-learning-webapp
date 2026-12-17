@@ -18,7 +18,7 @@ const ICON: Record<Kind, React.ReactNode> = {
 };
 
 // an English run: starts and ends with a Latin letter/digit, may hold spaces and the usual sentence symbols, keeps its final . ? !
-const EN_RUN = /[A-Za-z0-9][A-Za-z0-9'’"“”\u2018\u2019 \/+\-–=,;:()…%$]*[A-Za-z0-9)"”’]?[.?!]*|[A-Za-z]/g;
+const EN_RUN = /\/[^\s\/\u0600-\u06FF]{1,8}\/|[A-Za-z0-9][A-Za-z0-9'’"“”\u2018\u2019 \/+\-–=,;:()…%$]*[A-Za-z0-9)"”’]?[.?!]*|[A-Za-z]/g;
 
 export function MixedText({ text }: { text: string }) {
   const out: React.ReactNode[] = [];
@@ -62,6 +62,20 @@ export function GrammarExplain({ text, compact = false }: { text: string; compac
       <p className="gx-body"><MixedText text={p.body} /></p>
     </section>)}
   </div>;
+}
+
+/** Mixed text with every sentence on its own line (used where an Arabic explanation holds several sentences). */
+export function Sentences({ text }: { text: string }) {
+  const sents = String(text || '').split(/(?<=[.!؟?])\s+/).map((x) => x.trim()).filter(Boolean);
+  return <>{sents.map((x, i) => <p key={i} className="gx-sent"><MixedText text={x} /></p>)}</>;
+}
+
+/** One coloured box with an icon-less header and Arabic/English-safe body. Used by objectives and the pronunciation lab. */
+export function InfoBox({ kind = 'rule', label, icon, children, dir }: { kind?: Kind; label?: React.ReactNode; icon?: React.ReactNode; children: React.ReactNode; dir?: 'rtl' | 'ltr' }) {
+  return <section className={`gx-box gx-${kind}`} dir={dir}>
+    {(label || icon) && <header className="gx-head">{icon ?? ICON[kind]}<span>{label}</span></header>}
+    <div className="gx-body">{children}</div>
+  </section>;
 }
 
 /** The formula line: parts separated by "·" each get their own row. */
