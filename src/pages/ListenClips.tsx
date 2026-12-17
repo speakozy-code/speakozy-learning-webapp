@@ -51,10 +51,12 @@ const ClipPlayer = forwardRef<PlayerApi, PlayerProps>(function ClipPlayer({ lock
   const player = useRef<any>(null);
   const range = useRef<{ a: number; b: number; loop: boolean } | null>(null);
   const [ready, setReady] = useState(false);
+  const softRetries = useRef(0);
   const cbs = useRef({ onTime, onBroken, onReady, onTap }); cbs.current = { onTime, onBroken, onReady, onTap };
 
   useEffect(() => {
     let dead = false; let timer: any;
+    softRetries.current = 0;
     setReady(false);
     loadYT().then((YT) => {
       if (dead || !host.current) return;
@@ -62,7 +64,14 @@ const ClipPlayer = forwardRef<PlayerApi, PlayerProps>(function ClipPlayer({ lock
       player.current = new YT.Player(el, {
         videoId, host: 'https://www.youtube-nocookie.com',
         playerVars: { start: Math.floor(start), controls: lock ? 0 : 1, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0, origin: window.location.origin },
-        events: { onReady: () => { try { const f = player.current?.getIframe?.(); if (f) { f.style.width = '100%'; f.style.height = '100%'; } } catch {} setReady(true); cbs.current.onReady?.(); }, onError: () => cbs.current.onBroken?.() },
+        events: { onReady: () => { try { const f = player.current?.getIframe?.(); if (f) { f.style.width = '100%'; f.style.height = '100%'; } } catch {} setReady(true); cbs.current.onReady?.(); }, onError: (e: any) => {
+          // 100/101/150 = removed or embedding disabled: really unavailable. Any other code (2, 5: playback hiccup, network, seek) must not kill the page: resume once from where it stopped.
+          const code = Number(e?.data);
+          if ([100, 101, 150].includes(code) || softRetries.current >= 2) { cbs.current.onBroken?.(); return; }
+          softRetries.current += 1;
+          let t = start; try { t = Math.max(start, player.current?.getCurrentTime?.() || start); } catch {}
+          try { player.current?.loadVideoById({ videoId, startSeconds: Math.floor(t) }); } catch { cbs.current.onBroken?.(); }
+        } },
       });
       timer = setInterval(() => {
         const p = player.current; if (!p?.getCurrentTime) return;
