@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/hooks/useScrollReveal";
+import Tilt3D from "@/components/Tilt3D";
+import Scene3D from "@/components/Scene3D";
 import {
   Check,
   Users,
@@ -88,9 +90,11 @@ const PricingSection = () => (
         </div>
       </Reveal>
 
+      <Scene3D />
+
       <div className="space-y-8 md:space-y-10">
         {/* Group Program */}
-        <Reveal>
+        <Tilt3D max={3}>
           <article className="bg-card border border-border rounded-3xl p-4 sm:p-6 md:p-10 shadow-sm">
             <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-start">
               <div className="min-w-0">
@@ -150,10 +154,10 @@ const PricingSection = () => (
               </div>
             </div>
           </article>
-        </Reveal>
+        </Tilt3D>
 
         {/* VIP Mentorship */}
-        <Reveal delay={100}>
+        <Tilt3D max={3}>
           <article className="bg-card border border-border rounded-3xl p-4 sm:p-6 md:p-10 shadow-sm">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -212,7 +216,7 @@ const PricingSection = () => (
               </div>
             </div>
           </article>
-        </Reveal>
+        </Tilt3D>
       </div>
     </div>
   </section>
