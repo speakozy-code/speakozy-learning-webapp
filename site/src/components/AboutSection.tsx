@@ -1,41 +1,46 @@
 import { useState, useRef, useEffect } from "react";
 import { Reveal } from "@/hooks/useScrollReveal";
+import { STUDENTS_COUNT } from "../../../src/lib/offer";
 import { Users2, GraduationCap, Star } from "lucide-react";
 
-// Number counting logic
+// Number counting logic: eases out, and jumps straight to the number for people who ask for less motion.
 const CountUp = ({ target, suffix = "" }: { target: number; suffix?: string }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 2000;
-          const steps = 60;
-          const increment = target / steps;
-          let current = 0;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(current));
-            }
-          }, duration / steps);
+        if (!entry.isIntersecting || hasAnimated.current) return;
+        hasAnimated.current = true;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setCount(target);
+          return;
         }
+        const duration = 2200;
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - t0) / duration);
+          setCount(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
       },
       { threshold: 0.5 }
     );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [target]);
 
   return (
-    <div ref={ref} className="text-4xl md:text-5xl font-black text-primary mb-2">
+    <div ref={ref} dir="ltr" className="text-4xl md:text-5xl font-black text-primary mb-2">
       {count}{suffix}
     </div>
   );
@@ -61,7 +66,7 @@ const AboutSection = () => (
         <Reveal delay={100}>
           <div className="flex flex-col items-center">
             <Users2 className="w-8 h-8 text-muted-foreground mb-4 opacity-50" />
-            <CountUp target={1000} suffix="+" />
+            <CountUp target={STUDENTS_COUNT} suffix="+" />
             <p className="font-semibold text-foreground/80">طالب وطالبة</p>
           </div>
         </Reveal>

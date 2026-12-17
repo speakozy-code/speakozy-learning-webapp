@@ -86,7 +86,9 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(160 84% 44%), hsl(175 70% 50%));
+    background-image: linear-gradient(135deg, hsl(160 84% 44%), hsl(175 70% 50%), hsl(160 84% 44%));
+    background-size: 220% 100%;
+    animation: gradient-pan 7s ease-in-out infinite;
   }
 }
 
@@ -97,10 +99,12 @@
 }
 
 /* ===== 3D pricing page (pure CSS 3D; everything stops for reduced motion) ===== */
-.s3d { position: relative; height: 270px; display: flex; align-items: center; justify-content: center; perspective: 900px; margin: 0 auto 2.5rem; }
+.s3d { position: relative; height: 270px; display: flex; align-items: center; justify-content: center; perspective: 900px; margin: 0 auto .25rem; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.s3d:active { cursor: grabbing; }
+.s3d-hint { text-align: center; font-size: .85rem; color: hsl(var(--muted-foreground)); animation: hint-nudge 2.4s ease-in-out infinite; }
+@keyframes hint-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
 .s3d-stage { transform-style: preserve-3d; }
-.s3d-ring { position: relative; width: 132px; height: 150px; transform-style: preserve-3d; animation: s3d-spin 26s linear infinite; }
-.s3d:hover .s3d-ring { animation-play-state: paused; }
+.s3d-ring { position: relative; width: 132px; height: 150px; transform-style: preserve-3d; will-change: transform; }
 .s3d-face {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; text-align: center;
   transform: rotateY(calc(var(--i) * 60deg)) translateZ(116px);
@@ -115,7 +119,6 @@
 .s3d-orb-1 { width: 70px; height: 70px; top: 18%; right: 14%; animation: s3d-float 7s ease-in-out infinite; }
 .s3d-orb-2 { width: 44px; height: 44px; bottom: 16%; left: 16%; animation: s3d-float 9s ease-in-out -3s infinite; }
 .s3d-orb-3 { width: 26px; height: 26px; top: 12%; left: 30%; animation: s3d-float 6s ease-in-out -1s infinite; }
-@keyframes s3d-spin { from { transform: rotateX(-14deg) rotateY(0deg); } to { transform: rotateX(-14deg) rotateY(-360deg); } }
 @keyframes s3d-float { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(0, -22px, 40px) scale(1.12); } }
 
 .t3d-rise { perspective: 1000px; opacity: 0; transform: translateY(46px) rotateX(16deg); transform-origin: 50% 100%; transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
@@ -125,7 +128,7 @@
 .t3d-tilt:hover .t3d-glare { opacity: 1; }
 @media (max-width: 480px) { .s3d { height: 240px; } .s3d-ring { width: 118px; height: 136px; } .s3d-face { transform: rotateY(calc(var(--i) * 60deg)) translateZ(104px); } }
 @media (prefers-reduced-motion: reduce) {
-  .s3d-ring, .s3d-orb { animation: none; }
+  .s3d-orb, .s3d-hint { animation: none; }
   .t3d-rise { opacity: 1; transform: none; transition: none; }
   .t3d-tilt { transform: none; }
 }
@@ -137,6 +140,34 @@
 .mq-item { display: inline-flex; align-items: center; gap: .6rem; padding: 0 1.4rem; direction: rtl; }
 @keyframes mq-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .mq { overflow-x: auto; } }
+
+/* ===== Site-wide motion (all of it stops for people who ask for less motion) ===== */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000; transform: scaleX(0); transform-origin: 100% 50%; background: linear-gradient(90deg, hsl(160 84% 44%), hsl(175 80% 55%)); box-shadow: 0 0 10px hsl(160 84% 44% / .7); pointer-events: none; }
+.page-in { animation: page-in .55s ease both; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes breathe { 0%, 100% { opacity: .75; scale: 1; } 50% { opacity: 1; scale: 1.18; } }
+@keyframes grid-drift { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+@keyframes shine-sweep { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgb(34 197 94 / .55); } 70%, 100% { box-shadow: 0 0 0 16px rgb(34 197 94 / 0); } }
+.motion-float { animation: float-y 6s ease-in-out infinite; }
+.motion-breathe { animation: breathe 7s ease-in-out infinite; }
+.motion-grid { animation: grid-drift 14s linear infinite; }
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%); transform: translateX(-130%); animation: shine-sweep 3.6s ease-in-out infinite; }
+.wa-pulse { animation: wa-ring 2.2s ease-out infinite; }
+/* cards (not form fields) rise a little under the pointer */
+section :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-card:not(form *) { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, border-color .3s ease; }
+@media (hover: hover) {
+  section :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-card:not(form *):hover { transform: translateY(-5px); box-shadow: 0 18px 40px -18px hsl(160 84% 44% / .45); border-color: hsl(160 84% 44% / .55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .motion-float, .motion-breathe, .motion-grid, .wa-pulse, .text-gradient { animation: none; }
+  .btn-shine::after { animation: none; display: none; }
+  .scroll-progress { transition: none; }
+  html { scroll-behavior: auto; }
+}
 
 /* ===== New Year theme: everything below only applies while <html data-ny> is set (see src/lib/newYearTheme.ts) ===== */
 /* Sparse ice crystals drifting down. Only while <html data-ny> is set. Decorative: ignores clicks and stops for people who ask for less motion. */
