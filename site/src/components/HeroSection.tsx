@@ -7,6 +7,7 @@ import logo from "@/assets/logo.png";
 import logoLight from "@/assets/logo-light.webp";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import { GROUP_MAX, arNum } from "../../../src/lib/offer";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -88,7 +89,7 @@ const CountUp = ({ target, suffix = "" }: { target: number; suffix?: string }) =
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true;
-          const duration = 1500;
+          const duration = 1400;
           const steps = 40;
           const increment = target / steps;
           let current = 0;
@@ -155,7 +156,7 @@ const HeroSection = () => (
             </h1>
           </Reveal>
           <Reveal delay={200}>
-            <p className="text-muted-foreground text-lg md:text-xl font-medium mb-4">مدربين محترفين · جلسات لايف · حد أقصى ٦ طلاب</p>
+            <p className="text-muted-foreground text-lg md:text-xl font-medium mb-4">{`مدربين محترفين · جلسات لايف · حد أقصى ${arNum(GROUP_MAX)} طلاب`}</p>
             <p className="text-muted-foreground text-sm mb-12">جلسات مباشرة على زووم + متابعة شخصية + تقييم دوري</p>
           </Reveal>
           
