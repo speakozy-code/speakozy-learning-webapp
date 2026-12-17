@@ -42,6 +42,7 @@ export const EN: Record<string, string> = {
   "فعّل الإشعارات": "Turn on notifications",
   "🆕 جديد: تاب «تطوّر أكتر» في كل سيشن، وتقدر تسجّل ريكورد لإجابتك تحت كل سؤال في Practice.": "🆕 New: a “Go further” tab in every session, and you can record your answer under every question in Practice.",
   "تمام": "Got it",
+  "انت في التجربة المجانية — المحتوى مفتوح، ملفات الـPDF للمشتركين بس": "You are on the free trial — content is open, PDF files are for subscribers only",
   "🔕 الإشعارات مقفولة — فعّلها من إعدادات المتصفح عشان نفكرك بمهامك": "🔕 Notifications are blocked — turn them on from your browser settings so we can remind you of your tasks",
   "الإشعارات": "Notifications",
   "مفيش إشعارات": "No notifications",

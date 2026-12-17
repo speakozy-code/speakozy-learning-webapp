@@ -61,7 +61,7 @@ export function StudentHeader({ user, data, current, unread, onBell, onMenu, onL
       <div className="tnav-user" ref={userRef}>
         <button className="tnav-avatar" onClick={() => setProfile((p) => !p)} aria-label={tr('الملف الشخصي')} aria-expanded={profile}>
           <span className="tnav-name">{user.name}</span>
-          {isSubscribed(user) && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}
+          {isSubscribed(user) && !user.trial && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}
           <ChevronDown size={15} className="tnav-caret" />
           <span className="tnav-usericon"><User size={18} /></span>
         </button>

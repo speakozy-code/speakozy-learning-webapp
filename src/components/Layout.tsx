@@ -35,9 +35,9 @@ function AuthedLayout({ current, children }: { current: string; children: React.
   const pull = usePullToRefresh();
   const { notes, unread } = useNotifications(user, data);
   const push = usePushPrompt(!admin);
-  const unsubscribed = !admin && !isSubscribed(user);
+  const unsubscribed = !admin && (!isSubscribed(user) || !!user.trial);
   const doLogout = () => { logout(); go('/'); };
-  const notices = !admin && <Notices showSubscribe={unsubscribed} push={push} />;
+  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} push={push} />;
 
   return <>
     {pull.active && <div className="ptr"><span>{pull.ready ? tr('سيب للتحديث ↻') : tr('اسحب للتحديث ↓')}</span></div>}
