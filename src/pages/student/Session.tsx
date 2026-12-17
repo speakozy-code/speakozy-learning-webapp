@@ -1,3 +1,5 @@
+import { MORE } from '../../lib/content/more';
+import { MoreTab } from './MoreTab';
 import { PageTour } from '../../components/Tour';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
@@ -116,6 +118,7 @@ export function SessionPage({ sessionId }: any) {
     ...(lab && labParts.length ? [{ id: 'pronunciation', label: 'Pronunciation', done: seen.includes('pronunciation') || stepSaved('pronunciation') }] : []),
     { id: 'practice', label: 'Practice', done: seen.includes('practice') || stepSaved('practice') },
     { id: 'quiz', label: `Quiz (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: sessionQuizTaken },
+    ...(MORE[s.id] ? [{ id: 'more', label: tr('تطوّر أكتر'), done: false }] : []),
   ];
   const tabIdx = tabs.findIndex((t) => t.id === tab);
   const nextTab = tabs[tabIdx + 1];
@@ -309,6 +312,7 @@ export function SessionPage({ sessionId }: any) {
           <a className="btn btn-primary btn-sm" href={waGroupShare(tr('فويس نوت Speakozy — {0}', [s.title]))} target="_blank" rel="noreferrer">{tr('افتح الواتساب وابعت')}</a>
         </Card>
       </div>}
+      {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} />}
       {tab === 'overview' && <div className="stack" dir="ltr">
         <article className="brief-card">
           <div className="brief-kicker">Objectives</div>
