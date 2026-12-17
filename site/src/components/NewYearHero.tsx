@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { OFFER_PRICE, LIST_PRICE, DISCOUNT_PERCENT, OFFER_ENDS_MS, arNum, offerActive } from "../../../src/lib/offer";
-import { waLink } from "../../../src/lib/contact";
 
 /** First block of the home page while the New Year offer is on. Gone after the end date. */
 const NewYearHero = () => {
@@ -41,14 +40,12 @@ const NewYearHero = () => {
         >
           احجز الآن
         </Link>
-        <a
-          href={waLink("عايز أعمل تحديد مستوى مجاني")}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to="/register"
           className="mt-2 inline-flex items-center justify-center text-primary font-semibold text-lg px-4 py-3"
         >
-          اعمل تحديد مستوى مجاني ←
-        </a>
+          اعمل تحديد مستوى دلوقتي ←
+        </Link>
       </div>
     </section>
   );
