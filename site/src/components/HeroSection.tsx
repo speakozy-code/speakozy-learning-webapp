@@ -34,7 +34,7 @@ const Navbar = () => {
           <Link to="/#story" className="hover:text-primary transition-colors duration-300">من نحن</Link>
           <Link to="/pricing" className="hover:text-primary transition-colors duration-300">الباقات</Link>
           <Link to="/#testimonials" className="hover:text-primary transition-colors duration-300">آراء الطلاب</Link>
-          <Link to="/#faq" className="hover:text-primary transition-colors duration-300">أسئلة شائعة</Link>
+          <Link to="/faq" className="hover:text-primary transition-colors duration-300">أسئلة شائعة</Link>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
@@ -64,7 +64,7 @@ const Navbar = () => {
           <Link to="/#story" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">من نحن</Link>
           <Link to="/pricing" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">الباقات</Link>
           <Link to="/#testimonials" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">آراء الطلاب</Link>
-          <Link to="/#faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">أسئلة شائعة</Link>
+          <Link to="/faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">أسئلة شائعة</Link>
           <a href="/app/" onClick={() => setIsMenuOpen(false)} className="pt-2 block">
             <Button variant="heroOutline" className="w-full">تسجيل الدخول</Button>
           </a>

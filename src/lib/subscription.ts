@@ -1,4 +1,5 @@
 import type { User } from '../types';
+import { CONTACT_WHATSAPP } from './contact';
 
 /**
  * Marketing-site links follow the host the app runs on. The old *.vercel.app
@@ -11,7 +12,7 @@ export function siteUrl(path = '/'): string {
 }
 export const PRICING_URL = siteUrl('/pricing');
 export const REGISTER_URL = siteUrl('/register');
-export const WA_NUMBER = '201091060951';
+export const WA_NUMBER = CONTACT_WHATSAPP;
 /** Voice notes and answers are sent to the Speakozy WhatsApp number. */
 export const waGroupShare = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 

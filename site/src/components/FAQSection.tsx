@@ -1,44 +1,36 @@
 import { Link } from "react-router-dom";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/hooks/useScrollReveal";
+import { FAQS } from "@/lib/faq";
 
-const faqs = [
-  { q: "إزاي بيتم التقييم؟", a: "بنبعتلك اختبار قصير أونلاين ونحدد مستواك بدقة علشان نقترحلك الدورة المناسبة ليك." },
-  { q: "الدورة أونلاين ولا حضوري؟", a: "كل الدورات أونلاين على زووم — تتعلم من أي مكان بجودة عالية." },
-  { q: "كام عدد الطلاب في الكلاس؟", a: "من ٤ لـ ٦ طلاب كحد أقصى علشان كل واحد ياخد اهتمام كافي." },
-  { q: "مدة الدورة كام؟", a: "4 أسابيع — جلستين في الأسبوع، كل جلسة ساعتين." },
-  { q: "جربت كورسات قبل كده وما استفدتش — ليه عندكم هيختلف؟", a: "لإن عندنا جلسات لايف مباشرة مع مدرب متخصص ومجموعات صغيرة — مش محتوى مسجل." },
-  { q: "هل أقدر أتعلم من اليوتيوب ببلاش — ليه أدفع؟", a: "اليوتيوب مفيد للمعلومات، بس مش هيديك تفاعل حقيقي ولا تصحيح أخطاء ولا متابعة." },
-  { q: "فيه برايفت سيشنز؟", a: "أيوه! عندنا جلسات خاصة — تركيز كامل على المحادثة والتحدث." },
-];
+const FaqList = () => (
+  <ul className="space-y-3 list-none p-0 m-0">
+    {FAQS.map((f) => (
+      <li key={f.q} className="bg-card border border-border rounded-xl px-5 py-5 md:px-6">
+        <h3 className="font-bold text-base md:text-lg mb-2">{f.q}</h3>
+        <p className="text-muted-foreground leading-relaxed">{f.a}</p>
+      </li>
+    ))}
+  </ul>
+);
 
-const FAQSection = () => (
-  <section id="faq" className="py-12 px-3 md:px-4 bg-secondary/30">
+const FAQSection = ({ id = "faq", asPage = false }: { id?: string; asPage?: boolean }) => (
+  <section id={id} className="py-12 px-3 md:px-4 bg-secondary/30 scroll-mt-24">
     <div className="container mx-auto max-w-3xl">
       <Reveal>
         <div className="text-center mb-10 md:mb-14">
           <span className="inline-block text-primary font-bold text-sm tracking-wider mb-3 bg-primary/10 px-4 py-1.5 rounded-full">
             استفسارات
           </span>
-          <h2 className="text-3xl md:text-5xl font-black">أسئلة شائعة</h2>
+          {asPage ? <h1 className="text-3xl md:text-5xl font-black">أسئلة شائعة</h1> : <h2 className="text-3xl md:text-5xl font-black">أسئلة شائعة</h2>}
         </div>
       </Reveal>
-      <Accordion type="single" collapsible className="space-y-3">
-        {faqs.map((f, i) => (
-          <Reveal key={i} delay={i * 60}>
-            <AccordionItem value={`faq-${i}`} className="bg-card border border-border rounded-xl px-6 hover:border-primary/30 transition-colors duration-300">
-              <AccordionTrigger className="text-right font-bold py-5">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-5">{f.a}</AccordionContent>
-            </AccordionItem>
-          </Reveal>
-        ))}
-      </Accordion>
+      <FaqList />
+      {!asPage && (
+        <div className="text-center mt-8">
+          <Link to="/faq" className="text-primary font-bold hover:underline">كل الأسئلة والتفاصيل ←</Link>
+        </div>
+      )}
     </div>
   </section>
 );
