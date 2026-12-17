@@ -208,3 +208,20 @@ h1 svg{vertical-align:-3px;color:var(--green);margin-inline-end:.3rem}
 .feedback-quote{break-inside:avoid;margin:0 0 .8rem;padding:.95rem 1.05rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .feedback-quote blockquote{margin:0;line-height:1.9;font-size:.95rem}
 .feedback-quote figcaption{margin-top:.55rem;font-size:.78rem;color:var(--muted)}
+
+/* Grammar explanation boxes (GrammarExplain) */
+.gx{display:grid;gap:.65rem;margin:.3rem 0 1rem}
+.gx-box{--c:var(--green);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-inline-start:5px solid var(--c);border-radius:14px;padding:.7rem .95rem .8rem;background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.gx-rule{--c:var(--green)}
+.gx-use{--c:var(--info)}
+.gx-note{--c:var(--warn)}
+.gx-slip{--c:var(--danger)}
+.gx-plain{--c:var(--muted)}
+.gx-head{display:flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:800;color:color-mix(in srgb,var(--c) 75%,var(--ink));margin-bottom:.3rem}
+.gx-body{margin:0;line-height:2;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+.gx-en{font-weight:800;unicode-bidi:isolate}
+.gx-line{display:block;text-align:left;margin:.3rem 0;padding:.3rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.gx-compact .gx-box{padding:.45rem .7rem}.gx-compact .gx-body{font-size:.85rem;line-height:1.8}
+.grammar-formula{display:grid;gap:.3rem}
+.gf-row{padding:.1rem 0}
+.gf-row+.gf-row{border-top:1px dashed color-mix(in srgb,var(--green) 35%,transparent);padding-top:.35rem}
