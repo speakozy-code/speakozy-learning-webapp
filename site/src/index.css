@@ -95,3 +95,35 @@
   body { padding-bottom: 6rem; }
   html, body { overflow-x: hidden; }
 }
+
+/* ===== New Year theme: everything below only applies while <html data-ny> is set (see src/lib/newYearTheme.ts) ===== */
+html[data-ny] {
+  --primary: 36 95% 33%;           /* deep gold: readable as text on light pages */
+  --primary-foreground: 0 0% 100%;
+  --accent: 36 95% 33%;
+  --ring: 36 95% 40%;
+}
+html[data-ny].dark {
+  --primary: 45 93% 58%;           /* bright gold on the dark page */
+  --primary-foreground: 45 100% 6%;
+  --accent: 45 93% 58%;
+  --ring: 45 93% 58%;
+}
+html[data-ny] .text-gradient { background-image: linear-gradient(135deg, hsl(45 93% 58%), hsl(28 90% 55%)); }
+/* header and banner: gold garland line */
+html[data-ny] nav.sticky { border-bottom-color: hsl(45 93% 58% / .7); box-shadow: 0 2px 0 hsl(45 93% 58% / .25); }
+html[data-ny] .offer-bar { background-image: linear-gradient(90deg, hsl(36 95% 30%), hsl(45 93% 40%), hsl(36 95% 30%)); color: #fff; }
+html[data-ny] .offer-bar a { color: #fff; }
+html[data-ny] footer.site-footer { border-top: 3px solid hsl(45 93% 58% / .7); }
+/* decorative emerald / teal / green accents used by a few cards */
+html[data-ny] .from-emerald-500\/20 { --tw-gradient-from: rgb(245 197 66 / .2) var(--tw-gradient-from-position); --tw-gradient-to: rgb(245 197 66 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-ny] .from-primary\/20 { --tw-gradient-from: hsl(var(--primary) / .2) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-ny] .to-teal-500\/10 { --tw-gradient-to: rgb(232 116 44 / .1) var(--tw-gradient-to-position); }
+html[data-ny] .to-teal-500\/20 { --tw-gradient-to: rgb(232 116 44 / .2) var(--tw-gradient-to-position); }
+html[data-ny] .to-green-500\/20 { --tw-gradient-to: rgb(232 116 44 / .2) var(--tw-gradient-to-position); }
+html[data-ny] .to-emerald-400\/20 { --tw-gradient-to: rgb(245 197 66 / .2) var(--tw-gradient-to-position); }
+html[data-ny] .hover\:border-emerald-500\/40:hover { border-color: rgb(245 197 66 / .4); }
+html[data-ny] .bg-emerald-500\/10 { background-color: rgb(245 197 66 / .1); }
+html[data-ny] .group:hover .group-hover\:bg-emerald-500\/20 { background-color: rgb(245 197 66 / .2); }
+html[data-ny] .text-emerald-400 { color: hsl(45 93% 58%); }
+html[data-ny] .shadow-emerald-500\/20 { --tw-shadow-color: rgb(245 197 66 / .2); --tw-shadow: var(--tw-shadow-colored); }

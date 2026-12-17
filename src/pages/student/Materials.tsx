@@ -6,7 +6,7 @@ import { pickableLevels, sessionOpen, levelFullyOpen, levelLabel } from '../../l
 import { go } from '../../App';
 
 import { PdfActions } from './materialPdf';
-import { tr, uiDir } from '../../lib/i18n';
+import { tr, uiDir, isEnglish } from '../../lib/i18n';
 
 export function MaterialsPage() {
   const { user, data, saveProfile } = useApp();
@@ -19,7 +19,7 @@ export function MaterialsPage() {
   const level = data.levels.find((l) => l.id === levelId);
   const sessions = data.sessions.filter((s) => !!level && s.levelId === level.id).sort((a, b) => a.order - b.order);
   const partial = level ? (!admin && !levelFullyOpen(user, level, data.levels)) : false;
-  const en = true;
+  const en = isEnglish();
   const L = en ? { title:'Materials', hint:'Pick a level from the list. All levels are available for browsing.', level:'Level', words:'words', ready:'Ready', locked:'Locked', open:'Open lesson', none:'No materials in this level', noneHint:'Materials will appear here once lessons are added.', lesson:'Lesson', pdf:'Open PDF', dl:'Download' } :
     { title:tr('الماتيريال'), hint:tr('اختار مستوى من القائمة — كل المستويات متاحة للتصفح.'), level:tr('المستوى'), words:tr('كلمة'), ready:tr('جاهز'), locked:tr('مقفول'), open:tr('افتح الدرس'), none:tr('مفيش ماتيريال في المستوى ده'), noneHint:tr('الماتيريال هتظهر هنا أول ما الدروس تتضاف.'), lesson:tr('الدرس'), pdf:tr('افتح PDF ↗'), dl:tr('نزّل PDF ⬇') };
   return <div className="stack" dir={en ? 'ltr' : undefined}>

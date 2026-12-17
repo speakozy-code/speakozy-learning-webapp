@@ -27,6 +27,22 @@ export function sessionStatus(data: AppData, session: Session, studentId: string
   return { key: 'available', label: 'متاح' };
 }
 
+/** A session date is only shown while it is still ahead (today or later) — old seeded dates are never shown as "upcoming". */
+export function upcomingDate(d?: string, now: number = Date.now()): string {
+  if (!d) return '';
+  const t = Date.parse(d);
+  if (Number.isNaN(t)) return '';
+  const today = new Date(now); today.setHours(0, 0, 0, 0);
+  return t >= today.getTime() ? d : '';
+}
+
+/** Sessions of a level the student has finished (approved quiz or finished quiz) / all sessions of that level — one source for every screen. */
+export function sessionsDone(data: AppData, levelId: string, studentId: string) {
+  const sessions = data.sessions.filter((s) => s.levelId === levelId);
+  const done = sessions.filter((s) => ['approved', 'done', 'complete'].includes(sessionStatus(data, s, studentId).key)).length;
+  return { done, total: sessions.length };
+}
+
 export function levelProgress(data: AppData, levelId: string, studentId: string) {
   const sessions = data.sessions.filter((s) => s.levelId === levelId);
   if (!sessions.length) return 0;

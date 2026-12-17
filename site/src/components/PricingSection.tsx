@@ -10,12 +10,13 @@ import {
   LogIn,
   ExternalLink,
 } from "lucide-react";
+import { LIST_PRICE, OFFER_PRICE, WEEKS, SESSIONS, GROUP_MIN, GROUP_MAX, LEVELS_COUNT, VIP_STANDARD_PRICE, VIP_STANDARD_LIST_PRICE, VIP_PREMIUM_PRICE, VIP_PREMIUM_LIST_PRICE, arNum, offerActive, currentPrice } from "../../../src/lib/offer";
 
 const groupFeatures = [
   "مناسب من سن ١٥ سنة فأكثر",
   "جلسات Online Live عبر Zoom",
-  "مجموعات صغيرة من ٤ إلى ٦ طلاب",
-  "كل Level: ٤ أسابيع · ٨ جلسات · جلستين أسبوعيًا",
+  `مجموعات صغيرة من ${arNum(GROUP_MIN)} إلى ${arNum(GROUP_MAX)} طلاب`,
+  `كل Level: ${arNum(WEEKS)} أسابيع · ${arNum(SESSIONS)} جلسات · جلستين أسبوعيًا`,
   "مدة الجلسة ساعتان",
   "Vocabulary + Grammar + Idioms + Expressions",
   "Conversation Practice داخل نفس الجلسة",
@@ -34,7 +35,7 @@ const vipFeatures = [
   "Daily Tasks + Homework بعد كل جلسة",
   "مواعيد مرنة تناسب جدولك",
   "Vocabulary + Grammar + Idioms مع تطبيق فوري",
-  "١٢ Level (٩ أساسي + ٣ متقدم)",
+  `${arNum(LEVELS_COUNT)} Level (٩ أساسي + ٣ متقدم)`,
   "تقييم مستوى مجاني قبل البدء",
 ];
 
@@ -42,15 +43,15 @@ const vipTiers = [
   {
     name: "Standard VIP",
     duration: "٦٠ دقيقة / جلسة",
-    price: "٢٬٤٩٩",
-    original: "٣٬٥٠٠",
+    price: arNum(VIP_STANDARD_PRICE),
+    original: arNum(VIP_STANDARD_LIST_PRICE),
     highlight: false,
   },
   {
     name: "Premium VIP",
     duration: "٩٠ دقيقة / جلسة",
-    price: "٣٬٢٩٩",
-    original: "٤٬٠٠٠",
+    price: arNum(VIP_PREMIUM_PRICE),
+    original: arNum(VIP_PREMIUM_LIST_PRICE),
     highlight: true,
   },
 ];
@@ -120,7 +121,7 @@ const PricingSection = () => (
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-8 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-primary" />
-                    ١٥ Level (١٢ أساسي + ٣ متقدم)
+                    {arNum(LEVELS_COUNT)} Level
                   </span>
 
                 </div>
@@ -129,14 +130,16 @@ const PricingSection = () => (
               <div className="bg-secondary/40 border border-border rounded-2xl p-7 md:p-8 text-center lg:sticky lg:top-28">
                 <p className="text-sm font-bold text-muted-foreground mb-3">Level واحد · شهر كامل</p>
                 <div className="flex items-end justify-center gap-2 mb-2">
-                  <span className="text-4xl md:text-6xl font-black text-primary leading-none">٩٩٩</span>
+                  <span className="text-4xl md:text-6xl font-black text-primary leading-none">{arNum(currentPrice())}</span>
                   <span className="text-lg font-bold text-muted-foreground mb-1">جنيه</span>
                 </div>
-                <p className="text-muted-foreground mb-6">
-                  بدل <span className="line-through">١٬٥٠٠ جنيه</span>
-                </p>
+                {offerActive() ? (
+                  <p className="text-muted-foreground mb-6">
+                    بدل <span className="line-through">{arNum(LIST_PRICE)} جنيه</span>
+                  </p>
+                ) : <div className="mb-6" />}
                 <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
-                  الأماكن محدودة (٤–٦ طلاب) لضمان أفضل تجربة تعلم
+                  الأماكن محدودة ({arNum(GROUP_MIN)}–{arNum(GROUP_MAX)} طلاب) لضمان أفضل تجربة تعلم
                 </p>
                 <Link to="/register" className="block">
                   <Button variant="hero" size="lg" className="w-full text-lg py-7 rounded-2xl">
@@ -164,7 +167,7 @@ const PricingSection = () => (
 
             <p className="text-muted-foreground leading-relaxed mb-6 text-sm sm:text-base md:text-lg max-w-3xl">
               لو عندك هدف محدد — شغل، interview، سفر، أو دراسة بالخارج —
-              البرنامج ده اتعمل عشانك. ٨ جلسات كاملة، خطة مخصصة، ومتابعة فردية.
+              البرنامج ده اتعمل عشانك. {arNum(SESSIONS)} جلسات كاملة، خطة مخصصة، ومتابعة فردية.
             </p>
 
             <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-start">

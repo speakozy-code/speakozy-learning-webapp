@@ -7,6 +7,7 @@ import logo from "@/assets/logo.png";
 import logoLight from "@/assets/logo-light.webp";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import { GROUP_MAX, arNum } from "../../../src/lib/offer";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,7 +34,7 @@ const Navbar = () => {
           <Link to="/#story" className="hover:text-primary transition-colors duration-300">من نحن</Link>
           <Link to="/pricing" className="hover:text-primary transition-colors duration-300">الباقات</Link>
           <Link to="/#testimonials" className="hover:text-primary transition-colors duration-300">آراء الطلاب</Link>
-          <Link to="/#faq" className="hover:text-primary transition-colors duration-300">أسئلة شائعة</Link>
+          <Link to="/faq" className="hover:text-primary transition-colors duration-300">أسئلة شائعة</Link>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
@@ -63,7 +64,7 @@ const Navbar = () => {
           <Link to="/#story" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">من نحن</Link>
           <Link to="/pricing" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">الباقات</Link>
           <Link to="/#testimonials" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">آراء الطلاب</Link>
-          <Link to="/#faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">أسئلة شائعة</Link>
+          <Link to="/faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border/50">أسئلة شائعة</Link>
           <a href="/app/" onClick={() => setIsMenuOpen(false)} className="pt-2 block">
             <Button variant="heroOutline" className="w-full">تسجيل الدخول</Button>
           </a>
@@ -88,7 +89,7 @@ const CountUp = ({ target, suffix = "" }: { target: number; suffix?: string }) =
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true;
-          const duration = 1500;
+          const duration = 1400;
           const steps = 40;
           const increment = target / steps;
           let current = 0;
@@ -155,7 +156,7 @@ const HeroSection = () => (
             </h1>
           </Reveal>
           <Reveal delay={200}>
-            <p className="text-muted-foreground text-lg md:text-xl font-medium mb-4">مدربين محترفين · جلسات لايف · حد أقصى ٦ طلاب</p>
+            <p className="text-muted-foreground text-lg md:text-xl font-medium mb-4">{`مدربين محترفين · جلسات لايف · حد أقصى ${arNum(GROUP_MAX)} طلاب`}</p>
             <p className="text-muted-foreground text-sm mb-12">جلسات مباشرة على زووم + متابعة شخصية + تقييم دوري</p>
           </Reveal>
           

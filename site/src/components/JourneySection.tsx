@@ -1,4 +1,5 @@
 import { Reveal } from "@/hooks/useScrollReveal";
+import { WEEKS, SESSIONS, SESSION_HOURS, GROUP_MIN, GROUP_MAX, arNum } from "../../../src/lib/offer";
 import { ClipboardCheck, Users, MessageCircle, TrendingUp, Trophy, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -18,16 +19,16 @@ const journeySteps = [
     phase: "المرحلة 2",
     time: "الأسبوع 1",
     title: "بتنضم لعيلتك الجديدة",
-    desc: "هتكون في مجموعة داعمة وآمنة من ٤ إلى ٦ طلاب بس. بيئة مريحة تخليك تتكلم بحرية ومن غير كسوف.",
+    desc: `هتكون في مجموعة داعمة وآمنة من ${arNum(GROUP_MIN)} إلى ${arNum(GROUP_MAX)} طلاب بس. بيئة مريحة تخليك تتكلم بحرية ومن غير كسوف.`,
     color: "from-blue-500/20 to-indigo-500/20",
     glowColor: "shadow-blue-500/20",
   },
   {
     icon: MessageCircle,
     phase: "المرحلة 3",
-    time: "الشهر 1 (4 أسابيع مركزة)",
+    time: `الشهر 1 (${WEEKS} أسابيع مركزة)`,
     title: "وداعاً للخوف، أهلاً بالكلام",
-    desc: "8 جلسات مباشرة كلها تفاعل. مش هتحفظ كلمات وتركنها، كل كلمة هتاخدها هتستخدمها على طول في وقتها والسيشن محادثة وتفاعل.",
+    desc: `${SESSIONS} جلسات مباشرة كلها تفاعل. مش هتحفظ كلمات وتركنها، كل كلمة هتاخدها هتستخدمها على طول في وقتها والسيشن محادثة وتفاعل.`,
     color: "from-violet-500/20 to-purple-500/20",
     glowColor: "shadow-violet-500/20",
   },
@@ -139,9 +140,9 @@ const JourneySection = () => (
 const features = [
   { num: "01", title: "متابعة يومية مستمرة", desc: "المدرب بيتابع تقدمك كل يوم خطوة بخطوة." },
   { num: "02", title: "مصادر + بطاقة تقدم", desc: "بعد كل سيشن، هتحصل على مصادر وبطاقة بتقدمك." },
-  { num: "03", title: "خطة 4 أسابيع مركزة", desc: "8 جلسات مباشرة منظمة مع نتائج حقيقية." },
+  { num: "03", title: `خطة ${WEEKS} أسابيع مركزة`, desc: `${SESSIONS} جلسات مباشرة منظمة مع نتائج حقيقية.` },
   { num: "04", title: "جلسات زووم لايف", desc: "ساعتين تفاعل مباشر مع المدرب وزملاءك." },
-  { num: "05", title: "مجموعات صغيرة", desc: "من ٤ إلى ٦ طلاب — كل واحد بياخد اهتمام كافي." },
+  { num: "05", title: "مجموعات صغيرة", desc: `من ${arNum(GROUP_MIN)} إلى ${arNum(GROUP_MAX)} طلاب — كل واحد بياخد اهتمام كافي.` },
   { num: "06", title: "تقييم مستوى مجاني", desc: "بنحدد مستواك بدقة قبل ما تبدأ." },
   { num: "07", title: "تاسكات يومية", desc: "تمارين يومية تساعدك تتحسن بسرعة." },
   { num: "08", title: "سيشنات مسجلة", desc: "كل الجلسات متسجلة تقدر ترجعلها في أي وقت." },
@@ -200,11 +201,11 @@ const ComparisonSection = () => (
             <tbody>
               {[
                 ["السعر", "سعر مناسب ✅", "أسعار خرافية ❌"],
-                ["عدد الطلاب", "من ٤ إلى ٦ كحد أقصى ✅", "من 15 إلى 25 ❌"],
+                ["عدد الطلاب", `من ${arNum(GROUP_MIN)} إلى ${arNum(GROUP_MAX)} كحد أقصى ✅`, "من 15 إلى 25 ❌"],
                 ["الجلسات", "لايف على زووم ✅", "مسجلة أو مكتظة ❌"],
                 ["التقييم", "مجاني قبل البدء ✅", "مش متوفر ❌"],
                 ["المتابعة", "مع المدرب مباشرة ✅", "معدومة ❌"],
-                ["الالتزام", "4 أسابيع بس ✅", "فصلي / سنوي ❌"],
+                ["الالتزام", `${WEEKS} أسابيع بس ✅`, "فصلي / سنوي ❌"],
               ].map(([label, us, them]) => (
                 <tr key={label} className="border-b border-border last:border-0 hover:bg-secondary/30 transition-colors">
                   <td className="p-5 font-bold text-foreground/80">{label}</td>

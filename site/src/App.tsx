@@ -7,7 +7,11 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Index from "./pages/Index.tsx";
 import Pricing from "./pages/Pricing.tsx";
 import Register from "./pages/Register.tsx";
+import Faq from "./pages/Faq.tsx";
+import Refund from "./pages/Refund.tsx";
+import Terms from "./pages/Terms.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import SiteFooter from "./components/SiteFooter";
 import FloatingButtons from "./components/FloatingButtons";
 import ScrollToTop from "./components/ScrollToTop";
 import Analytics from "./components/Analytics";
@@ -28,9 +32,13 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/refund" element={<Refund />} />
+            <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <SiteFooter />
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>

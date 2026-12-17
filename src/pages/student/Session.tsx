@@ -5,7 +5,7 @@ import { PageTour } from '../../components/Tour';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, fmtDate } from '../../components/UI';
-import { sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
+import { upcomingDate, sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
 import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { WORD_MEANINGS } from '../../lib/wordMeanings';
@@ -199,7 +199,7 @@ export function SessionPage({ sessionId }: any) {
     <div className="row"><button className="icon-btn" onClick={() => window.history.length > 1 ? window.history.back() : go('/roadmap')}>{tr('→ السابق')}</button></div>
     <PageTour id={`session-${tab}`} />
     <Card className="session-head between">
-      <div><div className="muted session-head-meta">Session {s.order} · {data.levels.find((l) => l.id === s.levelId)?.title}{[s.topic, fmtDate(s.dueAt)].filter(Boolean).length ? ' · ' + [s.topic, fmtDate(s.dueAt)].filter(Boolean).join(' · ') : ''}</div><h1 className="session-head-title">{s.title}</h1></div>
+      <div><div className="muted session-head-meta">Session {s.order} · {data.levels.find((l) => l.id === s.levelId)?.title}{(() => { const meta = [s.topic, upcomingDate(s.dueAt) ? fmtDate(s.dueAt) : ''].filter(Boolean); return meta.length ? ' · ' + meta.join(' · ') : ''; })()}</div><h1 className="session-head-title">{s.title}</h1></div>
       <Badge tone={locked ? 'muted' : statusTone[st.key]}>{locked ? tr('🔒 مقفول') : tr(st.label)}</Badge>
     </Card>
     {locked && <div className="note">{tr('🔒 تقدر تقرأ كل حاجة في السيشن دي، بس هي مقفولة لحسابك.')}

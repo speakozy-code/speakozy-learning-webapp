@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { LEVELS_COUNT } from './offer.ts';
 import { DEFAULT_CLIPS } from './defaultClips';
 import { DRIVE_CURRICULUM } from './driveCurriculum';
 import type { AppData, User } from '../types';
@@ -84,7 +85,7 @@ function cleanSessions(d: AppData): AppData {
     return { ...x, title, topic: topic.toLowerCase() === title.toLowerCase() ? '' : topic };
   }) };
 }
-/** The live document may predate the full 14-level path: add any level that is missing (structure only). */
+/** The live document may predate the full level path: add any level that is missing (structure only). */
 function withAllLevels(d: AppData): AppData {
   const have = new Set((d.levels || []).map((l) => l.id));
   const missing = PLANNED_LEVELS.filter((l) => !have.has(l.id));
@@ -439,7 +440,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   }
 
+  // the app shows the same number of levels as the site (LEVELS_COUNT); empty placeholder levels beyond it stay in the data but are not listed.
   // hidden words (deleted in the admin lesson editor) never reach any page; grammar edits are registered for every reader
-  const view = React.useMemo(() => { setGrammarOverrides(data.grammarNotes as any); return { ...data, users: (data.users || []).map(withExpiry), dictionary: (data.dictionary || []).filter((w) => !w.hidden) } as AppData; }, [data]);
+  const view = React.useMemo(() => { setGrammarOverrides(data.grammarNotes as any); return { ...data, users: (data.users || []).map(withExpiry), dictionary: (data.dictionary || []).filter((w) => !w.hidden), levels: (data.levels || []).filter((l) => (l.order || 0) <= LEVELS_COUNT) } as AppData; }, [data]);
   return <AppCtx.Provider value={{ user: user ? withCurrentLevel(withExpiry(user), view.levels) : null, ready, demo, data: view, login, signup, loginWithGoogle, logout, setUser, saveProfile, changePassword, put, remove, putSettings, grantScore, log, resetDemo }}>{children}</AppCtx.Provider>;
 }

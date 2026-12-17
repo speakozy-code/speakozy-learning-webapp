@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Menu, ChevronDown, User } from 'lucide-react';
-import { engagementProgress, levelScore } from '../../lib/domain';
+import { engagementProgress, totalScore } from '../../lib/domain';
 import { isSubscribed, siteUrl } from '../../lib/subscription';
 import { ThemeToggle } from '../ThemeToggle';
 import { LangToggle } from '../LangToggle';
@@ -31,7 +31,7 @@ export function StudentHeader({ user, data, current, unread, onBell, onMenu, onL
   }, [more, profile]);
   const level = data.levels.find((l: any) => l.id === user.levelId) || data.levels[0];
   const pct = level ? engagementProgress(data, level.id, user.id) : 0;
-  const points = level ? levelScore(data, user.id, level.id) : 0;
+  const points = totalScore(data, user.id); // same number as the home tile, the profile and the leaderboard
   const primary = studentNav.filter((n) => STUDENT_PRIMARY.includes(n.path));
   const rest = studentNav.filter((n) => !STUDENT_PRIMARY.includes(n.path));
   const moreActive = rest.some((n) => isActivePath(current, n.path));

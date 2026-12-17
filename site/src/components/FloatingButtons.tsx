@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { waLink } from "../../../src/lib/contact";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MessageCircle } from "lucide-react";
@@ -28,7 +29,7 @@ const FloatingButtons = () => {
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-between md:justify-end md:gap-4 pointer-events-none">
       <a
-        href="https://wa.me/201091060951"
+        href={waLink()}
         target="_blank"
         rel="noopener noreferrer"
         className="pointer-events-auto flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-all duration-300"
