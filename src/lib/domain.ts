@@ -1,3 +1,4 @@
+import { TRIAL_DAYS, TRIAL_FROM } from './offer.ts';
 import type { AppData, Attempt, Question, Session, User } from '../types';
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -103,12 +104,13 @@ export function sessionOpen(user: User, session: { levelId: string; order: numbe
   return session.order === 1;
 }
 
-/** PDFs: not subscribed → the first session only; subscribed → only the levels opened for the student. */
+/** PDFs: not subscribed → none at all; subscribed → only the levels opened for the student. */
 export function pdfAllowed(user: User, session: { levelId: string; order: number }, levels: { id: string; order: number }[]) {
   if (user.role === 'admin') return true;
+  if (user.trial) return false;
   const level = levels.find((l) => l.id === session.levelId);
   if (!level) return false;
-  if (user.subscribed === false) return session.order === 1 && session.levelId === user.levelId;
+  if (user.subscribed === false) return false;
   return levelFullyOpen(user, level, levels);
 }
 
@@ -280,6 +282,15 @@ export const subscriptionExpired = (u?: { role?: string; subscriptionEnd?: strin
   !!u && u.role !== 'admin' && !!u.subscriptionEnd && u.subscriptionEnd < today;
 
 /** Applies the automatic expiry: an expired student becomes "not subscribed". */
+/** Free trial: a brand-new, never-subscribed student has TRIAL_DAYS days of full access (no PDFs). Applied to the signed-in user only, never to the admin's student list. */
+export function withTrial<T extends { role?: string; subscribed?: boolean; subscriptionEnd?: string; createdAt?: string; trial?: boolean; trialEnd?: string }>(u: T, now = Date.now()): T {
+  if (!u || u.role === 'admin' || u.subscribed !== false || u.subscriptionEnd || !u.createdAt) return u;
+  const start = Date.parse(u.createdAt);
+  if (!Number.isFinite(start) || start < Date.parse(TRIAL_FROM)) return u;
+  const end = start + TRIAL_DAYS * 86400000;
+  return now < end ? { ...u, subscribed: true, trial: true, trialEnd: new Date(end).toISOString() } : u;
+}
+
 export function withExpiry<T extends { role?: string; subscribed?: boolean; subscriptionEnd?: string }>(u: T): T {
   return subscriptionExpired(u) ? { ...u, subscribed: false } : u;
 }
