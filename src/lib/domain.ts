@@ -103,12 +103,12 @@ export function sessionOpen(user: User, session: { levelId: string; order: numbe
   return session.order === 1;
 }
 
-/** PDFs: not subscribed → the first session only; subscribed → only the levels opened for the student. */
+/** PDFs: not subscribed → none at all; subscribed → only the levels opened for the student. */
 export function pdfAllowed(user: User, session: { levelId: string; order: number }, levels: { id: string; order: number }[]) {
   if (user.role === 'admin') return true;
   const level = levels.find((l) => l.id === session.levelId);
   if (!level) return false;
-  if (user.subscribed === false) return session.order === 1 && session.levelId === user.levelId;
+  if (user.subscribed === false) return false;
   return levelFullyOpen(user, level, levels);
 }
 

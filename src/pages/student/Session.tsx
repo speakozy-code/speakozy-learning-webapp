@@ -5,6 +5,7 @@ import { PageTour } from '../../components/Tour';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, fmtDate } from '../../components/UI';
+import { isSubscribed } from '../../lib/subscription';
 import { upcomingDate, sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
 import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
@@ -340,7 +341,7 @@ export function SessionPage({ sessionId }: any) {
         <strong>{tr('ملخص العرض للمراجعة')}</strong>
         <div className="row" style={{ marginTop: '.5rem' }}><PdfActions s={s} extra={pdfAllowed(user, s, data.levels) && s.driveUrl ? <a className="btn btn-ghost btn-sm" href={s.driveUrl} target="_blank" rel="noreferrer">{tr('PDF من الدرايف ↗')}</a> : null} /></div>
       </Card>}
-      {s.driveUrl && <Card>
+      {s.driveUrl && isSubscribed(user) && <Card>
         <strong>{tr('مصدر إضافي للمشاهدة')}</strong>
         <p className="muted" style={{ margin: '.4rem 0 .6rem' }}>{tr('للمشاهدة بس. لو ما فتحش، يمكن صلاحيات الملف غلط — المحتوى المكتوب هنا كامل.')}</p>
         <a className="btn btn-ghost btn-sm" href={s.driveUrl} target="_blank" rel="noreferrer">{tr('افتح الملف ↗')}</a>
