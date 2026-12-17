@@ -116,10 +116,10 @@ const PricingSection = () => (
                 <FeatureList items={groupFeatures} />
                 <a
                   href="/app/"
-                  className="inline-flex items-center gap-2 mt-4 mr-9 font-bold text-primary hover:underline"
+                  className="inline-flex items-center justify-center gap-2 mt-4 mr-9 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground shadow-lg hover:brightness-110 transition"
                 >
                   <LogIn className="w-4 h-4" />
-                  تسجيل الدخول
+                  سجّل دخول وشوف تجربة مجانية
                 </a>
 
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-8 text-sm text-muted-foreground">
