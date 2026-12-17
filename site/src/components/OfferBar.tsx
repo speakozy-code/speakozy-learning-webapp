@@ -1,21 +1,15 @@
-import { Link } from "react-router-dom";
-import { OFFER_PRICE, LIST_PRICE, DISCOUNT_PERCENT, arNum, offerActive, offerLastDayLabel } from "../../../src/lib/offer";
+import { DISCOUNT_PERCENT, arNum, offerActive } from "../../../src/lib/offer";
 
 const OfferBar = () => {
   // After the end date the banner closes instead of claiming the offer is still on.
   if (!offerActive()) return null;
 
   return (
-    <div className="offer-bar bg-primary text-primary-foreground py-2.5 px-3 text-center text-sm font-bold z-50 relative leading-relaxed">
-      <p className="text-base md:text-lg font-black">عرض السنة الجديدة — خصم <span dir="ltr">{arNum(DISCOUNT_PERCENT)}%</span></p>
-      <p className="text-base md:text-lg">
-        <span className="font-black">{arNum(OFFER_PRICE)} جنيه</span> بدل <span className="line-through">{arNum(LIST_PRICE)}</span>
-      </p>
-      <p className="text-xs md:text-sm">
-        العرض لحد {offerLastDayLabel()}
-        {" · "}
-        <Link to="/register" className="underline decoration-primary-foreground/50 hover:decoration-primary-foreground">احجز الآن</Link>
-      </p>
+    <div
+      className="offer-bar text-center py-2.5 px-3 text-sm md:text-base font-bold z-50 relative"
+      style={{ backgroundImage: "linear-gradient(90deg,#0a8a62,#12ce90,#0a8a62)", color: "#04231a" }}
+    >
+      🎆 عرض السنة الجديدة · <span dir="ltr">{arNum(DISCOUNT_PERCENT)}%</span> خصم
     </div>
   );
 };

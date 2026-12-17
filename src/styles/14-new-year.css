@@ -1,85 +1,23 @@
-/* GENERATED from the other files in this folder (colour overrides only). Active only while <html data-ny> is set — see src/lib/newYearTheme.ts. */
-/* from 01-tokens-base.css */
-html[data-ny]{--green:#f5c542;--green-dark:#9a6a00}
-/* from 02-auth.css */
-html[data-ny] .brand-dot{box-shadow:0 0 0 5px rgba(245,197,66,.18)}
-/* from 03-shell.css */
-html[data-ny] .nav a.active{background:rgba(245,197,66,.16)}
-/* from 04-components.css */
-html[data-ny] .btn-primary{color:#2a1c00}
-html[data-ny] input:focus,html[data-ny] select:focus,html[data-ny] textarea:focus{box-shadow:0 0 0 3px rgba(245,197,66,.12)}
-/* from 06-dictionary.css */
-html[data-ny] .dict-tabs button.on{background:var(--green,#f5c542);color:#2a1c00}
-html[data-ny] .collection-card:hover{border-color:var(--green,#f5c542)}
-html[data-ny] .collection-card__go{color:var(--green,#f5c542)}
-html[data-ny] .lab-warmup{background:rgba(245,197,66,.08)}
-html[data-ny] .lab-label{background:rgba(245,197,66,.12)}
-html[data-ny] .lab-opt.right{border-color:#f5c542;background:rgba(245,197,66,.14)}
-html[data-ny] .lab-chip{background:rgba(245,197,66,.14)}
-html[data-ny] .lab-ar{background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.25)}
-html[data-ny] .lab-play{background:rgba(245,197,66,.14)}
-/* from 07-dark-theme.css */
-html[data-ny][data-theme="dark"]{--green:#f5c542;--green-dark:#f5c542}
-html[data-ny][data-theme="dark"] input:focus,html[data-ny][data-theme="dark"] select:focus,html[data-ny][data-theme="dark"] textarea:focus{box-shadow:0 0 0 3px rgba(245,197,66,.15)}
-html[data-ny][data-theme="dark"] .btn-primary{color:#2a1c00}
-html[data-ny][data-theme="dark"] .badge-green{background:rgba(245,197,66,.16)}
-html[data-ny][data-theme="dark"] .result-good{background:rgba(245,197,66,.14)}
-html[data-ny][data-theme="dark"] .tab.active{background:rgba(245,197,66,.16)}
-html[data-ny][data-theme="dark"] .quiz-opt.selected{background:rgba(245,197,66,.08)}
-html[data-ny][data-theme="dark"] .section-card.done{border-color:rgba(245,197,66,.45);background:rgba(245,197,66,.06)}
-html[data-ny][data-theme="dark"] .global-hit{border-color:rgba(245,197,66,.4);background:rgba(245,197,66,.07)}
-/* from 09-lesson.css */
-html[data-ny] .vocab-card:hover{border-color:rgba(245,197,66,.5)}
-html[data-ny] .vocab-card.is-done{border-color:rgba(245,197,66,.45)}
-html[data-ny] .vocab-example{background:rgba(245,197,66,.08)}
-html[data-ny] .yg-btn{border:1px solid rgba(245,197,66,.35);background:rgba(245,197,66,.08)}
-html[data-ny] .yg-btn:hover{background:rgba(245,197,66,.2)}
-html[data-ny] .slide-stage{background:radial-gradient(circle at 85% 8%,rgba(245,197,66,.14),transparent 45%),linear-gradient(140deg,#0d1a2e,#13223a)}
-html[data-ny] .exercise-item.is-correct{border-color:rgba(245,197,66,.6);background:rgba(245,197,66,.06)}
-html[data-ny] .roadmap-map:before{background:linear-gradient(var(--green),rgba(245,197,66,.12))}
-html[data-ny] .rm-marker{color:#2a1c00;box-shadow:0 0 0 6px rgba(245,197,66,.12)}
-html[data-ny] .brief-jump{background:rgba(245,197,66,.14)}
-html[data-ny] .yg-btn.is-on{background:rgba(245,197,66,.28)}
-html[data-ny] .yg-dock{border:1px solid rgba(245,197,66,.35)}
-html[data-ny] .champ-chip.is-me{background:rgba(245,197,66,.12)}
-html[data-ny] .task-item.is-done{border-color:rgba(245,197,66,.4);background:rgba(245,197,66,.06)}
-html[data-ny] .avatar-pick.is-on{background:rgba(245,197,66,.16);box-shadow:0 0 0 2px rgba(245,197,66,.25)}
-/* from 10-pages.css */
-html[data-ny] .saved-actions .icon-btn.is-on{background:rgba(245,197,66,.12)}
-html[data-ny] .profile-menu button:hover,html[data-ny] .profile-menu a:hover{background:rgba(245,197,66,.12)}
-html[data-ny] .shadow-inline{border-color:rgba(245,197,66,.3)}
-html[data-ny] .side-onboard{background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.25)}
-html[data-ny] .grammar-formula{background:rgba(245,197,66,.1)}
-html[data-ny] .grammar-example:hover{background:rgba(245,197,66,.08)}
-html[data-ny] .yg-play{border:1px solid rgba(245,197,66,.4);background:rgba(245,197,66,.1)}
-html[data-ny] .yg-play:hover{background:rgba(245,197,66,.22)}
-html[data-ny] .ptr span{color:#2a1c00}
-html[data-ny] .sub-banner{border:1px solid rgba(245,197,66,.28);background:linear-gradient(90deg,rgba(245,197,66,.10),rgba(19,29,49,.55))}
-html[data-ny] .sub-banner-ic{background:rgba(245,197,66,.16)}
-html[data-ny] .nav a.active .ic{background:rgba(245,197,66,.22)}
-html[data-ny] .empty-icon{background:rgba(245,197,66,.12)}
-/* from 11-light-overrides.css */
-html[data-ny]:not([data-theme="dark"]) .vocab-example{background:rgba(245,197,66,.1)}
-html[data-ny]:not([data-theme="dark"]) .slide-stage{background:radial-gradient(circle at 85% 8%,rgba(245,197,66,.12),transparent 45%),linear-gradient(140deg,#f7fbfa,#eef5f3)}
-html[data-ny]:not([data-theme="dark"]) .sub-banner{background:linear-gradient(90deg,rgba(245,197,66,.1),#fff)}
-html[data-ny]:not([data-theme="dark"]) .rm-level.is-current .rm-body{box-shadow:0 0 0 3px rgba(245,197,66,.16)}
-html[data-ny] .content-bar,html[data-ny][data-theme="dark"] .content-bar,html[data-ny]:not([data-theme="dark"]) .content-bar{background:#f5c542}
-/* from 13-theme-e.css */
-html[data-ny] .tnav-pop a.active{background:rgba(245,197,66,.14)}
-html[data-ny][data-theme="dark"] .tnav-level{background:rgba(245,197,66,.14)}
-html[data-ny] .plan-card.is-done .plan-mark{color:#2a1c00}
-html[data-ny] .plan-card.is-primary .plan-ic{background:rgba(245,197,66,.16)}
-html[data-ny] .plan-go{color:#2a1c00}
-html[data-ny] .step.is-done .step-n{color:#2a1c00}
-html[data-ny] .step.active .step-n{color:#2a1c00}
-html[data-ny] .sh-player .btn-primary{color:#2a1c00}
-html[data-ny] .assist-fab{color:var(--ink-on-green,#2a1c00)}
-html[data-ny] .assist-face{color:#2a1c00}
-html[data-ny][data-theme="dark"] .speak-item.is-ticked{background:rgba(245,197,66,.1)}
-/* ---- hand-written part ---- */
-/* on a light page the gold is deepened so text stays readable */
-html[data-ny]:not([data-theme="dark"]){--green:#c98a06;--green-dark:#8a5a00}
-/* header: gold line under the top bar */
-html[data-ny] .tnav{border-bottom-color:#f5c542;box-shadow:0 2px 0 rgba(245,197,66,.35)}
-html[data-ny] .sub-banner{background:linear-gradient(90deg,rgba(245,197,66,.22),rgba(232,116,44,.12));border-color:rgba(245,197,66,.55)}
-html[data-ny] .auth-hero{background-image:radial-gradient(circle at 20% 15%,rgba(245,197,66,.28),transparent 45%)}
+/* New Year theme for the app: only while <html data-ny> is set — see src/lib/newYearTheme.ts */
+/* Falling green dots ("snow"). Only while <html data-ny> is set. Purely decorative: it ignores clicks and stops for people who ask for less motion. */
+html[data-ny] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  --d: rgba(18, 206, 144, .6);
+  background-image:
+    radial-gradient(circle at 24px 30px, var(--d) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 130px 96px, var(--d) 2px, transparent 3px),
+    radial-gradient(circle at 70px 160px, var(--d) 3px, transparent 4px),
+    radial-gradient(circle at 180px 30px, var(--d) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60px 70px, var(--d) 2px, transparent 3px),
+    radial-gradient(circle at 250px 210px, var(--d) 3px, transparent 4px),
+    radial-gradient(circle at 150px 290px, var(--d) 2px, transparent 3px),
+    radial-gradient(circle at 300px 120px, var(--d) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 40px 360px, var(--d) 2px, transparent 3px),
+    radial-gradient(circle at 400px 330px, var(--d) 3px, transparent 4px);
+  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 320px 320px, 320px 320px, 320px 320px, 480px 480px, 480px 480px;
+  animation: ny-fall 18s linear infinite;
+}
+@keyframes ny-fall {
+  to { background-position: 18px 200px, -14px 200px, 22px 200px, -10px 200px, 12px 200px, 30px 320px, -24px 320px, 16px 320px, 40px 480px, -36px 480px; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-ny] body::before { animation: none; opacity: .5; } }

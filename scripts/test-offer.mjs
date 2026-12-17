@@ -39,7 +39,7 @@ t('New Year CSS is fully scoped to html[data-ny] (flag off = no trace)', () => {
   assert.ok(part.length > 200);
   for (const css of [part, fs.readFileSync('src/styles/14-new-year.css', 'utf8')]) {
     // every selector list (outside @media bodies it is the top level) must start with html[data-ny]
-    const sels = [...strip(css).matchAll(/(?:^|[}\n])\s*([^{}@\n][^{}]*)\{/g)].map((m) => m[1].trim()).filter((x) => x && !x.startsWith('@') && !x.startsWith('--'));
+    const sels = [...strip(css).matchAll(/(?:^|[}\n])\s*([^{}@\n][^{}]*)\{/g)].map((m) => m[1].trim()).filter((x) => x && !x.startsWith('@') && !x.startsWith('--') && x !== 'to' && x !== 'from');
     const bad = sels.filter((x) => x.split(',').some((p) => !p.trim().startsWith('html[data-ny]')));
     assert.deepEqual(bad.slice(0, 5), []);
   }
