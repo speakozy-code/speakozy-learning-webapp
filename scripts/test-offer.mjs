@@ -32,4 +32,16 @@ t('no hand-written old price (999 / 1500) anywhere in src, site or the html page
   for (const f of files) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => { if (OLD.test(l) && !/^\s*\/\//.test(l)) bad.push(`${f}:${i + 1}: ${l.trim().slice(0, 90)}`); });
   assert.deepEqual(bad.filter((b) => !/driveCurriculum|curriculum\.ts|content\//.test(b)), []);
 });
+t('New Year CSS is fully scoped to html[data-ny] (flag off = no trace)', () => {
+  const strip = (c) => c.replace(/\/\*[\s\S]*?\*\//g, '');
+  const siteCss = fs.readFileSync('site/src/index.css', 'utf8');
+  const part = siteCss.slice(siteCss.indexOf('/* ===== New Year theme'));
+  assert.ok(part.length > 200);
+  for (const css of [part, fs.readFileSync('src/styles/14-new-year.css', 'utf8')]) {
+    // every selector list (outside @media bodies it is the top level) must start with html[data-ny]
+    const sels = [...strip(css).matchAll(/(?:^|[}\n])\s*([^{}@\n][^{}]*)\{/g)].map((m) => m[1].trim()).filter((x) => x && !x.startsWith('@') && !x.startsWith('--'));
+    const bad = sels.filter((x) => x.split(',').some((p) => !p.trim().startsWith('html[data-ny]')));
+    assert.deepEqual(bad.slice(0, 5), []);
+  }
+});
 console.log(`${n} offer checks passed`);
