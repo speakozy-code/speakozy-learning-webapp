@@ -33,7 +33,7 @@ const verifiedDriveTranslations = {
   'dict-l1-s3-japan-japanese': 'اليابان / ياباني',
   'dict-l2-s4-look-for': 'يبحث عن', 'dict-l2-s5-clean-up': 'ينظّف',
   'dict-l2-s5-home-sweet-home': 'ما أجمل العودة إلى البيت', 'dict-l2-s6-suit': 'يناسبك',
-  'dict-l3-s1-book': 'يحجز (أوضة أو تذكرة)', 'dict-l3-s1-change': 'يغيّر', 'dict-l3-s3-luggage': 'الشنط والعفش', 'dict-l3-s4-dizzy': 'دايخ',
+  'dict-l3-s1-power-cut': 'انقطاع الكهربا', 'dict-l3-s1-spill': 'يدلق (سائل)', 'dict-l3-s3-luggage': 'الشنط والعفش', 'dict-l3-s4-dizzy': 'دايخ',
   'dict-l4-s2-itinerary': 'برنامج الرحلة وجدولها', 'dict-l4-s5-misleading': 'مضلّل وبيدي انطباع غلط',
   'dict-l9-s7-suit': 'يليق عليه / يبقى حلو عليه', 'dict-l10-s5-cut-in': 'يقطع الدور / يتخطى الطابور',
 };

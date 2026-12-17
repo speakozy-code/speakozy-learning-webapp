@@ -17,7 +17,7 @@ export const TASK_QUESTIONS: Record<string, string[]> = {
   'l2-s5': ['Describe your house or flat with "there is" and "there are".', 'Compare the rooms in your home using and, but, or and because.'],
   'l2-s6': ['What clothes do you love, like and hate? Say what you prefer and why.', 'Role-play: you are in a clothes shop. Ask about size, price and trying something on.'],
   'l2-s7': ['What was your last holiday like? Say where you were and who was with you.', 'Say the date of three important days in your life and where you were on them.'],
-  'l3-s1': ['Talk about last weekend using at least five regular past verbs.', 'Say five things you didn\'t do last weekend and explain why.'],
+  'l3-s1': ['Tell me about a bad day you had. Use at least five past simple verbs, regular and irregular.', 'Say five things that went wrong yesterday. Use power cut, traffic jam, break down, miss and lose.'],
   'l3-s2': ['Talk about your favourite social media app. Use and, but and or to join your ideas.', 'Say three things you like and three things you don\'t like about the internet. Use "but" and "or".'],
   'l3-s3': ['Describe a trip you took. Say when you left, where you stayed and how you travelled, with at, on and in.', 'Plan a trip for a friend: times, places and transport.'],
   'l3-s4': ['A friend has a cold. Give him five pieces of advice with "should" and "shouldn\'t".', 'Talk about a time you were ill. What did you have and what did you do?'],

@@ -1,18 +1,20 @@
 // E3 (level l3) vocabulary, exactly the cards of the Drive decks (Dec 2026).
 // sid|word|type|arabic (by context, Arabic only)|simple English definition|example from the deck
 export const E3_VOCAB = `
-l3-s1|Book|verb|يحجز (أوضة أو تذكرة)|To arrange a room or ticket before you go.|I usually book my room online.
-l3-s1|Plan|verb|يخطّط|To decide what you will do and how.|I like to plan my trips carefully.
-l3-s1|Relax|verb|يرتاح ويفصل|To rest and feel calm.|I relax on the beach.
-l3-s1|Walk|verb|يمشي|To move on foot.|I often walk around the city.
-l3-s1|Try|verb|يجرّب|To test something to see if you like it.|I like to try local food.
-l3-s1|Change|verb|يغيّر|To make something different.|I sometimes change my plans.
-l3-s1|Want|verb|عايز ونفسه في|To feel that you would like to have or do something.|I want to visit new places.
-l3-s1|Arrive|verb|يوصل|To reach a place.|I arrive early at the airport.
-l3-s1|Stay|verb|يقعد ويقيم (في فندق مثلاً)|To live in a place for a short time.|I stay in a small hotel.
-l3-s1|Travel|verb|يسافر|To go from one place to another.|I travel alone. I like it because I can meet new people.
-l3-s1|Hit the road|idiom|ينطلق ويبدأ السفر|Start travelling.|We hit the road early last Friday.
-l3-s1|Look around|phrasal verb|يتفرّج ويستكشف المكان|Explore.|We looked around the city.
+l3-s1|Power cut|noun|انقطاع الكهربا|A time when there is no electricity.|There was a power cut last night.
+l3-s1|Traffic jam|noun|زحمة مرور|Many cars on the road that move very slowly.|We were stuck in a traffic jam for two hours.
+l3-s1|Flat tyre|noun|كاوتش مفرّغ (نايم)|A tyre with no air in it.|I got a flat tyre on the highway.
+l3-s1|Delay|noun|تأخير|A time when something is late.|There was a long delay at the airport.
+l3-s1|Rotten|adjective|عفِن ومبوّظ (أكل)|Old and bad. You cannot eat it.|The food in the fridge was rotten.
+l3-s1|Break down|phrasal verb|يعطل ويبوّظ (عربية)|To stop working.|My car broke down on the way to work.
+l3-s1|Run out of|phrasal verb|يخلص منه الحاجة|To have no more of something.|We ran out of petrol.
+l3-s1|Miss|verb|يفوّته (أتوبيس أو ميعاد)|To be too late for something.|I missed the bus this morning.
+l3-s1|Lose|verb|يضيّع|To not know where something is.|I lost my keys yesterday.
+l3-s1|Forget|verb|ينسى|To not remember something.|I forgot my phone at home.
+l3-s1|Spill|verb|يدلق (سائل)|To let a liquid fall out by mistake.|I spilled coffee on my shirt.
+l3-s1|Break|verb|يكسر|To damage something so it does not work.|I broke my phone screen.
+l3-s1|Oversleep|verb|ينام زيادة ويصحى متأخر|To sleep longer than you planned.|I overslept and I was late for work.
+l3-s1|It's not my day!|idiom|النهارده يوم مش ليا!|Everything is going badly today.|Everything went wrong today. It's not my day!
 l3-s2|Website|noun|موقع إلكتروني|A place on the internet with pages about something.|I visit this website every day.
 l3-s2|Download|verb|ينزّل على الموبايل أو الجهاز|To copy a file from the internet to your device.|I download videos on my phone.
 l3-s2|Upload|verb|يرفع (صور أو فيديو) على النت|To send a file from your device to the internet.|I upload photos on Instagram.

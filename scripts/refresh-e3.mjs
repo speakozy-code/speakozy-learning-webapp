@@ -9,7 +9,9 @@ const src = fs.readFileSync(file, 'utf8');
 const start = src.indexOf('{', src.indexOf('=')); const end = src.lastIndexOf('}') + 1;
 const D = JSON.parse(src.slice(start, end));
 const slug = (w) => w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const IDS = ['l3'].flatMap((l) => [1, 2, 3, 4, 5, 6, 7].map((n) => `${l}-s${n}`));
+// optional first argument limits the refresh to one session, e.g. `node scripts/refresh-e3.mjs l3-s1`
+const ONLY = process.argv[2];
+const IDS = ONLY ? [ONLY] : ['l3'].flatMap((l) => [1, 2, 3, 4, 5, 6, 7].map((n) => `${l}-s${n}`));
 const lvl = (sid) => sid.split('-')[0];
 
 // keep pronunciation data of the old cards
@@ -21,6 +23,7 @@ for (const w of D.dictionary) w.sessionIds = (w.sessionIds || []).filter((id) =>
 const added = new Map();
 for (const line of E3_VOCAB.split('\n')) {
   const [sid, word, type, arabic, def, ex] = line.split('|');
+  if (!IDS.includes(sid)) continue;
   const key = `${lvl(sid)}|${word.toLowerCase()}`;
   if (added.has(key)) { added.get(key).sessionIds.push(sid); continue; }
   const old = oldByWord.get(`${lvl(sid)}|${word.toLowerCase().replace(/[^a-z]/g, '')}`);
