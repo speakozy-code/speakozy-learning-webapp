@@ -15,7 +15,7 @@ export const PDF_LINKS: Record<string, string> = {
   'l2-s5': 'https://drive.google.com/file/d/1D5X32RHqQE832kifKfcNZqjqGfDNptrQ/view',
   'l2-s6': 'https://drive.google.com/file/d/1y9AC0LcxFhQr4dx8n26icGcNtd21kiG8/view',
   'l2-s7': 'https://drive.google.com/file/d/1XAGXcz4AWM-NhVI8uopRO60USbFMBUbR/view',
-  'l3-s1': 'https://drive.google.com/file/d/1eg0MeiZRQwlwy25QYSwbmjETYnXlm9lM/view',
+  'l3-s1': 'https://drive.google.com/file/d/1BhYS0CMfHsI4WNK8anHSuXASTGE2nKFm/view',
   'l3-s2': 'https://drive.google.com/file/d/181Pbvqjvu0ALMIWSb4Sv1gBYb5QEHwm2/view',
   'l3-s3': 'https://drive.google.com/file/d/1sF3OgXwuUkdEiiiW5zZU0ulWu7Kt_rjP/view',
   'l3-s4': 'https://drive.google.com/file/d/1iF_wBU-wrUWjs_CuqxZ-fv5FjHItMsui/view',
