@@ -1,5 +1,6 @@
 import { MORE } from '../../lib/content/more';
 import { MoreTab } from './MoreTab';
+import { VoiceRecorder, useRecordings } from './VoiceRecorder';
 import { PageTour } from '../../components/Tour';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
@@ -17,7 +18,6 @@ import { lessonOverview } from '../../lib/overview';
 import { whyWrong } from '../../lib/reasons';
 import { priorFor } from '../../lib/review';
 import { SubscribeButtons } from '../../components/Upsell';
-import { waGroupShare } from '../../lib/subscription';
 import { labForLevel, labPartsForSession } from '../../lib/pronunciationLabs';
 import { SessionPronunciation } from '../../components/PronunciationLab';
 import { Play, Volume2, Star, Check, X } from 'lucide-react';
@@ -72,6 +72,7 @@ export function SessionPage({ sessionId }: any) {
     if (data.progress.some((p) => p.studentId === user.id && p.sessionId === sessionId && p.sectionId === sid)) return;
     void put('progress', { studentId: user.id, sessionId, sectionId: sid, completedAt: today() });
   }, [tab, sessionId, user?.id]);
+  const practiceRec = useRecordings(`${sessionId}:practice`);
   const s = data.sessions.find((x: any) => x.id === sessionId);
   if (!user) return null;
   if (!s) return <Empty title={tr('السيشن مش موجودة')} hint={tr('يمكن اتشالت أو الرابط غلط.')} />;
@@ -303,13 +304,11 @@ export function SessionPage({ sessionId }: any) {
       {tab === 'practice' && <div className="stack ltr-scope" dir="ltr">
         <Card className="activity-card">
           <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{talk.length} questions</Badge>} />
-          <p className="muted" dir={uiDir()}>{tr('أسئلة مفتوحة للتدريب — اتكلم بصوت عالي وعلّم على كل سؤال جاوبت عليه. التعليم ده لمتابعتك إنت بس ومش بيتحسب عليه نقط.')}</p>
-          {talk.map((q, i) => { const ticked = !!speakRow(i); return <label key={i} className={`req-item speak-item${ticked ? ' is-ticked' : ''}`}><input type="checkbox" className="speak-check" checked={ticked} onChange={() => void toggleSpeak(i)} disabled={locked} /><span className="req-check">{i + 1}</span><span dir="ltr" className="en" style={{ flex: 1 }}>{q}</span></label>; })}
-        </Card>
-        <Card className="activity-card">
-          <SectionTitle title="Voice Notes" action={<Badge>{tr('اختياري')}</Badge>} />
-          <p className="muted" dir={uiDir()}>{tr('اختار أي سؤال من الأسئلة اللي فوق، سجّل إجابتك بصوتك، وابعتها على واتساب Speakozy علشان المدرّس يسمعها.')}</p>
-          <a className="btn btn-primary btn-sm" href={waGroupShare(tr('فويس نوت Speakozy — {0}', [s.title]))} target="_blank" rel="noreferrer">{tr('افتح الواتساب وابعت')}</a>
+          <p className="muted" dir={uiDir()}>{tr('أسئلة مفتوحة للتدريب — اتكلم بصوت عالي أو سجّل إجابتك تحت كل سؤال، وعلّم على كل سؤال جاوبت عليه. التعليم ده لمتابعتك إنت بس ومش بيتحسب عليه نقط.')}</p>
+          {talk.map((q, i) => { const ticked = !!speakRow(i); return <div key={i} className="stack" style={{ gap: '.4rem' }}>
+            <label className={`req-item speak-item${ticked ? ' is-ticked' : ''}`}><input type="checkbox" className="speak-check" checked={ticked} onChange={() => void toggleSpeak(i)} disabled={locked} /><span className="req-check">{i + 1}</span><span dir="ltr" className="en" style={{ flex: 1 }}>{q}</span></label>
+            <div dir={uiDir()} style={{ paddingInlineStart: '2.4rem' }}><VoiceRecorder sessionKey={`${sessionId}:practice`} index={i} question={String(q)} saved={practiceRec.saved.filter((r) => r.question_index === i)} onSaved={practiceRec.add} onDeleted={practiceRec.remove} disabled={locked} /></div>
+          </div>; })}
         </Card>
       </div>}
       {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} sessionId={s.id} onYouglish={openYouglish} />}

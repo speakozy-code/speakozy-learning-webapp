@@ -28,7 +28,7 @@ export const L9: QMap = {
 ['When ___ they get married?','did','were','do','are'],
 ['How long ___ you know each other?','did','were','are','have been'],
 ['Who ___ you meet at the party?','did','were','are','was'],
-['Who ___ you at the party? (Who was there?)','was','did','were being','do'],
+['Who ___ at the party? (Who was there?)','was','did','were being','do'],
 ['Why ___ he leave early?','did','was','is','does'],
 ['What ___ happen next?','did','was','is','does to'],
 ['___ she in love with him?','Was','Did','Were','Is to'],

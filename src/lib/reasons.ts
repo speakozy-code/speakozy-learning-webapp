@@ -1,5 +1,6 @@
 import { tr } from './i18n/index.ts';
 import { grammarFor } from './grammar/index.ts';
+import { CUSTOM_WHY } from './content/gq/why.ts';
 
 const STOP = new Set(['the', 'and', 'for', 'with', 'verb', 'form', 'forms', 'questions', 'question', 'negative', 'positive', 'vs', 'simple']);
 const tokens = (t: string) => t.toLowerCase().split(/[^a-z']+/).filter((w) => (w.length >= 3 || w === 'an') && !STOP.has(w));
@@ -24,5 +25,13 @@ export function whyWrong(q: { id: string; prompt: string; correct: any; scope?: 
   // never dump every rule of the session: no clear match means no rule line (unless the session has a single topic)
   const picked = best ? [best.t] : topics.length === 1 ? topics : [];
   const rules = picked.map((t) => `${picked.length > 1 ? `[${t.title}] ` : ''}${ruleLine(t.ar)}`).join('\n');
-  return `${tr('✅ الإجابة الصح: {0}', [correct])}${rules ? `\n${tr('السبب — {0}', [rules])}` : ''}`;
+  // the full sentence with the right answer in place (only for fill-in-the-blank prompts)
+  const full = /_{2,}/.test(q.prompt) ? q.prompt.replace(/\s*\([^)]*\)\s*$/, '').replace(/_{2,}/, correct.split(' / ')[0]).trim() : '';
+  const custom = CUSTOM_WHY[q.prompt];
+  if (custom) return [tr('✅ الإجابة الصح: {0}', [correct]), full ? tr('📝 الجملة كاملة: {0}', [full]) : '', custom].filter(Boolean).join('\n');
+  return [
+    tr('✅ الإجابة الصح: {0}', [correct]),
+    full ? tr('📝 الجملة كاملة: {0}', [full]) : '',
+    rules ? tr('السبب — {0}', [rules]) : '',
+  ].filter(Boolean).join('\n');
 }
