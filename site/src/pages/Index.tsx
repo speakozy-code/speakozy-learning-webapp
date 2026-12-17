@@ -1,5 +1,6 @@
 import { Navbar, HeroSection } from "@/components/HeroSection";
 import OfferBar from "@/components/OfferBar";
+import NewYearHero from "@/components/NewYearHero";
 import AboutSection from "@/components/AboutSection";
 import StorySection from "@/components/StorySection";
 import { PainPointsSection, AudienceSection } from "@/components/PainPointsSection";
@@ -13,6 +14,7 @@ const Index = () => (
   <div className="min-h-screen">
     <OfferBar />
     <Navbar />
+    <NewYearHero />
     <HeroSection />
 
     {/* 1. القسم بتاع الارقام */}
