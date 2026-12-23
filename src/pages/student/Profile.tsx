@@ -59,7 +59,7 @@ export function ProfilePage() {
     finally { setSavingName(false); }
   }
   async function savePassword() {
-    if (pw1.length < 6) { setPwMsg(tr('الباسورد لازم يكون 6 حروف على الأقل')); return; }
+    if (pw1.length < 8) { setPwMsg(tr('الباسورد لازم يكون 8 حروف على الأقل')); return; }
     if (pw1 !== pw2) { setPwMsg(tr('الباسورد مش متطابق')); return; }
     setSavingPw(true); setPwMsg('');
     try { await changePassword(pw1); setPw1(''); setPw2(''); setPwMsg(tr('✓ الباسورد اتغير')); }
@@ -94,7 +94,7 @@ export function ProfilePage() {
     <Card>
       <SectionTitle title={tr('تغيير الباسورد')} />
       <div className="grid g2">
-        <label className="field"><span>{tr('الباسورد الجديد')}</span><input type="password" value={pw1} onChange={(e) => setPw1(e.target.value)} placeholder={tr('6 حروف على الأقل')} autoComplete="new-password" /></label>
+        <label className="field"><span>{tr('الباسورد الجديد')}</span><input type="password" value={pw1} onChange={(e) => setPw1(e.target.value)} placeholder={tr('8 حروف على الأقل')} autoComplete="new-password" /></label>
         <label className="field"><span>{tr('تأكيد الباسورد')}</span><input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} placeholder={tr('اكتبه تاني')} autoComplete="new-password" /></label>
       </div>
       <div className="row" style={{ marginTop: '.7rem' }}>

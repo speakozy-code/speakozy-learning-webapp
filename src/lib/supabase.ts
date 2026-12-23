@@ -44,7 +44,8 @@ export async function sbSignUp(name: string, email: string, password: string) {
   const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name } } });
   if (error) throw error;
   const uid = data.user?.id;
-  if (!uid) throw new Error('Confirm your email, then sign in');
+  // without a session (email confirmation on) the profile is created at first sign-in by sbEnsureProfile
+  if (!uid || !data.session) throw new Error('Confirm your email, then sign in');
   const profile = await sb.rpc('signup_student', { p_name: name, p_email: email, p_uid: uid });
   if (profile.error) throw profile.error;
 }

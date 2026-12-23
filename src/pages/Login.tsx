@@ -31,7 +31,7 @@ export default function Login() {
       if (name.trim().split(/\s+/).filter(Boolean).length < 2) { setError(tr('اكتب اسمك الكامل (اسم أول واسم تاني)')); return; }
       if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email.trim())) { setError(tr('اكتب إيميل صحيح')); return; }
       if (!/^(01[0125]\d{8}|\+[1-9]\d{7,14})$/.test(phone.replace(/[\s-]/g, ''))) { setError(tr('رقم الموبايل: لو مصري اكتبه 01xxxxxxxxx، ولو من دولة تانية لازم يبدأ بـ + وكود الدولة (مثال: +966501234567)')); return; }
-      if (password.length < 6) { setError(tr('الباسورد لازم يكون 6 حروف على الأقل')); return; }
+      if (password.length < 8) { setError(tr('الباسورد لازم يكون 8 حروف على الأقل')); return; }
       if (password !== confirm) { setError(tr('الباسورد مش متطابق')); return; }
     }
     setBusy(true);
