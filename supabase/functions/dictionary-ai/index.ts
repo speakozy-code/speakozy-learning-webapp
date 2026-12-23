@@ -9,11 +9,14 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const KEY = Deno.env.get('ANTHROPIC_API_KEY') || '';
 const MODEL = Deno.env.get('DICTIONARY_AI_MODEL') || 'claude-haiku-5-5';
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
+const ALLOWED = new Set(['https://speakozy.com', 'https://www.speakozy.com', 'https://speakozy-academy.vercel.app', 'https://speakozy-learning.vercel.app', 'http://localhost:5173', 'http://127.0.0.1:4173']);
+let CORS: Record<string, string> = {};
+const corsFor = (req: Request) => ({
+  'Access-Control-Allow-Origin': ALLOWED.has(req.headers.get('origin') || '') ? req.headers.get('origin')! : 'https://speakozy.com',
+  'Vary': 'Origin',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+});
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 type Ex = { en: string; ar: string; src: 'tatoeba' | 'ai' };
@@ -116,6 +119,7 @@ async function translate(textRaw: string) {
 }
 
 Deno.serve(async (req) => {
+  CORS = corsFor(req);
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   try {
     const jwt = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
