@@ -331,3 +331,5 @@ html[dir] .support .support-hint{left:auto;right:0}
 
 /* a Short plays upright: full width on phones, as tall as the screen allows on bigger ones */
 .video-frame.is-short{aspect-ratio:9/16;margin-inline:auto;width:min(100%,calc((100vh - 230px)*9/16));min-width:min(100%,300px);border-radius:22px}
+
+.lesson-top .exam-name{align-self:center;color:var(--ink)}

@@ -120,6 +120,14 @@ export async function sbGradeQuiz(session: string, kind: 'word' | 'grammar' | 'q
   return data as any;
 }
 
+// امتحان الليفل (سيشن 8): التصحيح والقفل على الخادم.
+export async function sbGradeExam(level: string, answers: Record<string, string>): Promise<{ score: number; max: number; points: number; firstTime: boolean; marks: Record<string, boolean> }> {
+  if (!sb) throw new Error('not connected');
+  const { data, error } = await sb.rpc('grade_level_exam', { p_level: level, p_answers: answers });
+  if (error) throw error;
+  return data as any;
+}
+
 export async function sbDeleteRecord(collectionName: string, id: string): Promise<void> {
   if (!sb) return;
   const { error } = await sb.rpc('delete_student_record', { p_key: collectionName, p_id: id });

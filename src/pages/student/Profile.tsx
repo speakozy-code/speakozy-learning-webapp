@@ -6,7 +6,7 @@ import { totalScore, subscriptionDaysLeft, arabicDate, pickableLevels } from '..
 import { go } from '../../App';
 import { pushSupported, pushEnabled, enablePush, disablePush } from '../../lib/push';
 import { isStandalone, isIos } from '../../lib/pwa';
-import { finishedCount } from '../../lib/sessionDone';
+import { finishedCount, levelSize } from '../../lib/sessionDone';
 import { AppSettings, GenderPick } from '../../components/Settings';
 import { sessionScore } from '../../lib/sessionScore';
 import { Trophy, Info, GraduationCap, MessageSquareHeart, LogOut, ChevronLeft } from 'lucide-react';
@@ -71,7 +71,7 @@ export function ProfilePage() {
   if (!user) return null;
   const level = data.levels.find((l) => l.id === user.levelId);
   const opened = [...data.levels].sort((a, b) => a.order - b.order).filter((l) => l.id === user.levelId || (user.pastLevelIds || []).includes(l.id) || pickableLevels(user, data.levels).some((x) => x.id === l.id));
-  const scoreTitle = (ref: string) => { const m = /^(?:wordquiz|grammar|pron|sessionquiz)-(.+)$/.exec(ref || ''); const id = m ? m[1].slice(0, -(user.id.length + 1)) : ''; return data.sessions.find((x) => x.id === id)?.title || ''; };
+  const scoreTitle = (ref: string) => { const ex = /^exam-([a-z0-9]+)-/.exec(ref || ''); if (ex) return data.levels.find((l) => l.id === ex[1])?.title || ''; const m = /^(?:wordquiz|grammar|pron|sessionquiz)-(.+)$/.exec(ref || ''); const id = m ? m[1].slice(0, -(user.id.length + 1)) : ''; return data.sessions.find((x) => x.id === id)?.title || ''; };
   const recent = data.scores.filter((s) => s.studentId === user.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 8);
   async function saveName() {
     const clean = name.trim();
@@ -95,7 +95,7 @@ export function ProfilePage() {
       <div><h2>{user.name}</h2><div className="muted">{user.email}</div><div className="row" style={{ marginTop: '.4rem' }}><Badge tone="green">{level?.title || '—'}</Badge></div>
         {user.createdAt && <div className="muted" style={{ marginTop: '.5rem' }}>{tr('انضميت يوم {0}', [arabicDate(user.createdAt.slice(0, 10), localeTag())])}</div>}</div>
     </Card>
-    {opened.length > 1 && <Card><SectionTitle title={tr('مستوياتي')} /><div className="report">{opened.map((l) => { const all = data.sessions.filter((x) => x.levelId === l.id).length; const n = finishedCount(data, l.id, user.id); return <div key={l.id} className="report-row"><bdi dir="ltr">{l.title}</bdi><b dir="ltr">{n}/{all}</b><span className="progress"><i className="progress-fill" style={{ width: `${all ? (n / all) * 100 : 0}%`, display: 'block' }} /></span></div>; })}</div></Card>}
+    {opened.length > 1 && <Card><SectionTitle title={tr('مستوياتي')} /><div className="report">{opened.map((l) => { const all = levelSize(data, l.id); const n = finishedCount(data, l.id, user.id); return <div key={l.id} className="report-row"><bdi dir="ltr">{l.title}</bdi><b dir="ltr">{n}/{all}</b><span className="progress"><i className="progress-fill" style={{ width: `${all ? (n / all) * 100 : 0}%`, display: 'block' }} /></span></div>; })}</div></Card>}
     {user.subscriptionEnd && (() => {
       const left = subscriptionDaysLeft(user.subscriptionEnd);
       const expired = left !== null && left < 0;

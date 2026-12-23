@@ -242,7 +242,7 @@ export function buildStudentAccount(input: {
   id?: string; name?: string; email?: string; demoPassword?: string;
   role?: User['role']; active?: boolean; plan?: User['plan'];
   levelId: string; maxLevelId: string; createdAt?: string; avatar?: string; subscribed?: boolean; phone?: string; subscriptionEnd?: string;
-  gender?: User['gender']; extraLevelIds?: string[]; pastLevelIds?: string[];
+  gender?: User['gender']; extraLevelIds?: string[]; pastLevelIds?: string[]; examOpenLevelIds?: string[];
 }): User {
   const name = String(input.name || '').trim();
   const email = String(input.email || '').trim().toLowerCase();
@@ -266,6 +266,7 @@ export function buildStudentAccount(input: {
     ...(input.gender ? { gender: input.gender } : {}),
     ...(input.extraLevelIds?.length ? { extraLevelIds: input.extraLevelIds } : {}),
     ...(input.pastLevelIds?.length ? { pastLevelIds: input.pastLevelIds } : {}),
+    ...(input.examOpenLevelIds?.length ? { examOpenLevelIds: input.examOpenLevelIds } : {}),
     ...(input.subscriptionEnd ? { subscriptionEnd: String(input.subscriptionEnd).slice(0, 10) } : {}),
   };
 }
