@@ -8,7 +8,7 @@ import { VideoCard } from '../../components/VideoCard';
 import { Card, SectionTitle, Progress, fmtDay, isLate } from '../../components/UI';
 import { sessionOpen, upcomingDate, arabicDate } from '../../lib/domain';
 import { dueWords } from '../../lib/srs';
-import { finishedCount, sessionComplete } from '../../lib/sessionDone';
+import { continueSession, finishedCount, sessionComplete } from '../../lib/sessionDone';
 import { sessionScore, lessonsThisWeek, WEEK_GOAL } from '../../lib/sessionScore';
 import { TRIAL_VIDEO, HOWTO_VIDEO } from '../../lib/videoSlots';
 import { tr, localeTag } from '../../lib/i18n';
@@ -31,7 +31,8 @@ export function StudentDashboard() {
   const level = data.levels.find((l) => l.id === user.levelId) || data.levels[0];
   const sessions = data.sessions.filter((s) => s.levelId === level?.id).sort((a, b) => a.order - b.order);
   const pending = sessions.filter((s) => sessionOpen(user, s, data.levels) && !sessionComplete(data, s, user.id));
-  const [next, after] = pending;
+  const next = continueSession(data, user, level?.id);
+  const after = pending.find((s) => next && s.order > next.order);
   const score = next ? sessionScore(data, next, user.id) : null;
   const doneTaskIds = new Set(data.taskCompletions.filter((c) => c.studentId === user.id).map((c) => c.taskId));
   const openTasks = data.tasks.filter((t) => t.active && (t.targetType === 'all' || (t.targetType === 'student' && t.targetId === user.id)) && !doneTaskIds.has(t.id));

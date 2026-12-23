@@ -1,7 +1,8 @@
-import type { AppData, Session } from '../types';
+import type { AppData, Session, User } from '../types';
+import { placeTime } from './lessonPlace.ts';
 import { getBank } from './questionBank.ts';
 import { priorFor } from './review.ts';
-import { sessionStatus, wordProgressId, practiceId, COMPLETE_LABEL } from './domain.ts';
+import { sessionOpen, sessionStatus, wordProgressId, practiceId, COMPLETE_LABEL } from './domain.ts';
 
 /**
  * A session is complete once the student studied every word and took each of its quizzes
@@ -31,6 +32,15 @@ export function blockedBy(data: AppData, s: Session, user: { id: string; role?: 
   const before = data.sessions.filter((x) => x.levelId === s.levelId && x.order < s.order).sort((a, b) => b.order - a.order);
   const prev = before.find((x) => (bank.get(x.id)?.session || []).length); // sessions without a quiz cannot hold anyone back
   return prev && !sessionComplete(data, prev, user.id) ? prev : null;
+}
+/** Where every "continue" button goes: the unfinished session the student was in last, else the first unfinished one he can open. */
+export function continueSession(data: AppData, user: User, levelId?: string): Session | undefined {
+  const open = data.sessions.filter((s) => s.levelId === levelId).sort((a, b) => a.order - b.order)
+    .filter((s) => sessionOpen(user, s, data.levels) && !sessionComplete(data, s, user.id) && !blockedBy(data, s, user));
+  const last = (s: Session) => Math.max(placeTime(user.id, s.id),
+    ...data.progress.filter((p) => p.studentId === user.id && p.sessionId === s.id).map((p) => Date.parse(p.completedAt) || 0),
+    ...data.attempts.filter((a) => a.studentId === user.id && a.sessionId === s.id).map((a) => Date.parse(a.createdAt) || 0));
+  return open.map((s) => ({ s, t: last(s) })).reduce<{ s: Session; t: number } | undefined>((best, x) => (!best || x.t > best.t ? x : best), undefined)?.s;
 }
 export const finishedCount = (data: AppData, levelId: string, studentId: string) => data.sessions.filter((s) => s.levelId === levelId && sessionComplete(data, s, studentId)).length;
 

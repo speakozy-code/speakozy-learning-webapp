@@ -754,7 +754,7 @@ export const EN: Record<string, string> = {
   "افتح التطبيق من Chrome على موبايلك، ومن قايمة المتصفح (⋮) اختار «إضافة إلى الشاشة الرئيسية».": "Open the app in Chrome on your phone, then choose “Add to Home screen” from the browser menu (⋮).",
   "محتاج مساعدة في تطبيق Speakozy": "I need help with the Speakozy app",
   "الدعم على واتساب": "WhatsApp support",
-  "محتاج مساعدة؟ كلّمنا واتساب": "Need help? Message us on WhatsApp",
+  "ابعتلنا لو عندك أي استفسار": "Message us if you have any questions",
   "تسجيلات الكلام": "Speaking recordings",
   "التسجيلات": "Recordings",
   "النقط بتتحسب لوحدها من كويزات الكلمات والجرامر والنطق والسيشن على قد درجتك. مفيش نقط على مجرد الضغط.": "Points are counted automatically from the word, grammar, pronunciation and session quizzes, according to your score. Tapping alone never earns points.",
