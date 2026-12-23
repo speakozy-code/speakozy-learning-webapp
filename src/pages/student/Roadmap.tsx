@@ -7,7 +7,7 @@ import { useApp } from '../../lib/store';
 import { Badge, Progress, SectionTitle, fmtDay } from '../../components/UI';
 import { upcomingDate, sessionOpen, levelFullyOpen, levelLabel, arabicDate } from '../../lib/domain';
 import { isSubscribed } from '../../lib/subscription';
-import { blockedBy, finishedCount, sessionComplete } from '../../lib/sessionDone';
+import { blockedBy, continueSession, finishedCount, sessionComplete } from '../../lib/sessionDone';
 import { sessionScore } from '../../lib/sessionScore';
 import { go } from '../../App';
 import { tr, localeTag } from '../../lib/i18n';
@@ -19,7 +19,7 @@ export function SessionList({ level }: { level: Level }) {
   const { user, data } = useApp();
   if (!user) return null;
   const sessions = sessionsOf(data, level.id) as any[];
-  const nextId = sessions.find((s) => sessionOpen(user, s, data.levels) && !sessionComplete(data, s, user.id))?.id;
+  const nextId = continueSession(data, user, level.id)?.id;
   const wordCount = (id: string) => data.dictionary.filter((w) => (w.sessionIds || []).includes(id)).length;
   return <div className="course-list">{sessions.map((s) => {
     const finished = sessionComplete(data, s, user.id);
@@ -43,7 +43,7 @@ export function Roadmap() {
   const levels = [...data.levels].sort((a, b) => a.order - b.order);
   const level = levels.find((l) => l.id === user.levelId) || levels[0];
   const sessions = sessionsOf(data, level?.id) as any[];
-  const next = sessions.find((s) => sessionOpen(user, s, data.levels) && !sessionComplete(data, s, user.id));
+  const next = continueSession(data, user, level?.id);
   const mine = levels.filter((l) => l.id !== level?.id && levelFullyOpen(user, l, data.levels));
   const kept = levels.filter((l) => l.id !== level?.id && !mine.includes(l) && (user.pastLevelIds || []).includes(l.id)); // studied before, closed until he renews
   const rest = levels.filter((l) => l.id !== level?.id && !mine.includes(l) && !kept.includes(l));

@@ -3,8 +3,8 @@ import { go } from '../../App';
 import { Empty, SectionTitle } from '../../components/UI';
 import { VideoCard } from '../../components/VideoCard';
 import { LEVEL_VIDEOS } from '../../lib/videoSlots';
-import { levelFullyOpen, levelLabel, sessionOpen } from '../../lib/domain';
-import { sessionComplete } from '../../lib/sessionDone';
+import { levelFullyOpen, levelLabel } from '../../lib/domain';
+import { continueSession, sessionComplete } from '../../lib/sessionDone';
 import { Check, Flag } from 'lucide-react';
 import { tr } from '../../lib/i18n';
 
@@ -15,7 +15,7 @@ export function LevelIntroPage({ levelId }: { levelId: string }) {
   const level = data.levels.find((l) => l.id === levelId);
   if (!level) return <Empty title={tr('المستوى مش موجود')} />;
   const sessions = data.sessions.filter((s) => s.levelId === level.id).sort((a, b) => a.order - b.order);
-  const next = sessions.find((s) => sessionOpen(user, s, data.levels) && !sessionComplete(data, s, user.id)) || sessions[0];
+  const next = continueSession(data, user, level.id) || sessions[0];
   const mine = levelFullyOpen(user, level, data.levels) || level.id === user.levelId;
   const label = user.gender === 'female' ? tr('ابدأي الليفل بتاعك يا بطلة') : user.gender === 'male' ? tr('ابدأ الليفل بتاعك يا بطل') : tr('ابدأ الليفل بتاعك');
   return <div className="stack level-intro">

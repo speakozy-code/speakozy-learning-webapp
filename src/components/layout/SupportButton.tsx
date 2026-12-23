@@ -14,10 +14,17 @@ export const WhatsAppIcon = ({ size = 28 }: { size?: number }) => <svg width={si
 export function SupportButton() {
   const [hint, setHint] = useState(false);
   const close = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} setHint(false); };
-  useEffect(() => { if (hidden()) return; const show = window.setTimeout(() => setHint(true), 2500); const hide = window.setTimeout(() => close(), 12000); return () => { window.clearTimeout(show); window.clearTimeout(hide); }; }, []);
+  // shown for 10 seconds when the app opens (after the intro tour, when there is one)
+  useEffect(() => {
+    if (hidden()) return;
+    let timer = 0;
+    const show = () => { if (document.querySelector('.tour-card')) { timer = window.setTimeout(show, 500); return; } setHint(true); timer = window.setTimeout(close, 10000); };
+    timer = window.setTimeout(show, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
   const href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(tr('محتاج مساعدة في تطبيق Speakozy'))}`;
   return <div className="support">
     <a className="support-fab" href={href} target="_blank" rel="noreferrer" onClick={close} aria-label={tr('الدعم على واتساب')} title={tr('الدعم على واتساب')}><WhatsAppIcon /></a>
-    {hint && <div className="support-hint" dir={uiDir()} role="status"><a href={href} target="_blank" rel="noreferrer" onClick={close}>{tr('محتاج مساعدة؟ كلّمنا واتساب')}</a><button type="button" onClick={close} aria-label={tr('إغلاق')}><X size={14} /></button></div>}
+    {hint && <div className="support-hint" dir={uiDir()} role="status"><a href={href} target="_blank" rel="noreferrer" onClick={close}>{tr('ابعتلنا لو عندك أي استفسار')}</a><button type="button" onClick={close} aria-label={tr('إغلاق')}><X size={14} /></button></div>}
   </div>;
 }

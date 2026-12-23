@@ -312,3 +312,19 @@ html[data-theme="dark"] .lesson-steps .now i{background:var(--ink)}
 .support-hint{position:absolute;bottom:calc(100% + .6rem);left:0;white-space:nowrap}
 .float-stack.split .support-hint{left:auto;right:0}
 @media(min-width:768px){html[dir="ltr"] .float-stack:not(.split) .support-hint{left:auto;right:0}}
+
+/* session progress bar */
+.lesson-progress{grid-column:1/-1;display:flex;align-items:center;gap:.7rem;font-size:.86rem;color:var(--muted)}
+.lesson-progress b{color:var(--green-dark)}
+.lesson-track{flex:1;height:10px;border-radius:5px;background:#d3dae5;overflow:hidden}
+html[data-theme="dark"] .lesson-track{background:#2a3a55}
+.lesson-track i{display:block;height:100%;border-radius:5px;background:var(--green);transition:width .3s ease}
+
+/* WhatsApp sits on the right in both languages */
+body:has(.support) .float-stack:not(.split),html[dir] body:has(.support) .float-stack:not(.split){left:auto;right:.8rem}
+html[dir] .support .support-hint{left:auto;right:0}
+@media(min-width:768px){
+  html[dir="rtl"] body:has(.support) .float-stack:not(.split){right:calc(96px + 1.2rem)}
+  html[dir="ltr"] body:has(.support) .float-stack:not(.split){right:1.2rem}
+}
+@media(min-width:1180px){html[dir="rtl"] body:has(.lesson) .float-stack:not(.split){bottom:1.2rem}.lesson-side{padding-bottom:6rem}}

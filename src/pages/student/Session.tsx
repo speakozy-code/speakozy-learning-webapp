@@ -43,10 +43,14 @@ type Slide = { t: 'overview' } | { t: 'word'; n: number } | { t: 'topic'; n: num
 function speak(text: string) {
   try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {}
 }
+let playing: HTMLAudioElement | null = null;
+function hush() { try { playing?.pause(); speechSynthesis.cancel(); } catch {} playing = null; }
 function pronounce(w: any) {
+  hush();
   if (!w.audioUrl) return speak(w.word);
   const audio = new Audio(w.audioUrl);
-  audio.play().catch(() => speak(w.word));
+  playing = audio;
+  audio.play().catch(() => { if (playing === audio) speak(w.word); });
 }
 
 /** Decides whether the session may be opened at all, then shows the lesson player. */
@@ -136,8 +140,8 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
     { id: 'more', label: tr('تطوّر أكتر'), done: false },
   ] as { id: StepId; label: string; done: boolean }[]).filter((x) => slides[x.id].length);
   const free = user.role === 'admin';
-  // strict order: a step opens only when every step before it is finished (a finished step can always be reviewed)
-  const canOpen = (id: StepId) => { const n = steps.findIndex((x) => x.id === id); return free || steps[n]?.done || steps.slice(0, n).every((x) => x.done || x.id === 'overview'); };
+  // strict order: a step opens only when every step before it is finished (a quiz already taken can always be reviewed)
+  const canOpen = (id: StepId) => { const n = steps.findIndex((x) => x.id === id); return free || ((id === 'grammar' || id === 'quiz') && steps[n]?.done) || steps.slice(0, n).every((x) => x.done || x.id === 'overview'); };
   const firstOpen = (id: StepId) => { // reopening a step continues at its first unfinished slide
     if (id === 'pronunciation' && !pronDone) return Math.max(0, labSlides.findIndex((x) => x.kind === 'question' && picked[x.i] === undefined && Object.keys(picked).length > 0));
     if (id !== 'vocabulary') return 0;
@@ -172,6 +176,9 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
     }).catch(() => {});
     return () => { alive = false; };
   }, [word?.word]);
+
+  // every new word is pronounced by itself; leaving the word stops it
+  useEffect(() => { if (!word) return; const t = window.setTimeout(() => pronounce(word), 250); return () => { window.clearTimeout(t); hush(); }; }, [word?.id]);
 
   async function markWord(w: string) {
     if (known(w)) return;
@@ -267,7 +274,8 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
       <header className="lesson-top">
         <button type="button" className="lesson-close" onClick={() => go('/roadmap')} aria-label={tr('رجوع لكورساتي')}><X size={20} /></button>
         <nav className="lesson-steps" aria-label={tr('خطوات السيشن')}>{steps.map((t) => <button key={t.id} type="button" className={`${t.id === cur ? 'now' : ''} ${t.done ? 'done' : ''}`} disabled={!canOpen(t.id)} aria-current={t.id === cur ? 'step' : undefined} onClick={() => place(t.id, firstOpen(t.id))}><i /><span>{t.label}</span></button>)}</nav>
-        <div className="lesson-count"><b>{partName}{group.length > 1 && <> · <bdi dir="ltr">{group.indexOf(slide) + 1} / {group.length}</bdi></>}</b><small>{tr('تقدم السيشن')} <bdi dir="ltr">{pct}%</bdi></small></div>
+        <div className="lesson-count"><b>{partName}{group.length > 1 && <> · <bdi dir="ltr">{group.indexOf(slide) + 1} / {group.length}</bdi></>}</b></div>
+        <div className="lesson-progress"><span>{tr('تقدم السيشن')}</span><div className="lesson-track" role="progressbar" aria-label={tr('تقدم السيشن')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: `${pct}%` }} /></div><b dir="ltr">{pct}%</b></div>
       </header>
       <PageTour id={`session-${tab}`} />
 
