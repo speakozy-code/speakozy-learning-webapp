@@ -5,10 +5,11 @@ import { isSubscribed } from '../lib/subscription';
 import { usePullToRefresh } from '../lib/pullToRefresh';
 import { ThemeToggle } from './ThemeToggle';
 import { Menu } from 'lucide-react';
-import { adminNav, studentNav } from './layout/nav';
+import { adminNav } from './layout/nav';
 import { useNotifications } from './layout/useNotifications';
 import { usePushPrompt } from './layout/usePushPrompt';
 import { Sidebar } from './layout/Sidebar';
+import { SideRail } from './layout/SideRail';
 import { StudentHeader } from './layout/StudentHeader';
 import { AdminBar } from './layout/AdminBar';
 import { MobileNav } from './layout/MobileNav';
@@ -17,7 +18,7 @@ import { FloatingActions } from './layout/FloatingActions';
 import { NotificationsModal } from './layout/NotificationsModal';
 import { tr, setStaffMode } from '../lib/i18n';
 
-/** App chrome. Students get a top header; admins keep the sidebar. */
+/** App chrome. Students get four tabs (bottom bar on phones, side rail on bigger screens); admins keep the sidebar. */
 export function Layout({ current, children }: { current: string; children: React.ReactNode }) {
   const { user } = useApp();
   setStaffMode(user?.role === 'admin');
@@ -29,7 +30,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
   const { user: u, logout, data, put } = useApp();
   const user = u!;
   const admin = user.role === 'admin';
-  const nav = admin ? adminNav : studentNav;
+  const nav = adminNav;
   const [drawer, setDrawer] = useState(false);
   const [bell, setBell] = useState(false);
   const pull = usePullToRefresh();
@@ -37,7 +38,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
   const push = usePushPrompt(!admin);
   const unsubscribed = !admin && (!isSubscribed(user) || !!user.trial);
   const doLogout = () => { logout(); go('/'); };
-  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} push={push} />;
+  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} push={current === '/' || current === '' ? push : { ...push, show: false, denied: false }} />;
 
   return <>
     {pull.active && <div className="ptr"><span>{pull.ready ? tr('سيب للتحديث ↻') : tr('اسحب للتحديث ↓')}</span></div>}
@@ -46,9 +47,10 @@ function AuthedLayout({ current, children }: { current: string; children: React.
       <div className="auth-brand"><img className="brand-logo logo-for-dark" src="./logo-on-dark.png" alt="Speakozy" /><img className="brand-logo logo-for-light" src="./logo-on-light.png" alt="Speakozy" /></div>
       <ThemeToggle />
     </div>}
-    {!admin && <StudentHeader user={user} data={data} current={current} unread={unread} onBell={() => setBell(true)} onMenu={() => setDrawer(true)} onLogout={doLogout} />}
+    {!admin && <StudentHeader user={user} data={data} unread={unread} onBell={() => setBell(true)} onLogout={doLogout} />}
+    {!admin && <SideRail current={current} />}
     <div className={`shell ${admin ? 'is-admin' : 'is-student'}`}>
-      <Sidebar nav={nav} current={current} admin={admin} user={user} open={drawer} onClose={() => setDrawer(false)} onLogout={doLogout} />
+      {admin && <Sidebar nav={nav} current={current} admin={admin} user={user} open={drawer} onClose={() => setDrawer(false)} onLogout={doLogout} />}
       <main className="main" id="app-main">
         {admin && <AdminBar user={user} unread={unread} onBell={() => setBell(true)} onLogout={doLogout} />}
         {!admin && <div className="notices">{notices}</div>}

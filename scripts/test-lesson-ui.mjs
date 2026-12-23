@@ -167,7 +167,7 @@ t('English quizzes, practice and vocab cards are LTR; dictionary shows only sear
   const src = readStudentSource();
   const css = readStyles();
   assert.ok(src.includes('grammar-training ltr-scope'), 'grammar and word quizzes are ltr');
-  assert.ok(/qs\.map\(\(q, i\) => <Card key=\{q\.id\} className="ltr-scope">/.test(src), 'session quiz is ltr');
+  assert.ok(/<Card key=\{q\.id\} className="ltr-scope">\s*<strong dir="ltr" className="en quiz-q">/.test(src), 'session quiz is ltr');
   assert.ok(src.includes('tab === \'practice\' && <div className="stack ltr-scope" dir="ltr">'), 'practice is ltr');
   assert.ok(src.includes('vocab-card ltr-scope'), 'vocab card is ltr');
   assert.ok(css.includes('.ltr-scope [dir="rtl"]'), 'arabic inside ltr stays rtl');

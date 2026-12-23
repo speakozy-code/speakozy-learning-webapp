@@ -1,65 +1,64 @@
+import { Lock, Check, ChevronLeft, FileText, Play } from 'lucide-react';
 import { PageTour } from '../../components/Tour';
-import { useApp } from '../../lib/store';
-import { Card, Badge, SectionTitle, fmtDay } from '../../components/UI';
-import { upcomingDate, sessionsDone, engagementProgress, sessionOpen, levelFullyOpen, levelLabel } from '../../lib/domain';
+import { CurrentLevelPicker } from '../../components/CurrentLevelPicker';
 import { SubscribeButtons } from '../../components/Upsell';
-import { sessionView as sessionStatus } from '../../lib/sessionDone';
+import { useApp } from '../../lib/store';
+import { Badge, Progress, SectionTitle, fmtDay } from '../../components/UI';
+import { upcomingDate, sessionsDone, engagementProgress, sessionOpen, levelFullyOpen, levelLabel, arabicDate } from '../../lib/domain';
+import { isSubscribed } from '../../lib/subscription';
+import { sessionView } from '../../lib/sessionDone';
+import { sessionScore } from '../../lib/sessionScore';
 import { go } from '../../App';
-
 import { statusTone } from './shared';
-import { tr } from '../../lib/i18n';
+import { tr, localeTag } from '../../lib/i18n';
 
+/** "كورساتي": the student's current course first, its sessions, then every other level (locked ones stay visible). */
 export function Roadmap() {
   const { user, data } = useApp();
-  const levels = [...data.levels].sort((a, b) => a.order - b.order);
   if (!user) return null;
-  const currentLevel = data.levels.find((l) => l.id === user.levelId) || levels[0];
-  const levelSessions = data.sessions.filter((s) => s.levelId === currentLevel?.id).sort((a, b) => a.order - b.order);
+  const levels = [...data.levels].sort((a, b) => a.order - b.order);
+  const level = levels.find((l) => l.id === user.levelId) || levels[0];
+  const sessions = data.sessions.filter((s) => s.levelId === level?.id).sort((a, b) => a.order - b.order);
+  const view = (s: (typeof sessions)[number]) => sessionView(data, s, user.id);
+  const next = sessions.find((s) => sessionOpen(user, s, data.levels) && !['approved', 'complete'].includes(view(s).key));
+  const wordCount = (id: string) => data.dictionary.filter((w) => (w.sessionIds || []).includes(id)).length;
   return <div className="stack">
     <PageTour id="roadmap" />
-    <div><h1>{tr('خريطة المستويات')}</h1><p className="muted">{tr('عرضين في مكان واحد: سيشناتك الأول وبعدين مسار المستويات كامل. الاتنين للقراءة — ذاكر من الرئيسية أو الماتيريال.')}</p></div>
-    <Card className="roadmap-card">
-      <SectionTitle title={tr('سيشنات {0}', [currentLevel?.title || '—'])} action={<Badge tone="blue">{levelSessions.length} {tr('سيشن')}</Badge>} />
-      <div className="roadmap-map session-map">
-        {levelSessions.map((s, i) => {
-          const st = sessionStatus(data, s, user.id);
-          const open = sessionOpen(user, s, data.levels);
-          return <div key={s.id} className={`rm-level ${open ? 'is-open' : 'is-locked'} ${i % 2 ? 'rm-right' : 'rm-left'}`}>
-            <div className="rm-marker">{open ? i + 1 : '🔒'}</div>
-            <div className="rm-body">
-              <div className="between"><strong>{s.title}</strong><Badge tone={statusTone[st.key]}>{st.key === 'locked' ? tr('لسه ما بدأتش') : tr(st.label)}</Badge></div>
-              <p className="muted" style={{ margin: '.3rem 0' }}>{[s.topic, upcomingDate(s.dueAt) && fmtDay(s.dueAt)].filter(Boolean).join(' · ')}</p>
-              <div className="muted" style={{ fontSize: '.8rem' }}>{data.dictionary.filter((w) => (w.sessionIds || []).includes(s.id)).length} {tr('كلمة ·')} {s.sections.length} {tr('أجزاء')}</div>
-              {open && <div style={{ marginTop: '.5rem' }}><button className={`btn btn-sm ${st.key === 'complete' ? 'btn-ghost' : 'btn-primary'}`} onClick={() => go(`/session/${s.id}`)}>{st.key === 'complete' ? tr('مراجعة') : st.key === 'locked' ? tr('ابدأ') : tr('كمّل')}</button></div>}
-            </div>
-          </div>;
-        })}
+    <h1>{tr('كورساتي')}</h1>
+    {level && <section className="course-hero">
+      <div className="between"><h2><bdi dir="ltr">{levelLabel(level)}</bdi></h2><Badge tone="green">{tr('كورسك الحالي')}</Badge></div>
+      <small>{sessionsDone(data, level.id, user.id).done} {tr('من')} {sessions.length} {tr('سيشن')}{isSubscribed(user) && user.subscriptionEnd ? ` · ${tr('اشتراكك لحد {0}', [arabicDate(user.subscriptionEnd, localeTag())])}` : ''}</small>
+      <Progress value={engagementProgress(data, level.id, user.id)} />
+      <div className="row">
+        {next && <button className="btn btn-primary" onClick={() => go(`/session/${next.id}`)}>{tr('كمّل')} · <bdi dir="ltr">Session {next.order}</bdi></button>}
+        <button className="btn btn-ghost" onClick={() => go('/materials')}><FileText size={16} /> {tr('الماتيريال')}</button>
       </div>
-    </Card>
-    <Card className="roadmap-card">
-      <SectionTitle title={tr('المستويات')} action={<Badge tone="blue">{levels.length} {tr('مستوى — تصنيف CEFR العالمي')}</Badge>} />
-      {user.subscribed === false && <><div className="note">{tr('تقدر تتصفح كل المستويات من البداية بتقسيمها العالمي — اشترك عشان تفتح كل الجلسات.')}</div>
-        <Card className="shadow-inline"><div className="row between"><span>{tr('🎧 تاسكات يومية هتخليك تتكلم إنجليزي كل يوم وتوصل لهدفك أسرع — ابدأ معانا الشادوينج.')}</span>
-          <SubscribeButtons size="sm" /></div></Card></>}
-      <div className="roadmap-map">
-        {levels.map((l, i) => {
-          const sessions = data.sessions.filter((s) => s.levelId === l.id).sort((a, b) => a.order - b.order);
-          const full = levelFullyOpen(user, l, data.levels);
-          const pct = engagementProgress(data, l.id, user.id);
-          const approved = sessionsDone(data, l.id, user.id).done;
-          return <div key={l.id} className={`rm-level is-open ${l.id === user.levelId ? 'is-current' : ''} ${i % 2 ? 'rm-right' : 'rm-left'}`}>
-            <div className="rm-marker">{i + 1}</div>
-            <div className="rm-body">
-              <div className="between"><strong>{levelLabel(l)}</strong><Badge tone={full ? 'green' : 'muted'}>{levelLabel(l)}</Badge></div>
-              <p className="muted" style={{ margin: '.3rem 0' }}>{l.description}</p>
-              <div className="rm-dots">{sessions.map((s) => { const st = sessionStatus(data, s, user.id).key; return <span key={s.id} className={`rm-dot ${st === 'approved' || st === 'complete' ? 'done' : st === 'progress' || st === 'review' || st === 'done' ? 'active' : ''}`} title={s.title} />; })}</div>
-              {sessions.length
-                ? <div className="muted" style={{ fontSize: '.8rem' }}>{approved} {tr('من')} {sessions.length} {tr('سيشن معتمدة ·')} {pct}{tr('% مكتمل')}</div>
-                : <div className="muted" style={{ fontSize: '.8rem' }}>{tr('🚧 المحتوى قريبًا')}</div>}
-            </div>
-          </div>;
-        })}
-      </div>
-    </Card>
+      <CurrentLevelPicker dark />
+    </section>}
+    <SectionTitle title={tr('السيشنات')} />
+    <div className="course-list">{sessions.map((s) => {
+      const st = view(s);
+      const open = sessionOpen(user, s, data.levels);
+      const finished = ['approved', 'complete'].includes(st.key);
+      const score = sessionScore(data, s, user.id);
+      const date = upcomingDate(s.dueAt);
+      return <button key={s.id} className={`course-row ${s.id === next?.id ? 'is-now' : ''} ${finished ? 'is-done' : ''}`} onClick={() => go(`/session/${s.id}`)}>
+        <span className="course-n">{!open ? <Lock size={16} /> : finished ? <Check size={18} strokeWidth={3} /> : s.id === next?.id ? <Play size={16} fill="currentColor" /> : s.order}</span>
+        <span className="plan-text"><strong><bdi dir="ltr">{s.title}</bdi></strong><small>{[tr('{0} كلمة', [wordCount(s.id)]), date && fmtDay(date)].filter(Boolean).join(' · ')}</small></span>
+        {score.total > 0 ? <b className="course-score" dir="ltr">{score.total}/{score.max}</b> : <Badge tone={open ? statusTone[st.key] : 'muted'}>{!open ? tr('🔒 مقفول') : st.key === 'locked' ? tr('لسه ما بدأتش') : tr(st.label)}</Badge>}
+        <ChevronLeft size={18} className="plan-chev" />
+      </button>;
+    })}</div>
+    <SectionTitle title={tr('كورسات تانية')} />
+    {user.subscribed === false && <div className="note row between"><span>{tr('اشترك عشان تفتح كل الجلسات.')}</span><SubscribeButtons size="sm" /></div>}
+    <div className="course-grid">{levels.filter((l) => l.id !== level?.id).map((l) => {
+      const count = data.sessions.filter((s) => s.levelId === l.id).length;
+      const full = levelFullyOpen(user, l, data.levels);
+      return <div key={l.id} className={`course-card ${full ? '' : 'is-locked'}`}>
+        <div className="between"><strong><bdi dir="ltr">{levelLabel(l)}</bdi></strong>{!count ? <Badge>{tr('قريبًا')}</Badge> : full ? <Badge tone="green">{tr('مفتوح')}</Badge> : <Lock size={16} aria-label={tr('🔒 مقفول')} />}</div>
+        {count > 0 && <small className="muted">{full ? `${sessionsDone(data, l.id, user.id).done} ${tr('من')} ${count} ${tr('سيشن')}` : `${count} ${tr('سيشن')}`}</small>}
+        {count > 0 && full && <Progress value={engagementProgress(data, l.id, user.id)} />}
+      </div>;
+    })}</div>
   </div>;
 }

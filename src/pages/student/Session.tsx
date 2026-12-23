@@ -1,3 +1,5 @@
+import { VideoCard } from '../../components/VideoCard';
+import { SESSION_VIDEOS } from '../../lib/videoSlots';
 import { MORE } from '../../lib/content/more';
 import { MoreTab } from './MoreTab';
 import { VoiceRecorder, useRecordings } from './VoiceRecorder';
@@ -34,6 +36,8 @@ import { tr, uiDir } from '../../lib/i18n';
 const objKind = (t: string): 'rule' | 'use' | 'note' | 'slip' => /^Avoid|mistake/i.test(t) ? 'slip' : /^Learn|new words/i.test(t) ? 'use' : /^Use /i.test(t) ? 'note' : 'rule';
 const OBJ_LABEL = { rule: 'Speaking', use: 'Words', note: 'Grammar', slip: 'Check yourself' } as const;
 
+const partLabel = (key: string) => (key === 'word' ? tr('الكلمات') : key === 'grammar' ? tr('الجرامر') : key === 'pron' ? tr('النطق') : tr('الكويز'));
+
 export function SessionPage({ sessionId }: any) {
   const { user, data, put, remove, grantScore, gradeQuiz, log } = useApp();
   const [tab, setTab] = useState('overview');
@@ -42,10 +46,11 @@ export function SessionPage({ sessionId }: any) {
   const [defs, setDefs] = useState<Record<string, string>>({});
   const [grammarAnswers, setGrammarAnswers] = useState<Record<string, string>>({});
   const [grammarResult, setGrammarResult] = useState<{ marks: Record<string, boolean>; score: number; max: number } | null>(null);
+  const [card, setCard] = useState(0); // phones show one word card at a time
   const [yg, setYg] = useState<{ word: string; accent: string } | null>(null);
   const [wordAnswers, setWordAnswers] = useState<Record<string, string>>({});
   const [wordResult, setWordResult] = useState<{ marks: Record<string, boolean>; score: number; max: number } | null>(null);
-  useEffect(() => { setGrammarResult(null); setGrammarAnswers({}); setWordAnswers({}); setWordResult(null); setYg(null); setSeen(['overview']); setTab('overview'); setGSlide(0); }, [sessionId]);
+  useEffect(() => { setGrammarResult(null); setGrammarAnswers({}); setWordAnswers({}); setWordResult(null); setYg(null); setSeen(['overview']); setTab('overview'); setGSlide(0); setCard(0); }, [sessionId]);
   useEffect(() => {
     const main = document.getElementById('app-main') || document.querySelector('.main');
     if (main) main.scrollTo({ top: 0, behavior: 'auto' });
@@ -119,13 +124,13 @@ export function SessionPage({ sessionId }: any) {
   const levelSessions = data.sessions.filter((x: any) => x.levelId === s.levelId).sort((a: any, b: any) => a.order - b.order);
   const labParts = lab ? labPartsForSession(levelSessions.findIndex((x: any) => x.id === s.id), levelSessions.length) : [];
   const tabs = [
-    { id: 'overview', label: 'Overview', done: seen.includes('overview') || stepSaved('overview') },
-    { id: 'vocabulary', label: `Words${words.length ? ` (${words.length})` : ''}`, done: allWordsStudied },
-    { id: 'grammar', label: 'Grammar', done: grammarAll.length > 0 && grammarTaken },
-    ...(lab && labParts.length ? [{ id: 'pronunciation', label: 'Pronunciation', done: seen.includes('pronunciation') || stepSaved('pronunciation') }] : []),
-    { id: 'practice', label: 'Practice', done: seen.includes('practice') || stepSaved('practice') },
-    { id: 'quiz', label: `Quiz (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: sessionQuizTaken },
-    ...(MORE[s.id] ? [{ id: 'more', label: tr('تطوّر أكتر'), done: false }] : []),
+    { id: 'overview', label: tr('الشرح'), done: seen.includes('overview') || stepSaved('overview') },
+    { id: 'vocabulary', label: `${tr('الكلمات')}${words.length ? ` (${words.length})` : ''}`, done: allWordsStudied },
+    { id: 'grammar', label: tr('الجرامر'), done: grammarAll.length > 0 && grammarTaken },
+    ...(lab && labParts.length ? [{ id: 'pronunciation', label: tr('النطق'), done: seen.includes('pronunciation') || stepSaved('pronunciation') }] : []),
+    { id: 'practice', label: tr('التدريب'), done: seen.includes('practice') || stepSaved('practice') },
+    { id: 'quiz', label: `${tr('الكويز')} (${sessionQuiz.length || SESSION_QUIZ_SIZE})`, done: sessionQuizTaken },
+    { id: 'more', label: tr('تطوّر أكتر'), done: false },
   ];
   const tabIdx = tabs.findIndex((t) => t.id === tab);
   const nextTab = tabs[tabIdx + 1];
@@ -178,7 +183,7 @@ export function SessionPage({ sessionId }: any) {
     try {
       const srv = await gradeQuiz(s!.id, 'grammar', Object.fromEntries(grammarAll.map((q) => [q.id, grammarAnswers[q.id] || '']))); // cloud: graded on the server
       if (srv) { setGrammarResult({ marks: srv.marks, score: srv.score, max: srv.max }); await log('grammar-quiz', `${s!.title} · ${srv.score}/${srv.max}`).catch(() => {}); return; }
-    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
+    } catch (e) { console.error('grade failed', e); try { alert(tr('⚠️ الكويز ماتصحّحش — جرّب تاني')); } catch {} return; }
     let score = 0, max = 0;
     const marks: Record<string, boolean> = {};
     const jobs: Promise<any>[] = [];
@@ -199,7 +204,7 @@ export function SessionPage({ sessionId }: any) {
     try {
       const srv = await gradeQuiz(s!.id, 'word', Object.fromEntries(wordQs.map((q) => [q.id, wordAnswers[q.id] || '']))); // cloud: graded on the server
       if (srv) { setWordResult({ marks: srv.marks, score: srv.score, max: srv.max }); await log('word-quiz', `${s!.title} · ${srv.score}/${srv.max}`).catch(() => {}); return; }
-    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
+    } catch (e) { console.error('grade failed', e); try { alert(tr('⚠️ الكويز ماتصحّحش — جرّب تاني')); } catch {} return; }
     let score = 0, max = 0;
     const marks: Record<string, boolean> = {};
     const jobs: Promise<any>[] = [];
@@ -233,7 +238,7 @@ export function SessionPage({ sessionId }: any) {
     {locked && <div className="note">{tr('🔒 تقدر تقرأ كل حاجة في السيشن دي، بس هي مقفولة لحسابك.')}
         {user.subscribed === false && <div className="row" style={{ marginTop: '.6rem' }}><SubscribeButtons size="sm" /></div>}
       </div>}
-    <nav className="steps" dir="ltr" aria-label={tr('خطوات السيشن')}>{tabs.map((t, i) => <button key={t.id} className={`step ${tab === t.id ? 'active' : ''} ${t.done ? 'is-done' : ''}`} onClick={() => openTab(t.id)}>
+    <nav className="steps" dir={uiDir()} aria-label={tr('خطوات السيشن')}>{tabs.map((t, i) => <button key={t.id} className={`step ${tab === t.id ? 'active' : ''} ${t.done ? 'is-done' : ''}`} onClick={() => openTab(t.id)}>
       <span className="step-n">{t.done && tab !== t.id ? <Check size={14} strokeWidth={3} /> : i + 1}</span><span className="step-l">{t.label}</span>
     </button>)}</nav>
     <div className="sess-grid">
@@ -247,11 +252,12 @@ export function SessionPage({ sessionId }: any) {
         <Button onClick={() => go(`/quiz/${s.id}`)} disabled={!sessionQuiz.length || locked}>{!sessionQuiz.length ? tr('مفيش أسئلة لسه') : sessionQuizTaken ? tr('مراجعة الكويز') : tr('ابدأ الكويز')}</Button></div>
     </Card> : <>
       {tab === 'vocabulary' && (words.length > 0 ? <div className="stack">
+        <div className="vocab-nav"><button className="btn btn-ghost" onClick={() => setCard(Math.max(0, card - 1))} disabled={card === 0}>{tr('السابق')}</button><b dir="ltr">{Math.min(card + 1, words.length)} / {words.length}</b><button className="btn btn-ghost" onClick={() => setCard(Math.min(words.length - 1, card + 1))} disabled={card >= words.length - 1}>{tr('الكلمة الجاية')}</button></div>
         <div className="vocab-grid">{words.map((w, n) => {
         const def = defs[w.word] || WORD_MEANINGS[w.word?.toLowerCase()?.trim()]?.definition || '';
         const example = (w.examples || [])[0] || '';
         const known = wordDone(w.word);
-        return <article key={w.id} dir="ltr" className={`vocab-card ltr-scope ${known ? 'is-done' : ''}`}>
+        return <article key={w.id} dir="ltr" className={`vocab-card ltr-scope ${known ? 'is-done' : ''} ${n === card ? 'is-current' : ''}`}>
           <div className="vocab-top">
             <span className="vocab-index">{String(n + 1).padStart(2, '0')}</span>
             <Badge tone="blue">{w.type || 'word'}</Badge>
@@ -274,23 +280,23 @@ export function SessionPage({ sessionId }: any) {
                 title={`Hear “${w.word}” in ${a.label} English`}>{a.label}</button>)}
             </span>
           </div>
-          <button className={`btn vocab-known ${known ? 'btn-ghost' : 'btn-primary'}`} onClick={() => markWord(w.word)} disabled={locked || known}>
+          <button className={`btn vocab-known ${known ? 'btn-ghost' : 'btn-primary'}`} onClick={() => { void markWord(w.word); if (n < words.length - 1) setCard(n + 1); }} disabled={locked || known}>
             {known ? tr('✓ اتذاكرت') : tr('عارف الكلمة دي')}
           </button>
         </article>;
       })}</div>
         {!allWordsStudied && words.length > 0 && <div className="note">{tr('علّم كل الكلمات إنها اتذاكرت عشان يفتح كويز الكلمات.')}</div>}
         {allWordsStudied && wordQs.length > 0 && <Card className="grammar-training ltr-scope">
-          <div className="between"><div><h3 dir="ltr">Words Quiz</h3><small className="muted" dir={uiDir()}>{tr('راجع الكلمات الجديدة بتاعة السيشن دي.')}</small></div><Badge tone="green">{wordQs.length} questions</Badge></div>
+          <div className="between"><div><h3 dir="ltr">Words Quiz</h3><small className="muted" dir={uiDir()}>{tr('راجع الكلمات الجديدة بتاعة السيشن دي.')}</small></div><Badge tone="green">{tr('{0} سؤال', [wordQs.length])}</Badge></div>
           {wordTaken && <div className="note" dir={uiDir()} style={{ marginTop: '.6rem' }}>{tr('الكويز ده اتحل قبل كده (محاولة واحدة) — دي إجاباتك والغلطات متعلّم عليها.')}</div>}
           <div className="stack" style={{ marginTop: '.8rem' }}>{wordQs.map((q, i) => <div key={q.id} className="exercise-item">
-            <div className="between"><strong>{i + 1}. {q.prompt}</strong>{wRes && <Badge tone={wRes.marks[q.id] ? 'green' : 'red'}>{wRes.marks[q.id] ? '✓ Correct' : `✗ ${String(q.correct)}`}</Badge>}</div>
+            <div className="between"><strong>{i + 1}. {q.prompt}</strong>{wRes && <Badge tone={wRes.marks[q.id] ? 'green' : 'red'}>{wRes.marks[q.id] ? tr('✓ صح') : `✗ ${String(q.correct)}`}</Badge>}</div>
             {wRes && !wRes.marks[q.id] && <div className="why-box" dir="rtl">{whyWrong(q as any, s.id, data.dictionary)}</div>}
             {q.options.length ? <div className="row" style={{ flexWrap: 'wrap', marginTop: '.4rem' }}>{q.options.map((o) => <label key={o} className={`quiz-opt ${wAns[q.id] === o ? 'selected' : ''}`}><input type="radio" name={q.id} checked={wAns[q.id] === o} onChange={() => setWordAnswers((a) => ({ ...a, [q.id]: o }))} disabled={locked || wordTaken} style={{ width: 'auto' }} /> <span>{o}</span></label>)}</div>
               : <input value={wAns[q.id] || ''} onChange={(e) => setWordAnswers((a) => ({ ...a, [q.id]: e.target.value }))} placeholder={tr('اكتب الكلمة الناقصة…')} disabled={locked || wordTaken} dir="ltr" />}
           </div>)}</div>
           {!wordTaken && <Button style={{ marginTop: '.8rem' }} onClick={submitWordQuiz} disabled={locked || wordTaken || !wordQs.every((q) => (wAns[q.id] || '').trim())}>{tr('صحح إجابات الكلمات')}</Button>}
-          {wRes && <div className="result-good" style={{ marginTop: '.6rem' }}>Word score: {wRes.score} / {wRes.max}</div>}
+          {wRes && <div className="result-good" style={{ marginTop: '.6rem' }}>{tr('درجة الكلمات:')} {wRes.score} / {wRes.max}</div>}
         </Card>}
       </div> : <Empty title={tr('مفيش كلمات في السيشن دي')} hint={tr('الكلمات هتظهر هنا أول ما تتضاف للديكشنري.')} />)}
       {tab === 'grammar' && <>
@@ -311,27 +317,27 @@ export function SessionPage({ sessionId }: any) {
             </div>)}
           </div>}
           {slides.length > 1 && <div className="grammar-nav" dir="ltr" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.6rem', marginTop: '1rem' }}>
-            <Button variant="ghost" onClick={() => setGSlide(Math.max(0, i - 1))} disabled={i === 0}>← Previous</Button>
+            <Button variant="ghost" onClick={() => setGSlide(Math.max(0, i - 1))} disabled={i === 0}>{tr('السابق')}</Button>
             <span className="muted">{i + 1} / {slides.length}</span>
-            <Button onClick={() => setGSlide(Math.min(slides.length - 1, i + 1))} disabled={i >= slides.length - 1}>Next →</Button>
+            <Button onClick={() => setGSlide(Math.min(slides.length - 1, i + 1))} disabled={i >= slides.length - 1}>{tr('التالي')}</Button>
           </div>}
         </Card>)}</div> : <Empty title={tr('مفيش جرامر لسه')} hint={tr('ملاحظات الجرامر للسيشن دي هتظهر هنا.')} />}
         {grammarAll.length > 0 && <Card className="grammar-training ltr-scope">
-          <div className="between"><div><h3 dir="ltr">Grammar Practice</h3><small className="muted" dir={uiDir()}>{tr('الممارسة بعد الشرح.')}</small></div><Badge tone="green">{grammarAll.length} questions</Badge></div>
+          <div className="between"><div><h3 dir="ltr">Grammar Practice</h3><small className="muted" dir={uiDir()}>{tr('الممارسة بعد الشرح.')}</small></div><Badge tone="green">{tr('{0} سؤال', [grammarAll.length])}</Badge></div>
           {grammarTaken && <div className="note" dir={uiDir()} style={{ marginTop: '.6rem' }}>{tr('الكويز ده اتحل قبل كده (محاولة واحدة) — دي إجاباتك والغلطات متعلّم عليها.')}</div>}
           <div className="stack" style={{ marginTop: '.8rem' }}>{grammarAll.map((q, i) => <div key={q.id} className="exercise-item">
-            <div className="between"><strong>{i + 1}. {q.prompt}</strong>{gRes && <Badge tone={gRes.marks[q.id] ? 'green' : 'red'}>{gRes.marks[q.id] ? '✓ Correct' : `✗ ${String(q.correct)}`}</Badge>}</div>
+            <div className="between"><strong>{i + 1}. {q.prompt}</strong>{gRes && <Badge tone={gRes.marks[q.id] ? 'green' : 'red'}>{gRes.marks[q.id] ? tr('✓ صح') : `✗ ${String(q.correct)}`}</Badge>}</div>
             {gRes && !gRes.marks[q.id] && <div className="why-box" dir="rtl">{whyWrong(q as any, s.id, data.dictionary)}</div>}
             <div className="row" style={{ flexWrap: 'wrap', marginTop: '.4rem' }}>{q.options.map((o) => <label key={o} className={`quiz-opt ${gAns[q.id] === o ? 'selected' : ''}`}><input type="radio" name={q.id} checked={gAns[q.id] === o} onChange={() => setGrammarAnswers((a) => ({ ...a, [q.id]: o }))} disabled={locked || grammarTaken} style={{ width: 'auto' }} /> <span>{o}</span></label>)}</div>
           </div>)}</div>
           {!grammarTaken && <Button style={{ marginTop: '.8rem' }} onClick={submitGrammar} disabled={locked || grammarTaken || !grammarAll.every((q) => gAns[q.id])}>{tr('صحح إجابات الجرامر')}</Button>}
-          {gRes && <div className="result-good" style={{ marginTop: '.6rem' }}>Grammar score: {gRes.score} / {gRes.max}</div>}
+          {gRes && <div className="result-good" style={{ marginTop: '.6rem' }}>{tr('درجة الجرامر:')} {gRes.score} / {gRes.max}</div>}
         </Card>}
       </>}
       {tab === 'pronunciation' && lab && <SessionPronunciation sessionId={s.id} lab={lab} parts={labParts} locked={locked} completed={pronDone} onComplete={completePron} onYouGlish={(word) => openYouglish(word)} />}
       {tab === 'practice' && <div className="stack ltr-scope" dir="ltr">
         <Card className="activity-card">
-          <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{talk.length} questions</Badge>} />
+          <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{tr('{0} سؤال', [talk.length])}</Badge>} />
           <p className="muted" dir={uiDir()}>{tr('أسئلة مفتوحة للتدريب — اتكلم بصوت عالي أو سجّل إجابتك تحت كل سؤال، وعلّم على كل سؤال جاوبت عليه. التعليم ده لمتابعتك إنت بس ومش بيتحسب عليه نقط.')}</p>
           {talk.map((q, i) => { const ticked = !!speakRow(i); return <div key={i} className="stack" style={{ gap: '.4rem' }}>
             <label className={`req-item speak-item${ticked ? ' is-ticked' : ''}`}><input type="checkbox" className="speak-check" checked={ticked} onChange={() => void toggleSpeak(i)} disabled={locked} /><span className="req-check">{i + 1}</span><span dir="ltr" className="en" style={{ flex: 1 }}>{q}</span></label>
@@ -339,12 +345,14 @@ export function SessionPage({ sessionId }: any) {
           </div>; })}
         </Card>
       </div>}
-      {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} sessionId={s.id} onYouglish={openYouglish} />}
+      {tab === 'more' && (MORE[s.id] ? <MoreTab more={MORE[s.id]} sessionId={s.id} onYouglish={openYouglish} />
+        : <Card className="stack"><h3>{tr('تطوّر أكتر')}</h3><p className="muted">{tr('تدريب إضافي للسيشن دي قريبًا. لحد ما ينزل، كمّل من المصادر والشادوينج.')}</p><div className="row"><Button onClick={() => go('/resources')}>{tr('افتح المصادر')}</Button><Button variant="ghost" onClick={() => go('/shadowing')}>{tr('افتح الشادوينج')}</Button></div></Card>)}
       {tab === 'overview' && <div className="stack" dir="ltr">
+        <VideoCard key={s.id} youtubeId={SESSION_VIDEOS[s.id]} title={tr('فيديو شرح السيشن')} />
         <article className="brief-card lesson-score">
-          <div className="brief-kicker">Lesson score</div>
+          <div className="brief-kicker" dir={uiDir()}>{tr('درجة الدرس')}</div>
           <h3>{ls.total} / {ls.max}</h3>
-          <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}>{ls.parts.map((p) => <Badge key={p.key} tone={p.got >= p.max && p.max > 0 ? 'green' : 'blue'}>{p.label} {p.got}/{p.max}</Badge>)}</div>
+          <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}>{ls.parts.map((p) => <Badge key={p.key} tone={p.got >= p.max && p.max > 0 ? 'green' : 'blue'}>{partLabel(p.key)} <bdi dir="ltr">{p.got}/{p.max}</bdi></Badge>)}</div>
           <small className="muted" dir={uiDir()}>{tr('خلّص الكلمات والجرامر والنطق وكويز الدرس علشان تاخد 100 من 100.')}</small>
         </article>
         <article className="brief-card">
@@ -367,7 +375,7 @@ export function SessionPage({ sessionId }: any) {
       </Card>
       {nextTab && <div className="next-step">
         <small>{tr('الخطوة الجاية')}</small>
-        <strong dir="ltr">{nextTab.label}</strong>
+        <strong>{nextTab.label}</strong>
         <button className="btn btn-primary" onClick={() => openTab(nextTab.id)}>{tr('كمّل ←')}</button>
       </div>}
       {materialPdf(s) && <Card className="pdf-line">
@@ -380,6 +388,10 @@ export function SessionPage({ sessionId }: any) {
         <a className="btn btn-ghost btn-sm" href={s.driveUrl} target="_blank" rel="noreferrer">{tr('افتح الملف ↗')}</a>
       </Card>}
     </aside>
+    </div>
+    <div className="lesson-bar">
+      <button className="btn btn-ghost" onClick={() => openTab(tabs[tabIdx - 1].id)} disabled={tabIdx <= 0}>{tr('السابق')}</button>
+      {nextTab ? <button className="btn btn-primary" onClick={() => openTab(nextTab.id)}>{tr('التالي')}: {nextTab.label}</button> : <button className="btn btn-primary" onClick={() => go('/roadmap')}>{tr('خلّصت الدرس')}</button>}
     </div>
     {yg && <YouGlishDock word={yg.word} accent={yg.accent} onAccent={(accent) => setYg({ word: yg.word, accent })} onClose={() => setYg(null)} />}
   </div>;

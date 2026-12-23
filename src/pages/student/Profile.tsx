@@ -6,6 +6,9 @@ import { totalScore, subscriptionDaysLeft, arabicDate } from '../../lib/domain';
 import { go } from '../../App';
 import { pushSupported, pushEnabled, enablePush, disablePush } from '../../lib/push';
 import { isStandalone, isIos } from '../../lib/pwa';
+import { AppSettings } from '../../components/Settings';
+import { sessionScore } from '../../lib/sessionScore';
+import { Trophy, Info, GraduationCap, MessageSquareHeart, LogOut, ChevronLeft } from 'lucide-react';
 import { tr, localeTag } from '../../lib/i18n';
 
 
@@ -37,8 +40,26 @@ function PushCard() {
   </Card>;
 }
 
+/** Score of the last five lessons the student has points in, newest first, and the weakest part across them. */
+function LessonReport() {
+  const { user, data } = useApp();
+  if (!user) return null;
+  const last = new Map<string, string>();
+  for (const x of data.scores) {
+    const m = x.studentId === user.id && /^(?:wordquiz|grammar|pron|sessionquiz)-(.+)$/.exec(String(x.refId || ''));
+    const id = m ? m[1].slice(0, -(user.id.length + 1)) : '';
+    if (id && x.createdAt > (last.get(id) || '')) last.set(id, x.createdAt);
+  }
+  const rows = [...last].sort((a, b) => b[1].localeCompare(a[1])).slice(0, 5)
+    .flatMap(([id]) => { const s = data.sessions.find((x) => x.id === id); return s ? [{ s, score: sessionScore(data, s, user.id) }] : []; });
+  return <Card><SectionTitle title={tr('تقريري · آخر 5 دروس')} />
+    {rows.length ? <div className="report">{rows.map(({ s, score }) => <div key={s.id} className="report-row"><bdi dir="ltr">{s.title}</bdi><b dir="ltr">{score.total}/{score.max}</b><span className="progress"><i className="progress-fill" style={{ width: `${Math.min(100, (score.total / (score.max || 1)) * 100)}%`, display: 'block' }} /></span></div>)}</div>
+      : <Empty title={tr('حل أول كويز وهيظهر تقريرك هنا')} />}
+  </Card>;
+}
+
 export function ProfilePage() {
-  const { user, data, resetDemo, demo, saveProfile, changePassword } = useApp();
+  const { user, data, resetDemo, demo, saveProfile, changePassword, logout } = useApp();
   const [name, setName] = useState(user?.name || '');
   const [savingName, setSavingName] = useState(false);
   const [nameMsg, setNameMsg] = useState('');
@@ -68,7 +89,7 @@ export function ProfilePage() {
   }
   return <div className="stack">
     <PageTour id="profile" />
-    <div><h1>{tr('بروفايلي')}</h1></div>
+    <div><h1>{tr('حسابي')}</h1></div>
     <Card className="row" style={{ gap: '1rem' }}>
       <div><h2>{user.name}</h2><div className="muted">{user.email}</div><div className="row" style={{ marginTop: '.4rem' }}><Badge tone="green">{level?.title || '—'}</Badge><Badge>{tr('آخر مستوى:')} {data.levels.find((l) => l.id === user.maxLevelId)?.title || '—'}</Badge></div></div>
     </Card>
@@ -82,6 +103,15 @@ export function ProfilePage() {
         {(expired || soon) && <div className="muted" style={{ marginTop: '.3rem' }}>{tr('تواصل معانا على واتساب علشان تجدّد.')}</div>}
       </Card>;
     })()}
+    <AppSettings />
+    <div className="grid g3"><Stat label={tr('إجمالي النقاط')} value={totalScore(data, user.id)} tone="green" /><Stat label={tr('الشهادات')} value={certs.length} /><Stat label={tr('الكلمات المحفوظة')} value={data.savedWords.filter((w) => w.studentId === user.id).length} /></div>
+    <LessonReport />
+    <nav className="link-list">
+      <a href="#/leaderboard"><Trophy size={20} /><span>{tr('الترتيب')}</span><ChevronLeft size={18} className="plan-chev" /></a>
+      <a href="#/trial"><Info size={20} /><span>{tr('احنا مين')}</span><ChevronLeft size={18} className="plan-chev" /></a>
+      <a href="#/how-to-study"><GraduationCap size={20} /><span>{tr('أذاكر إزاي')}</span><ChevronLeft size={18} className="plan-chev" /></a>
+      <a href="#/testimonials"><MessageSquareHeart size={20} /><span>{tr('آراء طلابنا')}</span><ChevronLeft size={18} className="plan-chev" /></a>
+    </nav>
     <PushCard />
     <Card>
       <SectionTitle title={tr('اسمك')} />
@@ -102,7 +132,6 @@ export function ProfilePage() {
         {pwMsg && <span className="field-hint">{pwMsg}</span>}
       </div>
     </Card>
-    <div className="grid g3"><Stat label={tr('إجمالي النقاط')} value={totalScore(data, user.id)} tone="green" /><Stat label={tr('الشهادات')} value={certs.length} /><Stat label={tr('الكلمات المحفوظة')} value={data.savedWords.filter((w) => w.studentId === user.id).length} /></div>
     <Card><SectionTitle title={tr('سجل النقاط')} />
       {recent.length ? <div className="stack">{recent.map((s) => <div key={s.id} className="row between"><span>{s.source}</span><span className="row"><strong>+{s.points}</strong><small className="muted">{fmtDate(s.createdAt)}</small></span></div>)}</div> : <Empty title={tr('مفيش نقاط لسه')} />}
     </Card>
@@ -113,5 +142,6 @@ export function ProfilePage() {
     <Card><SectionTitle title={tr('شهاداتي')} />
       {certs.length ? certs.map((c) => <div key={c.id} className="row between"><span>{c.levelIds.join(', ')}</span><Badge tone="green">{c.number}</Badge></div>) : <Empty title={tr('مفيش شهادة لسه')} hint={tr('الشهادة بتطلع بعد ما الأدمن يعتمد إكمال المستوى.')} />}
     </Card>
+    <button className="btn btn-ghost" onClick={() => { logout(); go('/'); }}><LogOut size={16} /> {tr('تسجيل الخروج')}</button>
   </div>;
 }

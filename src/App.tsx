@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import CompleteProfile from './pages/CompleteProfile';
 import { needsProfileCompletion } from './lib/profileRules';
 import { Layout } from './components/Layout';
-import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, MaterialsPage } from './pages/student';
+import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, MaterialsPage, TrainPage } from './pages/student';
 import TrialPage from './pages/Trial';
 import ResetPassword from './pages/ResetPassword';
 import { openedFromRecoveryLink, sbOnPasswordRecovery } from './lib/supabase';
@@ -90,6 +90,7 @@ export default function App() {
   } else {
     switch (parts[0]) {
       case 'roadmap': page = <Roadmap />; break;
+      case 'train': page = <TrainPage />; break;
       case 'materials': page = <MaterialsPage />; break;
       case 'session': page = <SessionPage sessionId={parts[1]} />; break;
       case 'quiz': page = <QuizPage sessionId={parts[1]} />; break;
