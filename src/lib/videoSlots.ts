@@ -11,12 +11,26 @@ export const HOWTO_VIDEO: { youtubeId: string; title: string } = {
   title: 'اذاكر ازاي',
 };
 
-// فيديو شرح كل سيشن. المفتاح هو id السيشن (مثال: 'l4-s1') والقيمة معرف فيديو اليوتيوب.
+/** short: true للفيديو الطولي (YouTube Shorts)، ومن غيرها يبقى فيديو عرضي عادي. */
+export type LessonVideo = { youtubeId: string; short?: boolean };
+
+// فيديو شرح كل سيشن. المفتاح هو id السيشن (مثال: 'l4-s1').
 // أي سيشن مش مكتوبة هنا بيظهر مكان الفيديو بتاعها بكلمة «قريبًا».
-export const SESSION_VIDEOS: Record<string, string> = {};
+export const SESSION_VIDEOS: Record<string, LessonVideo> = {
+  // E1
+  'l1-s1': { youtubeId: 'r_fAb5x9OVY', short: true },
+  'l1-s2': { youtubeId: 'BgF7uP__5pg', short: true },
+  'l1-s3': { youtubeId: 'Sp8mPW6tv50', short: true },
+  'l1-s4': { youtubeId: 'yuPad1vLBuY', short: true },
+  'l1-s5': { youtubeId: 'f9sXOGdhcZI', short: true },
+  'l1-s6': { youtubeId: 'EvtG9y4gzGg', short: true },
+  'l1-s7': { youtubeId: 'UJV7Ztnpdw8', short: true },
+};
 
 // فيديو شرح كل ليفل (صفحة «شرح الليفل»). المفتاح هو id الليفل (مثال: 'l4').
-export const LEVEL_VIDEOS: Record<string, string> = {};
+export const LEVEL_VIDEOS: Record<string, LessonVideo> = {
+  l1: { youtubeId: 'JLY_E98CQ2U', short: true }, // E1
+};
 
 export type ShadowVideo = { title: string; youtubeId: string };
 

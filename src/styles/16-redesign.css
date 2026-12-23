@@ -328,3 +328,6 @@ html[dir] .support .support-hint{left:auto;right:0}
   html[dir="ltr"] body:has(.support) .float-stack:not(.split){right:1.2rem}
 }
 @media(min-width:1180px){html[dir="rtl"] body:has(.lesson) .float-stack:not(.split){bottom:1.2rem}.lesson-side{padding-bottom:6rem}}
+
+/* a Short plays upright: full width on phones, as tall as the screen allows on bigger ones */
+.video-frame.is-short{aspect-ratio:9/16;margin-inline:auto;width:min(100%,calc((100vh - 230px)*9/16));min-width:min(100%,300px);border-radius:22px}
