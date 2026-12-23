@@ -36,9 +36,9 @@ export function QuizPage({ sessionId }: any) {
     }
     setResult({ auto, max, pending, marks, answers: { ...answers } });
     const qPts = proportionalScore(auto, max, scoreRule(data.settings.scoreRules, 'sessionQuiz'));
-    if (qPts > 0) jobs.push(grantScore(user!.id, 'quiz', qPts, `sessionquiz-${s!.id}-${user!.id}`));
-    jobs.push(log('quiz-submit', s!.title));
-    await Promise.allSettled(jobs);
+    await Promise.allSettled(jobs); // the server only accepts points backed by saved attempts
+    if (qPts > 0) await grantScore(user!.id, 'quiz', qPts, `sessionquiz-${s!.id}-${user!.id}`).catch(() => {});
+    await log('quiz-submit', s!.title).catch(() => {});
   }
 
   const view = result || (prior ? { auto: prior.score, max: prior.max, pending: Object.values(prior.pending).filter(Boolean).length, marks: prior.marks, answers: prior.answers } : null);
