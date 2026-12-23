@@ -9,7 +9,7 @@ import { priorFor, correctText } from '../../lib/review';
 import { tr, uiDir } from '../../lib/i18n';
 
 export function QuizPage({ sessionId }: any) {
-  const { user, data, put, grantScore, log } = useApp();
+  const { user, data, put, grantScore, gradeQuiz, log } = useApp();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<any>(null);
   const s = data.sessions.find((x) => x.id === sessionId);
@@ -22,6 +22,10 @@ export function QuizPage({ sessionId }: any) {
 
   async function submit() {
     if (prior) return;
+    try {
+      const srv = await gradeQuiz(s!.id, 'quiz', Object.fromEntries(qs.map((q) => [q.id, answers[q.id] || '']))); // cloud: graded on the server
+      if (srv) { setResult({ auto: srv.score, max: srv.max, pending: 0, marks: srv.marks, answers: { ...answers } }); await log('quiz-submit', s!.title).catch(() => {}); return; }
+    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
     let auto = 0, max = 0, pending = 0;
     const jobs: Promise<any>[] = [];
     const marks: Record<string, boolean> = {};
@@ -36,9 +40,9 @@ export function QuizPage({ sessionId }: any) {
     }
     setResult({ auto, max, pending, marks, answers: { ...answers } });
     const qPts = proportionalScore(auto, max, scoreRule(data.settings.scoreRules, 'sessionQuiz'));
-    if (qPts > 0) jobs.push(grantScore(user!.id, 'quiz', qPts, `sessionquiz-${s!.id}-${user!.id}`));
-    jobs.push(log('quiz-submit', s!.title));
-    await Promise.allSettled(jobs);
+    await Promise.allSettled(jobs); // the server only accepts points backed by saved attempts
+    if (qPts > 0) await grantScore(user!.id, 'quiz', qPts, `sessionquiz-${s!.id}-${user!.id}`).catch(() => {});
+    await log('quiz-submit', s!.title).catch(() => {});
   }
 
   const view = result || (prior ? { auto: prior.score, max: prior.max, pending: Object.values(prior.pending).filter(Boolean).length, marks: prior.marks, answers: prior.answers } : null);

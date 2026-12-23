@@ -112,6 +112,14 @@ export async function sbUpsertRecord(collectionName: string, record: any): Promi
   if (error) throw error;
 }
 
+// تصحيح الكويزات على الخادم: المتصفح يبعت الإجابات بس، والخادم بيصحّح ويسجّل المحاولات والنقط.
+export async function sbGradeQuiz(session: string, kind: 'word' | 'grammar' | 'quiz' | 'pron', answers: Record<string, string>): Promise<{ score: number; max: number; points: number; firstTime: boolean; marks: Record<string, boolean> }> {
+  if (!sb) throw new Error('not connected');
+  const { data, error } = await sb.rpc('grade_quiz', { p_session: session, p_kind: kind, p_answers: answers });
+  if (error) throw error;
+  return data as any;
+}
+
 export async function sbDeleteRecord(collectionName: string, id: string): Promise<void> {
   if (!sb) return;
   const { error } = await sb.rpc('delete_student_record', { p_key: collectionName, p_id: id });

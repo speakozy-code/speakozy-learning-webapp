@@ -169,7 +169,7 @@ export function scoreLevelId(data: AppData, s: { studentId: string; refId: strin
   const sessionLevel = (id: string) => data.sessions.find((x) => x.id === id)?.levelId || null;
   const clipLevel = (id: string) => (data.listenClips || []).find((c) => c.id === id)?.levelId || null;
   let m: RegExpMatchArray | null;
-  if ((m = ref.match(/^(?:grammar|wordquiz|sessionquiz)-(.+)$/))) return sessionLevel(m[1]);
+  if ((m = ref.match(/^(?:grammar|wordquiz|sessionquiz|pron)-(.+)$/))) return sessionLevel(m[1]);
   if ((m = ref.match(/^exam-(.+)$/))) return data.levels.some((l) => l.id === m![1]) ? m[1] : null;
   if ((m = ref.match(/^shadow-line-(.+)-\d+$/))) return clipLevel(m[1]);
   if ((m = ref.match(/^shadow-done-(.+)$/))) return clipLevel(m[1]);
@@ -184,6 +184,19 @@ export function scoreLevelId(data: AppData, s: { studentId: string; refId: strin
 /** Points the student earned inside one level (quizzes, approved exercises, tasks, shadowing). */
 export function levelScore(data: AppData, studentId: string, levelId: string) {
   return data.scores.filter((s) => s.studentId === studentId && scoreLevelId(data, s) === levelId).reduce((sum, s) => sum + s.points, 0);
+}
+
+/** One lesson is worth 100: words 25 + grammar 25 + pronunciation 25 + lesson quiz 25 (the four rules in settings). */
+export function lessonScore(data: AppData, studentId: string, sessionId: string, rules?: Record<string, number>, hasPron = true) {
+  const r = rules || data.settings.scoreRules;
+  const pts = (ref: string) => data.scores.filter((x) => x.studentId === studentId && x.refId === `${ref}-${sessionId}-${studentId}`).reduce((a, x) => a + x.points, 0);
+  const parts = [
+    { key: 'word', label: 'Words', got: pts('wordquiz'), max: scoreRule(r, 'wordQuiz') },
+    { key: 'grammar', label: 'Grammar', got: pts('grammar'), max: scoreRule(r, 'grammarQuiz') },
+    { key: 'pron', label: 'Pronunciation', got: pts('pron'), max: hasPron ? scoreRule(r, 'pronunciation') : 0 },
+    { key: 'quiz', label: 'Lesson quiz', got: pts('sessionquiz'), max: scoreRule(r, 'sessionQuiz') },
+  ];
+  return { parts, total: parts.reduce((a, p) => a + p.got, 0), max: parts.reduce((a, p) => a + p.max, 0) };
 }
 
 export function totalScore(data: AppData, studentId: string) {
@@ -209,7 +222,7 @@ export function proportionalScore(score: number, max: number, base: number) {
 }
 
 /** Score-rule values with safe defaults for settings saved before a key existed. */
-export const DEFAULT_SCORE_RULES: Record<string, number> = { study: 0, exercise: 0, wordQuiz: 10, grammarQuiz: 10, sessionQuiz: 30, levelQuiz: 50, taskPending: 1, taskApproved: 5, speakingExercise: 5, writingExercise: 5, shadowLine: 1, shadowDone: 10 };
+export const DEFAULT_SCORE_RULES: Record<string, number> = { study: 0, exercise: 0, wordQuiz: 25, grammarQuiz: 25, sessionQuiz: 25, pronunciation: 25, levelQuiz: 50, taskPending: 1, taskApproved: 5, speakingExercise: 5, writingExercise: 5, shadowLine: 1, shadowDone: 10 };
 export const scoreRule = (rules: Record<string, number> | undefined, key: string) => rules?.[key] ?? DEFAULT_SCORE_RULES[key] ?? 0;
 
 export function addScoreOnce(data: AppData, score: { studentId: string; source: string; points: number; refId: string }) {

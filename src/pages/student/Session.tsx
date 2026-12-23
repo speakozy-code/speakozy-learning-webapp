@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, fmtDate } from '../../components/UI';
 import { isSubscribed } from '../../lib/subscription';
-import { upcomingDate, sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
+import { upcomingDate, sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, lessonScore, uid, today } from '../../lib/domain';
 import { go } from '../../App';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { WORD_MEANINGS } from '../../lib/wordMeanings';
@@ -35,7 +35,7 @@ const objKind = (t: string): 'rule' | 'use' | 'note' | 'slip' => /^Avoid|mistake
 const OBJ_LABEL = { rule: 'Speaking', use: 'Words', note: 'Grammar', slip: 'Check yourself' } as const;
 
 export function SessionPage({ sessionId }: any) {
-  const { user, data, put, remove, grantScore, log } = useApp();
+  const { user, data, put, remove, grantScore, gradeQuiz, log } = useApp();
   const [tab, setTab] = useState('overview');
   const [gSlide, setGSlide] = useState(0);
   const [seen, setSeen] = useState<string[]>(['overview']);
@@ -130,6 +130,20 @@ export function SessionPage({ sessionId }: any) {
   const tabIdx = tabs.findIndex((t) => t.id === tab);
   const nextTab = tabs[tabIdx + 1];
   const openTab = (id: string) => { setTab(id); setSeen((x) => (x.includes(id) ? x : [...x, id])); };
+  const pronDone = done.includes(`pron:${s.id}`);
+  async function completePron(correct: number, total: number, answers?: Record<string, string>) {
+    if (locked || pronDone) return;
+    if (answers && total > 0) {
+      try {
+        const srv = await gradeQuiz(s!.id, 'pron', answers); // cloud: graded on the server
+        if (srv) { await put('progress', { studentId: user!.id, sessionId: s!.id, sectionId: `pron:${s!.id}`, completedAt: today() }); return; }
+      } catch (e) { console.error('grade failed', e); return; }
+    }
+    const pts = total > 0 ? proportionalScore(correct, total, scoreRule(data.settings.scoreRules, 'pronunciation')) : scoreRule(data.settings.scoreRules, 'pronunciation');
+    await put('progress', { studentId: user!.id, sessionId: s!.id, sectionId: `pron:${s!.id}`, completedAt: today() });
+    if (pts > 0) await grantScore(user!.id, 'pronunciation', pts, `pron-${s!.id}-${user!.id}`).catch(() => {});
+  }
+  const ls = lessonScore(data, user.id, s.id, undefined, labParts.some((x: any) => x.kind === 'rule'));
   async function markWord(w: string) {
     if (locked || wordDone(w)) return;
     await put('progress', { studentId: user!.id, sessionId: s!.id, sectionId: wordProgressId(w), completedAt: today() });
@@ -161,6 +175,10 @@ export function SessionPage({ sessionId }: any) {
   }
   async function submitGrammar() {
     if (locked || !grammarAll.length || grammarTaken) return;
+    try {
+      const srv = await gradeQuiz(s!.id, 'grammar', Object.fromEntries(grammarAll.map((q) => [q.id, grammarAnswers[q.id] || '']))); // cloud: graded on the server
+      if (srv) { setGrammarResult({ marks: srv.marks, score: srv.score, max: srv.max }); await log('grammar-quiz', `${s!.title} · ${srv.score}/${srv.max}`).catch(() => {}); return; }
+    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
     let score = 0, max = 0;
     const marks: Record<string, boolean> = {};
     const jobs: Promise<any>[] = [];
@@ -172,12 +190,16 @@ export function SessionPage({ sessionId }: any) {
     }
     setGrammarResult({ marks, score, max }); // show the result immediately, save in the background
     const gPts = proportionalScore(score, max, scoreRule(data.settings.scoreRules, 'grammarQuiz'));
-    if (gPts > 0) jobs.push(grantScore(user!.id, 'grammar', gPts, `grammar-${s!.id}-${user!.id}`));
-    jobs.push(log('grammar-quiz', `${s!.title} · ${score}/${max}`));
-    await Promise.allSettled(jobs);
+    await Promise.allSettled(jobs); // the server only accepts points backed by saved attempts
+    if (gPts > 0) await grantScore(user!.id, 'grammar', gPts, `grammar-${s!.id}-${user!.id}`).catch(() => {});
+    await log('grammar-quiz', `${s!.title} · ${score}/${max}`).catch(() => {});
   }
   async function submitWordQuiz() {
     if (locked || !wordQs.length || wordTaken) return;
+    try {
+      const srv = await gradeQuiz(s!.id, 'word', Object.fromEntries(wordQs.map((q) => [q.id, wordAnswers[q.id] || '']))); // cloud: graded on the server
+      if (srv) { setWordResult({ marks: srv.marks, score: srv.score, max: srv.max }); await log('word-quiz', `${s!.title} · ${srv.score}/${srv.max}`).catch(() => {}); return; }
+    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
     let score = 0, max = 0;
     const marks: Record<string, boolean> = {};
     const jobs: Promise<any>[] = [];
@@ -189,9 +211,9 @@ export function SessionPage({ sessionId }: any) {
     }
     setWordResult({ marks, score, max });
     const wPts = proportionalScore(score, max, scoreRule(data.settings.scoreRules, 'wordQuiz'));
-    if (wPts > 0) jobs.push(grantScore(user!.id, 'word', wPts, `wordquiz-${s!.id}-${user!.id}`));
-    jobs.push(log('word-quiz', `${s!.title} · ${score}/${max}`));
-    await Promise.allSettled(jobs);
+    await Promise.allSettled(jobs); // the server only accepts points backed by saved attempts
+    if (wPts > 0) await grantScore(user!.id, 'word', wPts, `wordquiz-${s!.id}-${user!.id}`).catch(() => {});
+    await log('word-quiz', `${s!.title} · ${score}/${max}`).catch(() => {});
   }
   const doneParts = done.filter((d) => d.startsWith(`${s.id}-`) || d.startsWith('word:')).length;
   const speakRow = (i: number) => data.progress.find((p) => p.studentId === user.id && p.sessionId === s.id && p.sectionId === speakProgressId(s.id, i));
@@ -306,7 +328,7 @@ export function SessionPage({ sessionId }: any) {
           {gRes && <div className="result-good" style={{ marginTop: '.6rem' }}>Grammar score: {gRes.score} / {gRes.max}</div>}
         </Card>}
       </>}
-      {tab === 'pronunciation' && lab && <SessionPronunciation lab={lab} parts={labParts} locked={locked} onYouGlish={(word) => openYouglish(word)} />}
+      {tab === 'pronunciation' && lab && <SessionPronunciation sessionId={s.id} lab={lab} parts={labParts} locked={locked} completed={pronDone} onComplete={completePron} onYouGlish={(word) => openYouglish(word)} />}
       {tab === 'practice' && <div className="stack ltr-scope" dir="ltr">
         <Card className="activity-card">
           <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{talk.length} questions</Badge>} />
@@ -319,6 +341,12 @@ export function SessionPage({ sessionId }: any) {
       </div>}
       {tab === 'more' && MORE[s.id] && <MoreTab more={MORE[s.id]} sessionId={s.id} onYouglish={openYouglish} />}
       {tab === 'overview' && <div className="stack" dir="ltr">
+        <article className="brief-card lesson-score">
+          <div className="brief-kicker">Lesson score</div>
+          <h3>{ls.total} / {ls.max}</h3>
+          <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}>{ls.parts.map((p) => <Badge key={p.key} tone={p.got >= p.max && p.max > 0 ? 'green' : 'blue'}>{p.label} {p.got}/{p.max}</Badge>)}</div>
+          <small className="muted" dir={uiDir()}>{tr('خلّص الكلمات والجرامر والنطق وكويز الدرس علشان تاخد 100 من 100.')}</small>
+        </article>
         <article className="brief-card">
           <div className="brief-kicker">Objectives</div>
           <h3>Lesson objectives</h3>
