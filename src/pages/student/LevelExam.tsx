@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Lock, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, MessageCircle, X } from 'lucide-react';
 import { useApp } from '../../lib/store';
-import { Card, Button, Badge, Empty } from '../../components/UI';
+import { Card, Button, Badge, Empty, SectionTitle } from '../../components/UI';
 import { LessonSide } from '../../components/LessonSide';
 import { SubscribeButtons } from '../../components/Upsell';
 import { gradeQuestion, levelLabel, proportionalScore, scoreRule, today, uid } from '../../lib/domain';
 import { continueSession, examStatus, levelSize } from '../../lib/sessionDone';
-import { examAttemptId, examPlaceId, examQuestions } from '../../lib/levelExam';
+import { examAttemptId, examPlaceId, examQuestions, examWhy, type ExamQuestion } from '../../lib/levelExam';
 import { readPlace, savePlace } from '../../lib/lessonPlace';
 import { priorFor } from '../../lib/review';
 import { waLink } from '../../lib/contact';
@@ -81,6 +81,7 @@ function ExamPlayer({ levelId }: { levelId: string }) {
 
   const right = (list: typeof qs) => list.filter((x) => view!.marks[x.id]).length;
   const answered = qs.filter((x) => answers[x.id]).length;
+  const score = view ? right(qs) : 0;
   const last = at === qs.length - 1;
   const pct = view ? 100 : Math.round((answered / qs.length) * 100);
   const title = tr('امتحان التقييم');
@@ -95,8 +96,18 @@ function ExamPlayer({ levelId }: { levelId: string }) {
       </header>
       <div className="lesson-slide" key={view ? 'result' : started ? at : 'intro'}>
         {view ? <div className="stack">
-          <QuizReview title={title} qs={qs} view={view} sessionId={(x) => (x as (typeof qs)[number]).sid}
-            extra={<div className="row"><Badge tone="blue">{tr('الجرامر')} <bdi dir="ltr">{right(grammar)}/{grammar.length}</bdi></Badge><Badge tone="blue">{tr('الكلمات')} <bdi dir="ltr">{right(words)}/{words.length}</bdi></Badge></div>} />
+          <QuizReview title={title} qs={qs} view={view} sessionId="" why={(x) => examWhy(x as ExamQuestion, view.answers[x.id] || '', data.dictionary)}
+            head={<>
+              <Card className="quiz-result exam-result">
+                <h2>{title}</h2>
+                <p><strong><bdi>{user.name}</bdi></strong><br /><bdi dir="ltr">{levelLabel(level)}</bdi></p>
+                <b dir="ltr">{score} / {qs.length}</b>
+                <div className="row"><Badge tone="blue">{tr('الجرامر')} <bdi dir="ltr">{right(grammar)}/{grammar.length}</bdi></Badge><Badge tone="blue">{tr('الكلمات')} <bdi dir="ltr">{right(words)}/{words.length}</bdi></Badge></div>
+                <p className="exam-send">{tr('خُد سكرين شوت للنتيجة وابعتها للمدرس، علشان يبعتلك نتيجة تقييم الليفل.')}</p>
+                <a className="btn btn-primary" target="_blank" rel="noreferrer" href={waLink(tr('أنا {0}، خلّصت امتحان التقييم بتاع {1} وجبت {2} من {3} (الجرامر {4}، الكلمات {5}). دي صورة النتيجة:', [user.name, level.title, score, qs.length, `${right(grammar)}/${grammar.length}`, `${right(words)}/${words.length}`]))}><MessageCircle size={19} /> {tr('ابعت النتيجة للمدرس على واتساب')}</a>
+              </Card>
+              {score < qs.length ? <SectionTitle title={tr('غلطاتك وشرحها ({0})', [qs.length - score])} /> : <Card className="quiz-result"><h3>{tr('ممتاز! كله صح.')}</h3></Card>}
+            </>} />
         </div> : !started ? <Card className="gate-card">
           <h1>{title}</h1>
           <p><bdi dir="ltr">{levelLabel(level)}</bdi></p>

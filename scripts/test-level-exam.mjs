@@ -4,10 +4,12 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
 import { LEVEL_EXAMS } from '../src/lib/content/levelExams.ts';
-import { examQuestions, examAttemptId, examResult } from '../src/lib/levelExam.ts';
+import { examQuestions, examAttemptId, examResult, examWhy, taughtWord } from '../src/lib/levelExam.ts';
 import { continueSession, examStatus, finishedCount, levelSize } from '../src/lib/sessionDone.ts';
 import { getBank, questionKey } from '../src/lib/questionBank.ts';
-import { whyWrong } from '../src/lib/reasons.ts';
+import { LEVEL_EXAM_WHY } from '../src/lib/content/levelExamWhy.ts';
+import { mergeWords } from '../src/lib/wordFixes.ts';
+import { UNIT_WORDS } from '../src/lib/unitWords.ts';
 import { wordProgressId } from '../src/lib/domain.ts';
 
 let n = 0;
@@ -48,8 +50,16 @@ t('the right word of every word question is taught in the session it reviews', (
   }
   assert.deepEqual(missing, []);
 });
-t('every mistake gets an explanation with the right answer', () => {
-  for (const id of Object.keys(LEVEL_EXAMS)) for (const q of examQuestions(id)) assert.ok(whyWrong(q, q.sid, C.dictionary).includes(q.correct), q.id);
+t('every mistake is explained: a written reason for grammar, the taught meaning for words', () => {
+  const dict = mergeWords(UNIT_WORDS, C.dictionary);
+  for (const id of Object.keys(LEVEL_EXAMS)) {
+    assert.equal(LEVEL_EXAM_WHY[id].length, 15, id);
+    for (const q of examQuestions(id)) {
+      const text = examWhy(q, q.options.find((o) => o !== q.correct), dict);
+      assert.ok(text.includes(q.correct) && !text.includes('undefined'), q.id);
+      if (q.scope === 'word') assert.ok(taughtWord(q.correct, q.sid, dict)?.arabic, `${q.id} has no meaning`);
+    }
+  }
 });
 t('closed until every session is complete, or opened by the admin; taken once', () => {
   const user = { id: 'u1', role: 'student', levelId: 'l1', maxLevelId: 'l1', subscribed: true };

@@ -817,5 +817,10 @@ export const EN: Record<string, string> = {
   "الأسئلة على الليفل كله. ليك محاولة واحدة، فخُد وقتك. لو خرجت، إجاباتك بتفضل محفوظة على الجهاز ده.": "The questions cover the whole level. You have one attempt, so take your time. If you leave, your answers stay saved on this device.",
   "ابدأ الامتحان": "Start the assessment",
   "سلّم الامتحان": "Submit",
+  "خُد سكرين شوت للنتيجة وابعتها للمدرس، علشان يبعتلك نتيجة تقييم الليفل.": "Take a screenshot of your result and send it to your teacher to get your level assessment result.",
+  "ابعت النتيجة للمدرس على واتساب": "Send the result to the teacher on WhatsApp",
+  "أنا {0}، خلّصت امتحان التقييم بتاع {1} وجبت {2} من {3} (الجرامر {4}، الكلمات {5}). دي صورة النتيجة:": "I'm {0}. I finished the {1} level assessment and scored {2} out of {3} (grammar {4}, words {5}). Here is a picture of my result:",
+  "غلطاتك وشرحها ({0})": "Your mistakes, explained ({0})",
+  "إنما «{0}» معناها: {1}": "But “{0}” means: {1}",
   "خلّصت كل سيشنات الليفل": "You finished every session of the level",
 };

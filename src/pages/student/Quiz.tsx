@@ -21,16 +21,16 @@ export function QuizSlide({ q, value, onPick }: { q: Question; value: string; on
 export type QuizView = { score: number; max: number; marks: Record<string, boolean>; answers: Record<string, string> };
 
 /** Result of a finished quiz: the score, then every mistake with its reason. */
-export function QuizReview({ title, qs, view, sessionId, extra }: { title: string; qs: Question[]; view: QuizView; sessionId: string | ((q: Question) => string); extra?: React.ReactNode }) {
+export function QuizReview({ title, qs, view, sessionId, head, why }: { title: string; qs: Question[]; view: QuizView; sessionId: string; /** replaces the plain score card */ head?: React.ReactNode; why?: (q: Question) => string }) {
   const { data } = useApp();
   const right = qs.filter((q) => view.marks[q.id]).length;
   const wrong = qs.filter((q) => !view.marks[q.id]);
   return <div className="stack">
-    <Card className="quiz-result"><h2>{title}</h2><b dir="ltr">{right} / {qs.length}</b>{extra}<small>{wrong.length ? tr('راجع الغلطات تحت وبعدين كمّل.') : tr('ممتاز! كله صح.')}</small></Card>
+    {head || <Card className="quiz-result"><h2>{title}</h2><b dir="ltr">{right} / {qs.length}</b><small>{wrong.length ? tr('راجع الغلطات تحت وبعدين كمّل.') : tr('ممتاز! كله صح.')}</small></Card>}
     {wrong.map((q) => <Card key={q.id} className="ltr-scope">
       <div className="between"><strong dir="ltr" className="en" style={{ textAlign: 'left' }}>{qs.indexOf(q) + 1}. {q.prompt}</strong><Badge tone="red">{tr('✗ غلط')}</Badge></div>
       <div className="review-lines"><span className="is-wrong"><small>{tr('إجابتك')}</small><bdi>{view.answers[q.id] || '—'}</bdi></span><span className="is-right"><small>{tr('الصح')}</small><bdi>{correctText(q as any)}</bdi></span></div>
-      <div className="why-box" dir="rtl">{whyWrong(q as any, typeof sessionId === 'function' ? sessionId(q) : sessionId, data.dictionary)}</div>
+      <div className="why-box" dir="rtl">{why ? why(q) : whyWrong(q as any, sessionId, data.dictionary)}</div>
     </Card>)}
   </div>;
 }

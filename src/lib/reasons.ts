@@ -12,7 +12,10 @@ const ruleLine = (ar: string) => (ar.split('\n').find((l) => l.startsWith('📌'
 export function whyWrong(q: { id: string; prompt: string; correct: any; scope?: string }, sessionId: string, dictionary: { word: string; arabic?: string; meaning?: string }[] = []): string {
   const correct = Array.isArray(q.correct) ? q.correct.join(' / ') : String(q.correct);
   if (q.scope === 'word') {
-    const entry = dictionary.find((d) => d.word && (q.id.endsWith('-' + d.word) || q.prompt.toLowerCase().includes(d.word.toLowerCase()) || d.word.toLowerCase() === correct.toLowerCase()));
+    // the word the question is about: named in its id, else the answer itself, else a whole word of the prompt
+    const prompt = ` ${q.prompt.toLowerCase().replace(/[^a-z']+/g, ' ')} `;
+    const entry = dictionary.find((d) => d.word && q.id.endsWith('-' + d.word)) || dictionary.find((d) => d.word?.toLowerCase() === correct.toLowerCase())
+      || dictionary.find((d) => d.word && prompt.includes(` ${d.word.toLowerCase()} `));
     const mean = entry?.arabic || entry?.meaning || '';
     return `${tr('✅ الإجابة الصح: {0}', [correct])}${mean ? `\n${tr('معنى «{0}»: {1}', [entry!.word, mean])}` : ''}`;
   }

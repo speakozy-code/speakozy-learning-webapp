@@ -333,3 +333,6 @@ html[dir] .support .support-hint{left:auto;right:0}
 .video-frame.is-short{aspect-ratio:9/16;margin-inline:auto;width:min(100%,calc((100vh - 230px)*9/16));min-width:min(100%,300px);border-radius:22px}
 
 .lesson-top .exam-name{align-self:center;color:var(--ink)}
+.exam-result p{margin:0}
+.exam-result .row{justify-content:center}
+.exam-send{max-width:34ch;font-weight:600;line-height:1.7}
