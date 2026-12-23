@@ -187,13 +187,13 @@ export function levelScore(data: AppData, studentId: string, levelId: string) {
 }
 
 /** One lesson is worth 100: words 25 + grammar 25 + pronunciation 25 + lesson quiz 25 (the four rules in settings). */
-export function lessonScore(data: AppData, studentId: string, sessionId: string, rules?: Record<string, number>) {
+export function lessonScore(data: AppData, studentId: string, sessionId: string, rules?: Record<string, number>, hasPron = true) {
   const r = rules || data.settings.scoreRules;
   const pts = (ref: string) => data.scores.filter((x) => x.studentId === studentId && x.refId === `${ref}-${sessionId}-${studentId}`).reduce((a, x) => a + x.points, 0);
   const parts = [
     { key: 'word', label: 'Words', got: pts('wordquiz'), max: scoreRule(r, 'wordQuiz') },
     { key: 'grammar', label: 'Grammar', got: pts('grammar'), max: scoreRule(r, 'grammarQuiz') },
-    { key: 'pron', label: 'Pronunciation', got: pts('pron'), max: scoreRule(r, 'pronunciation') },
+    { key: 'pron', label: 'Pronunciation', got: pts('pron'), max: hasPron ? scoreRule(r, 'pronunciation') : 0 },
     { key: 'quiz', label: 'Lesson quiz', got: pts('sessionquiz'), max: scoreRule(r, 'sessionQuiz') },
   ];
   return { parts, total: parts.reduce((a, p) => a + p.got, 0), max: parts.reduce((a, p) => a + p.max, 0) };

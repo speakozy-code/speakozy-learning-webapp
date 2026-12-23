@@ -15,13 +15,13 @@ const partLabel = (p: LabPart, total: number) => (p.kind === 'rule' ? tr('الق
 
 /** The session's share of the level's Pronunciation Lab (a rule with Listen & Repeat and its practice, or the read-aloud / discussion / homework).
  *  Practice gives instant right/wrong only: no points. */
-export function SessionPronunciation({ lab, parts, locked, completed = false, onComplete, onYouGlish }: { lab: PronunciationLab; parts: LabPart[]; locked: boolean; completed?: boolean; onComplete?: (correct: number, total: number) => void; onYouGlish: (word: string) => void }) {
+export function SessionPronunciation({ sessionId, lab, parts, locked, completed = false, onComplete, onYouGlish }: { sessionId: string; lab: PronunciationLab; parts: LabPart[]; locked: boolean; completed?: boolean; onComplete?: (correct: number, total: number, answers?: Record<string, string>) => void; onYouGlish: (word: string) => void }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
   // the session's practice questions: finishing all of them earns the pronunciation points (once)
   const practiceIdx = parts.flatMap((p) => (p.kind === 'rule' ? lab.practice.slice(p.rule * 3, p.rule * 3 + 3).map((item, k) => ({ item, i: p.rule * 3 + k })) : []));
   const allAnswered = practiceIdx.length > 0 && practiceIdx.every(({ i }) => picked[i] !== undefined);
   useEffect(() => {
-    if (allAnswered && !completed && !locked) onComplete?.(practiceIdx.filter(({ item, i }) => picked[i] === item.answer).length, practiceIdx.length);
+    if (allAnswered && !completed && !locked) onComplete?.(practiceIdx.filter(({ item, i }) => picked[i] === item.answer).length, practiceIdx.length, Object.fromEntries(practiceIdx.map(({ i }) => [`pron:${sessionId}:${i}`, String(picked[i])])));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allAnswered]);
   const first = parts[0];
@@ -35,8 +35,8 @@ export function SessionPronunciation({ lab, parts, locked, completed = false, on
       {first?.kind === 'rule' && first.rule === 0 && <div className="lab-warmup lab-en" dir="ltr"><strong>Warm up</strong>{lab.warmUp.map((w) => <p key={w}>{w}</p>)}</div>}
     </Card>
 
-    <div className="note" dir={uiDir()}>{completed ? `✅ ${tr('خلّصت النطق في الدرس ده')}` : practiceIdx.length ? tr('جاوب على كل أسئلة التمرين علشان تاخد نقط النطق (25).') : tr('الدرس ده مفيهوش أسئلة نطق. لما تخلّص القراية والواجب اضغط خلّصت.')}
-      {!completed && !practiceIdx.length && !locked && <Button size="sm" onClick={() => onComplete?.(0, 0)} style={{ marginInlineStart: '.6rem' }}>{tr('خلّصت')}</Button>}</div>
+    <div className="note" dir={uiDir()}>{completed ? `✅ ${tr('خلّصت النطق في الدرس ده')}` : practiceIdx.length ? tr('جاوب على كل أسئلة التمرين علشان تاخد نقط النطق (25).') : tr('الدرس ده مفيهوش أسئلة نطق، فالنطق مش داخل في درجة الدرس ده.')}
+      </div>
     {parts.map((part) => {
       if (part.kind === 'rule') {
         const r = part.rule;

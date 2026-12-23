@@ -9,7 +9,7 @@ import { priorFor, correctText } from '../../lib/review';
 import { tr, uiDir } from '../../lib/i18n';
 
 export function QuizPage({ sessionId }: any) {
-  const { user, data, put, grantScore, log } = useApp();
+  const { user, data, put, grantScore, gradeQuiz, log } = useApp();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<any>(null);
   const s = data.sessions.find((x) => x.id === sessionId);
@@ -22,6 +22,10 @@ export function QuizPage({ sessionId }: any) {
 
   async function submit() {
     if (prior) return;
+    try {
+      const srv = await gradeQuiz(s!.id, 'quiz', Object.fromEntries(qs.map((q) => [q.id, answers[q.id] || '']))); // cloud: graded on the server
+      if (srv) { setResult({ auto: srv.score, max: srv.max, pending: 0, marks: srv.marks, answers: { ...answers } }); await log('quiz-submit', s!.title).catch(() => {}); return; }
+    } catch (e) { console.error('grade failed', e); try { alert('⚠️ الكويز ماتصحّحش — جرّب تاني'); } catch {} return; }
     let auto = 0, max = 0, pending = 0;
     const jobs: Promise<any>[] = [];
     const marks: Record<string, boolean> = {};
