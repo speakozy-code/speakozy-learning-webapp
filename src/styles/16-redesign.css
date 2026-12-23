@@ -1,0 +1,160 @@
+/* Student app redesign (Dec 2026): four tabs, side rail on tablet/laptop, large videos, step-by-step lesson.
+   Loaded last. Light is the default palette; dark keeps the tokens of 07-dark-theme.css. */
+html:not([data-theme="dark"]){--bg:#f5f7fa;--card:#fff;--line:#e7ebf0;--muted:#667085;--cream-2:#eef1f5;--shadow:0 4px 18px rgba(11,18,32,.05)}
+html:not([data-theme="dark"]) .tnav-user .profile-menu{--muted:#667085;--line:#e7ebf0;--card:#fff}
+h1,h2,h3,h4,.hero-text,.video-card strong{font-family:var(--font-head)}
+h1,h2,h3{font-weight:600}
+body{line-height:1.65}
+.is-student .btn,.is-student .icon-btn{min-height:44px}
+.is-student .btn-sm{min-height:40px}
+.link-more{background:none;border:0;padding:.5rem;color:var(--green-dark);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+html[dir="ltr"] .plan-chev{transform:scaleX(-1)}
+
+/* ---------- Navigation ---------- */
+.rail{display:none}
+.mobile-nav.is-tabs{padding:.4rem .3rem calc(.4rem + env(safe-area-inset-bottom))}
+.mobile-nav.is-tabs a{min-height:52px;font-size:.78rem;align-content:center}
+.tnav-brand{margin-inline-end:auto}
+@media(min-width:768px){
+  .rail{position:fixed;inset-block:0;inset-inline-start:0;width:96px;z-index:65;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.2rem 0;background:#0b1220;overflow-y:auto}
+  html[data-theme="dark"] .rail{border-inline-end:1px solid var(--line)}
+  .rail-brand img{display:block;width:48px;height:48px;border-radius:14px;margin-bottom:.8rem}
+  .rail a:not(.rail-brand){width:76px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border-radius:16px;color:#9aabc4;font-size:.8rem;text-align:center;line-height:1.3}
+  .rail a:not(.rail-brand):hover{color:#fff}
+  .rail a.active{background:#1b2940;color:#12ce90;font-weight:700}
+  .tnav,.shell.is-student{margin-inline-start:96px}
+  .tnav .tnav-brand{visibility:hidden}
+  .mobile-nav.is-tabs{display:none}
+  .shell.is-student .main{padding-bottom:6rem}
+  html[dir="ltr"] .float-stack:not(.split){left:auto;right:1.2rem}
+  html[dir="rtl"] .float-stack.split{right:calc(96px + .7rem)}
+  html[dir="ltr"] .float-stack.split{left:calc(96px + .7rem)}
+  body:has(.rail) .float-stack{bottom:1.2rem}
+}
+@media(max-width:767px){.tnav-points{display:none}}
+
+/* ---------- Home ---------- */
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.home-top h1{margin:0}
+.week-goal{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:.9rem}
+.week-goal strong{color:var(--green-dark);font-size:1.1rem}
+.week-dots{display:flex;gap:5px}
+.week-dots b{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.week-dots b.on{background:var(--green)}
+.hero-card,.course-hero{background:#0b1220;color:#fff;border-radius:28px;padding:1.6rem}
+html[data-theme="dark"] .hero-card,html[data-theme="dark"] .course-hero{background:#14213a}
+.hero-card{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.hero-card small,.course-hero small{color:#a9b8ce}
+.hero-text{flex:1;min-width:0}
+.hero-text h2{margin:.1rem 0;font-size:clamp(1.3rem,3vw,2rem);overflow-wrap:anywhere}
+.is-student .hero-go{min-height:54px;padding-inline:2rem;font-size:1.08rem;justify-content:center}
+.score-ring{position:relative;flex:none;display:inline-block}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:9}
+.ring-bg{stroke:#2a3a55}.ring-fg{stroke:#12ce90;stroke-linecap:round}
+.ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring-text b{font-size:1.6rem;font-weight:400}
+.home .section-title{margin:0}
+
+/* ---------- Large videos ---------- */
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;max-width:980px}
+.video-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;border:0;border-radius:22px;background:#0b1220;color:#fff;font:inherit;cursor:pointer;overflow:hidden}
+html[data-theme="dark"] .video-card{background:#14213a}
+.video-card strong{position:absolute;bottom:.9rem;inset-inline-start:1.1rem;font-size:1.15rem;font-weight:600}
+.video-play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#12ce90;color:#04231a;transition:transform .15s}
+button.video-card:hover .video-play{transform:scale(1.07)}
+.video-card.is-soon{cursor:default}
+.is-soon .video-play{background:#24334c;color:#9aabc4}
+.video-soon{position:absolute;top:.9rem;inset-inline-start:1rem;padding:.2rem .9rem;border-radius:999px;background:#f5b942;color:#3b2500;font-weight:700;font-size:.9rem}
+
+/* ---------- My courses ---------- */
+.course-hero{display:grid;gap:.9rem}
+.course-hero h2{margin:0;font-size:1.6rem}
+.course-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+html .shell .course-hero .progress{background:#2a3a55}
+.notices:not(:empty){margin-bottom:1.2rem}
+.course-list{display:grid;gap:.6rem}
+.course-row{display:flex;align-items:center;gap:.9rem;width:100%;min-height:68px;padding:.75rem 1rem;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.course-row:hover,.course-row.is-now{border-color:var(--green)}
+.course-row .plan-text strong{overflow-wrap:anywhere}
+.course-n{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--cream-2);color:var(--muted);font-weight:700}
+.is-now .course-n{background:var(--navy);color:#12ce90}
+.is-done .course-n{background:var(--green);color:#04231a}
+.course-score{color:var(--green-dark);white-space:nowrap}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem}
+.course-card{display:grid;gap:.5rem;align-content:start;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.course-card.is-locked{background:var(--cream-2)}
+.course-card.is-locked strong{color:var(--muted)}
+
+/* ---------- Practice hub ---------- */
+.train-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.train-tile{display:flex;flex-direction:column;gap:.8rem;min-height:140px;padding:1.1rem;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink)}
+.train-tile:hover{border-color:var(--green)}
+.train-tile.is-wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:84px}
+.train-tile.is-hero{grid-column:1/-1;background:#0b1220;border-color:#0b1220;color:#fff}
+html[data-theme="dark"] .train-tile.is-hero{background:#14213a}
+.train-tile.is-hero small{color:#a9b8ce}
+.train-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(18,206,144,.14);color:var(--green-dark)}
+.is-hero .train-ic{background:#12ce90;color:#04231a}
+.train-text{flex:1;min-width:0;display:grid;gap:.15rem}
+.train-text strong{font-size:1.02rem}
+
+/* ---------- My account ---------- */
+.settings-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.settings-card>small{grid-column:1/-1}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:15px;background:var(--cream-2)}
+.segmented button{min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+.segmented button.on{background:#0b1220;color:#fff;font-weight:700}
+html[data-theme="dark"] .segmented{background:#0a1322}
+html[data-theme="dark"] .segmented button.on{background:#24334c}
+.link-list{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.link-list a{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:0 1.1rem;font-weight:600}
+.link-list a+a{border-top:1px solid var(--line)}
+.link-list span{flex:1}
+.link-list svg:first-child{color:var(--green-dark)}
+.report{display:grid;gap:.9rem}
+.report-row{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:baseline}
+.report-row .progress{grid-column:1/-1}
+.report-row b{color:var(--green-dark)}
+
+/* ---------- Lesson player ---------- */
+.lesson-bar{display:grid;grid-template-columns:auto 1fr;gap:.7rem}
+.lesson-bar .btn{min-height:52px;justify-content:center;font-size:1.02rem}
+.vocab-nav{display:none}
+.quiz-player{max-width:760px;margin-inline:auto;width:100%}
+.quiz-title{font-size:1.2rem;margin:0}
+.quiz-q{display:block;font-size:1.15rem;font-weight:400;line-height:1.6}
+.quiz-player .quiz-opt{min-height:54px}
+.quiz-dots{display:flex;gap:4px}
+.quiz-dots button{flex:1;min-width:0;height:28px;padding:10px 0;border:0;background:var(--line);background-clip:content-box;border-radius:14px;cursor:pointer}
+.quiz-dots .on{background-color:var(--green)}
+.quiz-dots .now{background-color:var(--ink)}
+@media(min-width:768px){.vocab-grid .vocab-card{display:flex}}
+
+@media(max-width:767px){
+  .hero-go{width:100%}
+  .video-grid,.settings-card{grid-template-columns:1fr}
+  .train-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .week-goal{width:100%}
+  .week-dots{flex:1}.week-dots b{flex:1}
+  /* embedded players use the full width of the screen */
+  .is-student .card>.video-frame{width:calc(100% + 2rem);margin-inline:-1rem;border-radius:12px}
+  .course-row .plan-chev{display:none}
+  /* steps shrink to a progress strip: only the open step keeps its name */
+  .steps{gap:.3rem;overflow:visible;align-items:center}
+  .step{flex:1 1 0;min-width:0;min-height:40px;padding:0;border:0;background:transparent}
+  .step .step-n{width:100%;height:9px;border-radius:5px;font-size:0;background:var(--line)}
+  .step .step-n svg{display:none}
+  .step .step-l{display:none}
+  .step.active,html[data-theme="dark"] .step.active{flex:0 0 auto;padding:.3rem .9rem;border-radius:999px;background:var(--navy)}
+  html[data-theme="dark"] .step.active{background:#24334c}
+  .step.active .step-n{display:none}
+  .step.active .step-l{display:inline}
+  .vocab-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .vocab-grid:has(.is-current) .vocab-card:not(.is-current){display:none}
+  .sess .next-step{display:none}
+  /* inside a lesson or quiz the bottom bar becomes back / next */
+  .lesson-bar{position:fixed;inset-inline:0;bottom:0;z-index:72;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  body:has(.lesson-bar) .mobile-nav.is-tabs,body:has(.lesson-bar) .to-top-btn{display:none}
+  body.yg-open .lesson-bar{display:none}
+}

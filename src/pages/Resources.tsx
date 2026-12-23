@@ -61,7 +61,7 @@ function LinkGrid({ items, label, href }: { items: string[]; label: string; href
 export default function ResourcesPage() {
   return <div className="stack">
     <PageTour id="resources" />
-    <div><h1><Library size={22} /> {tr('المصادر')}</h1>
+    <div><h1><Library size={22} /> {tr('تطوّر أكتر')}</h1>
       <p className="muted">{tr('مصادر إضافية تساعدك تتدرب بره السيشنات: فيديوهات شادوينج وبودكاست إنجليزي.')}</p></div>
 
     <Card>

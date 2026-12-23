@@ -11,6 +11,10 @@ export const HOWTO_VIDEO: { youtubeId: string; title: string } = {
   title: 'اذاكر ازاي',
 };
 
+// فيديو شرح كل سيشن. المفتاح هو id السيشن (مثال: 'l4-s1') والقيمة معرف فيديو اليوتيوب.
+// أي سيشن مش مكتوبة هنا بيظهر مكان الفيديو بتاعها بكلمة «قريبًا».
+export const SESSION_VIDEOS: Record<string, string> = {};
+
 export type ShadowVideo = { title: string; youtubeId: string };
 
 export const SHADOWING_VIDEOS: Record<string, ShadowVideo[]> = {

@@ -18,9 +18,9 @@
 .sub-notice .btn{white-space:nowrap;flex:0 0 auto}
 
 
-:root { --font-arabic: 'Jua', 'IBM Plex Sans Arabic', system-ui, sans-serif; --font-en: 'Jua', system-ui, sans-serif; }
-body { font-family: 'Jua', var(--font-arabic); }
-.en, [dir="ltr"] { font-family: 'Jua', var(--font-en); }
+:root { --font-arabic: 'Jua', 'Vazirmatn', system-ui, sans-serif; --font-head: 'Jua', 'Marhey', system-ui, sans-serif; --font-en: 'Jua', system-ui, sans-serif; }
+body { font-family: var(--font-arabic); }
+.en, [dir="ltr"] { font-family: 'Jua', 'Vazirmatn', system-ui, sans-serif; }
 .study-progress { padding: .9rem 1rem; }
 .progress-track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: .6rem; }
 .progress-track > span { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width 200ms ease; }

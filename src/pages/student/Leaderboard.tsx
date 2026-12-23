@@ -24,9 +24,9 @@ export function LeaderboardPage() {
     {!data.settings.leaderboard.enabled ? <Card><Empty icon="🔒" title={tr('لوحة الأبطال متوقفة حاليًا')} hint={tr('الأدمن قرر يخفيها مؤقتًا.')} /></Card> : <Card>
       {board.length ? <div className="stack">{board.map((b, i) => <div key={b.id} className={`row between section-card ${b.id === user.id ? 'done' : ''}`}>
         <div className="row"><span className="node-num">{i + 1}</span><strong>{b.name}</strong><span className="verified-badge" title={tr('طالب مشترك')}>✓</span>{b.id === user.id && <Badge tone="green">{tr('أنت')}</Badge>}</div>
-        <strong className="green">{b.points} points</strong>
+        <strong className="green">{tr('{0} نقطة', [b.points])}</strong>
       </div>)}</div> : <Empty title={tr('مفيش مشاركين لسه')} />}
     </Card>}
-    {mine > 0 && <div className="note">Your current rank: #{mine}. Changes from the previous period will appear when comparison history is available.</div>}
+    {mine > 0 && <div className="note">{tr('ترتيبك الحالي: #{0}', [mine])}</div>}
   </div>;
 }
