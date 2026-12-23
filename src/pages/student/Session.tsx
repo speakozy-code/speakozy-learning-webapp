@@ -282,7 +282,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
       <div className="lesson-slide" key={`${cur}-${at}`}>
         {slide.t === 'overview' && <div className="stack">
           <h1 className="lesson-title" dir="ltr">{s.title}</h1>
-          <VideoCard key={s.id} youtubeId={SESSION_VIDEOS[s.id]} title={tr('فيديو شرح السيشن')} />
+          <VideoCard key={s.id} {...SESSION_VIDEOS[s.id]} title={tr('فيديو شرح السيشن')} />
           <Card className="lesson-score">
             <div className="between"><h3>{tr('درجة الدرس')}</h3><b dir="ltr">{ls.total} / {ls.max}</b></div>
             <div className="row" style={{ flexWrap: 'wrap', gap: '.4rem' }}>{ls.parts.filter((p) => p.max > 0).map((p) => <Badge key={p.key} tone={p.got >= p.max ? 'green' : 'blue'}>{partLabel(p.key)} <bdi dir="ltr">{p.got}/{p.max}</bdi></Badge>)}</div>

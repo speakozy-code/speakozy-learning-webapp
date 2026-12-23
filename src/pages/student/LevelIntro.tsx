@@ -21,7 +21,7 @@ export function LevelIntroPage({ levelId }: { levelId: string }) {
   return <div className="stack level-intro">
     <button type="button" className="icon-btn" style={{ justifySelf: 'start' }} onClick={() => go('/roadmap')}>{tr('رجوع لكورساتي')}</button>
     <h1><bdi dir="ltr">{levelLabel(level)}</bdi></h1>
-    <VideoCard key={level.id} youtubeId={LEVEL_VIDEOS[level.id]} title={tr('شرح الليفل')} />
+    <VideoCard key={level.id} {...LEVEL_VIDEOS[level.id]} title={tr('شرح الليفل')} />
     <SectionTitle title={tr('خريطة الليفل')} />
     <ol className="level-path">{sessions.map((s) => { const ok = sessionComplete(data, s, user.id); return <li key={s.id} className={ok ? 'is-done' : ''}><span className="path-n">{ok ? <Check size={20} strokeWidth={3} /> : s.order}</span><strong dir="ltr">{s.title}</strong></li>; })}
       {sessions.length > 0 && <li className="path-end"><span className="path-n"><Flag size={20} /></span><strong>{tr('خلّصت الليفل')}</strong></li>}</ol>
