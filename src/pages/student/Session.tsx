@@ -78,7 +78,6 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   const [idx, setIdx] = useState(saved?.idx || 0);
   const [answers, setAnswers] = useState<Record<string, string>>(saved?.answers || {});
   const [results, setResults] = useState<Partial<Record<QuizKind, QuizView>>>({});
-  const [picked, setPicked] = useState<Record<number, number>>({});
   const [defs, setDefs] = useState<Record<string, string>>({});
   const [yg, setYg] = useState<{ word: string; accent: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -111,6 +110,8 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   const labSlides = pronSlides(lab, labParts);
   const labQs = labSlides.flatMap((x) => (x.kind === 'question' ? [x.i] : []));
   const pronDone = done.has(`pron:${s.id}`);
+  const pronKey = (i: number) => `pron:${s.id}:${i}`;
+  const picked: Record<number, number> = Object.fromEntries(labQs.filter((i) => answers[pronKey(i)] !== undefined).map((i) => [i, Number(answers[pronKey(i)])]));
 
   const quizPart = (kind: QuizKind): Slide[] => (!quizQs[kind].length ? [] : view[kind] ? [{ t: 'result', kind }] : quizQs[kind].map((_, n) => ({ t: 'q', kind, n })));
   const slides: Record<StepId, Slide[]> = {
@@ -127,16 +128,18 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   const seen = (id: string) => done.has(stepSeenId(s.id, id));
   const steps = ([
     { id: 'overview', label: tr('الشرح'), done: seen('overview') },
-    { id: 'vocabulary', label: tr('الكلمات'), done: wordsOk && words.length > 0 },
-    { id: 'grammar', label: tr('الجرامر'), done: wordsOk && !!view.grammar },
+    { id: 'vocabulary', label: tr('الكلمات'), done: wordsOk },
+    { id: 'grammar', label: tr('الجرامر'), done: wordsOk && grammarOk },
     ...(labSlides.length ? [{ id: 'pronunciation', label: tr('النطق'), done: pronDone || (!labQs.length && seen('pronunciation')) }] : []),
-    { id: 'practice', label: tr('التحدث'), done: seen('practice') },
     { id: 'quiz', label: tr('الكويز'), done: !!view.quiz },
+    { id: 'practice', label: tr('التحدث'), done: seen('practice') },
     { id: 'more', label: tr('تطوّر أكتر'), done: false },
   ] as { id: StepId; label: string; done: boolean }[]).filter((x) => slides[x.id].length);
   const free = user.role === 'admin';
-  const canOpen = (id: StepId) => free || id === 'overview' || id === 'vocabulary' || (id === 'grammar' ? wordsOk : wordsOk && grammarOk);
+  // strict order: a step opens only when every step before it is finished (a finished step can always be reviewed)
+  const canOpen = (id: StepId) => { const n = steps.findIndex((x) => x.id === id); return free || steps[n]?.done || steps.slice(0, n).every((x) => x.done || x.id === 'overview'); };
   const firstOpen = (id: StepId) => { // reopening a step continues at its first unfinished slide
+    if (id === 'pronunciation' && !pronDone) return Math.max(0, labSlides.findIndex((x) => x.kind === 'question' && picked[x.i] === undefined && Object.keys(picked).length > 0));
     if (id !== 'vocabulary') return 0;
     const n = words.findIndex((w) => !known(w.word));
     return n >= 0 ? n : view.word ? 0 : words.length;
@@ -202,17 +205,19 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
     } catch (e) { console.error('grade failed', e); try { alert(tr('⚠️ الكويز ماتصحّحش — جرّب تاني')); } catch {} }
     finally { setBusy(false); }
   }
-  async function pickPron(i: number, k: number) {
-    const all = { ...picked, [i]: k };
-    setPicked(all);
+  async function finishPron(all: Record<number, number>) {
     if (pronDone || !lab || !labQs.every((x) => all[x] !== undefined)) return;
     const right = labQs.filter((x) => all[x] === lab.practice[x].answer).length;
     try {
-      const srv = await gradeQuiz(s.id, 'pron' as any, Object.fromEntries(labQs.map((x) => [`pron:${s.id}:${x}`, String(all[x])])));
+      const srv = await gradeQuiz(s.id, 'pron', Object.fromEntries(labQs.map((x) => [pronKey(x), String(all[x])])));
       await put('progress', { studentId: user.id, sessionId: s.id, sectionId: `pron:${s.id}`, completedAt: today() });
       const pts = srv ? 0 : proportionalScore(right, labQs.length, scoreRule(data.settings.scoreRules, 'pronunciation'));
       if (pts > 0) await grantScore(user.id, 'pronunciation', pts, `pron-${s.id}-${user.id}`).catch(() => {});
-    } catch (e) { console.error('grade failed', e); }
+    } catch (e) { console.error('grade failed', e); try { alert(tr('⚠️ الكويز ماتصحّحش — جرّب تاني')); } catch {} }
+  }
+  function pickPron(i: number, k: number) {
+    setAnswers((a) => ({ ...a, [pronKey(i)]: String(k) }));
+    void finishPron({ ...picked, [i]: k });
   }
   const savedWord = (w: string) => data.savedWords.find((x) => x.studentId === user.id && x.word.toLowerCase() === w.toLowerCase());
   async function toggleSave(w: any) {
@@ -232,6 +237,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   async function next() {
     if (slide.t === 'word') void markWord(words[slide.n].word);
     if (lastQ) { await submitQuiz((slide as any).kind); return; }
+    if (blocked) { if (cur === 'pronunciation' && gap < 0) { setBusy(true); await finishPron(picked); setBusy(false); } else if (gap >= 0) place(cur, gap); return; }
     forward();
   }
   const back = () => (at > 0 ? place(cur, at - 1) : prevStep && place(prevStep.id, slides[prevStep.id].length - 1));
@@ -239,8 +245,9 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   // leaving the last slide of a step is only possible once the next step is open (words → words quiz → grammar → grammar quiz …)
   const atEnd = at === list.length - 1;
   const markingLastWord = slide.t === 'word' && words.every((w) => known(w.word) || w === words[(slide as any).n]) && !quizQs.word.length;
-  const blocked = atEnd && !lastQ && !!nextStep && !canOpen(nextStep.id) && !markingLastWord;
-  const nextLabel = busy ? tr('بنصحّح…') : lastQ ? tr('صحّح الإجابات') : slide.t === 'word' ? (known(words[slide.n].word) ? tr('التالي') : tr('اتذاكرت، التالي'))
+  const blocked = !busy && atEnd && !lastQ && !!nextStep && !canOpen(nextStep.id) && !markingLastWord;
+  const gap = cur === 'vocabulary' ? list.findIndex((x) => (x.t === 'word' && !known(words[x.n].word)) || x.t === 'q') : cur === 'pronunciation' ? list.findIndex((x) => x.t === 'pron' && x.slide.kind === 'question' && picked[x.slide.i] === undefined) : -1;
+  const nextLabel = blocked ? tr('كمّل اللي ناقص') : busy ? tr('بنصحّح…') : lastQ ? tr('صحّح الإجابات') : slide.t === 'word' ? (known(words[slide.n].word) ? tr('التالي') : tr('اتذاكرت، التالي'))
     : slide.t === 'q' ? tr('السؤال الجاي') : atEnd ? (nextStep ? `${tr('التالي')}: ${nextStep.label}` : tr('خلّصت الدرس')) : tr('التالي');
 
   // the counter follows the part on screen: words, then the words quiz, and so on
@@ -334,7 +341,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
 
       <div className="lesson-bar">
         <button type="button" className="btn btn-ghost" onClick={back} disabled={at === 0 && !prevStep}>{isEnglish() ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}{tr('السابق')}</button>
-        <button type="button" className="btn btn-primary" onClick={() => void next()} disabled={busy || missing || blocked}>{nextLabel}</button>
+        <button type="button" className="btn btn-primary" onClick={() => void next()} disabled={busy || missing}>{nextLabel}</button>
       </div>
     </div>
     {yg && <YouGlishDock word={yg.word} accent={yg.accent} onAccent={(accent) => setYg({ word: yg.word, accent })} onClose={() => setYg(null)} />}

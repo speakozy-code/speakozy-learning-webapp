@@ -762,7 +762,7 @@ export const EN: Record<string, string> = {
   "السيشن بيتفتح لما تخلّص كلمات وجرامر وكويزات اللي قبله، ولازم يكون من مستواك. لو محتاج مساعدة كلمنا على واتساب.": "A session opens once you finish the words, grammar and quizzes of the one before it, and it must be in your level. Message us on WhatsApp if you need help.",
   "الإدارة بتحدد مستواك مع اشتراكك، وهتلاقيه أول حاجة في «كورساتي».": "The academy sets your level with your subscription. It is the first thing in “My courses”.",
   "السيشن اللي عليه قفل بيتفتح لما تخلّص كلمات وجرامر وكويزات اللي قبله.": "A locked session opens once you finish the words, grammar and quizzes of the one before it.",
-  "السيشن خطوات ورا بعض: الشرح، الكلمات، الجرامر، النطق، التحدث، والكويز. دوس «التالي» وامشي بالترتيب.": "A session is a series of steps: lesson, words, grammar, pronunciation, speaking and quiz. Tap “Next” and follow them in order.",
+  "السيشن خطوات ورا بعض: الشرح، الكلمات، الجرامر، النطق، الكويز، والتحدث. دوس «التالي» وامشي بالترتيب.": "A session is a series of steps: lesson, words, grammar, pronunciation, quiz and speaking. Tap “Next” and follow them in order.",
   "سجّل إجابتك واسمعها. التدريب ده لمتابعتك ومفيهوش نقط.": "Record your answer and listen to it. This practice is for you and earns no points.",
   "ذاكر الكلمات والجرامر الأول. الكويز محاولة واحدة، وبعده بتشوف غلطاتك وسببها.": "Study the words and grammar first. You get one attempt, then you see each mistake and why.",
   "ابعت الريكورد على الجروب، وبعدين علّم التاسك «تم». التاسكات لمتابعتك ومفيهاش نقط.": "Send the recording to the group, then mark the task done. Tasks are for your own follow-up and earn no points.",
@@ -813,4 +813,5 @@ export const EN: Record<string, string> = {
   "جاوبت بصوت عالي": "I answered out loud",
   "التدريب ده لمتابعتك إنت بس ومش بيتحسب عليه نقط.": "This practice is for you only and earns no points.",
   "✓ خلصت": "✓ Done",
+  "كمّل اللي ناقص": "Finish what is missing",
 };
