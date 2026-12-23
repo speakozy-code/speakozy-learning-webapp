@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import CompleteProfile from './pages/CompleteProfile';
 import { needsProfileCompletion } from './lib/profileRules';
 import { Layout } from './components/Layout';
-import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, MaterialsPage, TrainPage } from './pages/student';
+import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, LevelIntroPage, TrainPage } from './pages/student';
 import TrialPage from './pages/Trial';
 import ResetPassword from './pages/ResetPassword';
 import { openedFromRecoveryLink, sbOnPasswordRecovery } from './lib/supabase';
@@ -17,7 +17,7 @@ import PlayPage from './pages/Play';
 import ResourcesPage from './pages/Resources';
 import LessonEditor from './pages/LessonEditor';
 import TestimonialsPage from './pages/Testimonials';
-import { AdminDashboard, StudentsPage, CurriculumPage, ContentPage, GrammarStudioPage, QuizzesPage, ReviewsPage, OperationsPage, AdminSettingsPage, CertificatesPage, AdminWordsPage, TaskReviewsPage } from './pages/Admin';
+import { AdminDashboard, StudentsPage, CurriculumPage, ContentPage, GrammarStudioPage, QuizzesPage, ReviewsPage, OperationsPage, AdminSettingsPage, CertificatesPage, AdminWordsPage } from './pages/Admin';
 import { tr, useLang } from './lib/i18n';
 import HowToStudyPage from './pages/HowToStudy';
 
@@ -78,7 +78,6 @@ export default function App() {
         case 'words': page = <AdminWordsPage />; break;
         case 'quizzes': page = <QuizzesPage />; break;
         case 'reviews': page = <ReviewsPage />; break;
-        case 'task-reviews': page = <TaskReviewsPage />; break;
         case 'operations': page = <OperationsPage />; break;
         case 'settings': page = <AdminSettingsPage />; break;
         case 'listen': page = <ListenAdminPage />; break;
@@ -91,7 +90,8 @@ export default function App() {
     switch (parts[0]) {
       case 'roadmap': page = <Roadmap />; break;
       case 'train': page = <TrainPage />; break;
-      case 'materials': page = <MaterialsPage />; break;
+      case 'materials': page = <Roadmap />; break;
+      case 'level': page = <LevelIntroPage levelId={parts[1]} />; break;
       case 'session': page = <SessionPage sessionId={parts[1]} />; break;
       case 'quiz': page = <QuizPage sessionId={parts[1]} />; break;
       case 'exam': page = <LevelExamPage levelId={parts[1]} />; break;

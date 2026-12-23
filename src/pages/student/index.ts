@@ -10,5 +10,5 @@ export { TasksPage } from './Tasks';
 export { NotificationsPage } from './Notifications';
 export { LeaderboardPage } from './Leaderboard';
 export { ProfilePage } from './Profile';
-export { MaterialsPage } from './Materials';
+export { LevelIntroPage } from './LevelIntro';
 export { LevelExamPage } from './LevelExam';

@@ -1,6 +1,7 @@
 import { Headphones, Brain, ListChecks, Mic2, Gamepad2, Rocket, BookOpen, ChevronLeft } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../../lib/store';
+import { NO_SHADOWING, pickableLevels } from '../../lib/domain';
 import { dueWords } from '../../lib/srs';
 import { tr } from '../../lib/i18n';
 
@@ -19,10 +20,11 @@ export function TrainPage() {
   const due = dueWords(data.savedWords.filter((w) => w.studentId === user.id), new Date().toISOString()).length;
   const doneIds = new Set(data.taskCompletions.filter((c) => c.studentId === user.id).map((c) => c.taskId));
   const open = data.tasks.filter((t) => t.active && (t.targetType === 'all' || (t.targetType === 'student' && t.targetId === user.id)) && !doneIds.has(t.id)).length;
+  const shadowing = pickableLevels(user, data.levels).some((l) => !NO_SHADOWING.includes(l.id));
   return <div className="stack">
     <div><h1>{tr('تدرّب')}</h1><p className="muted">{tr('تمارين حرّة بره الدرس. اختار اللي يناسبك.')}</p></div>
     <div className="train-grid">
-      <Tile to="/shadowing" ic={Headphones} title={tr('الشادوينج')} hint={tr('اسمع وردّد ورا متحدث أصلي')} wide tone="is-hero" />
+      {shadowing && <Tile to="/shadowing" ic={Headphones} title={tr('الشادوينج')} hint={tr('اسمع وردّد ورا متحدث أصلي')} wide tone="is-hero" />}
       <Tile to="/words" ic={Brain} title={tr('مراجعة الكلمات')} hint={due ? tr('{0} كلمة مستنياك', [due]) : tr('مفيش كلمات مستحقة')} />
       <Tile to="/tasks" ic={ListChecks} title={tr('التاسكات اليومية')} hint={open ? tr('{0} مفتوحة', [open]) : tr('كلام وقراءة كل يوم')} />
       <Tile to="/yalla-netkellem" ic={Mic2} title={tr('يلا نتكلم')} hint={tr('أسئلة تجاوب عليها بصوتك')} />

@@ -3,6 +3,7 @@ import { Card, Badge, SectionTitle } from '../components/UI';
 import { HOWTO_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, GraduationCap, Clock, Mic, CheckCircle2, ListChecks, Headphones, Gamepad2, MessageCircle, Sparkles, Repeat, Target, Flame } from 'lucide-react';
 import { go } from '../App';
+import { FAQ } from '../lib/help';
 import { tr, uiDir } from '../lib/i18n';
 
 // سكريبت الفيديو مكتوب تحته. كل النصوص هنا بتعدّي على tr().
@@ -103,6 +104,11 @@ export default function HowToStudyPage() {
       <div className="brief-kicker"><Sparkles size={14} /> {tr('لو عايز أكتر')}</div>
       <h2>{tr('تطوّر أكتر')}</h2>
       <p>{tr('لو السيشن فيها تاب «تطوّر أكتر»، هتلاقي فيه كلمات زيادة، وفقرة بأسئلتها، وتمارين كلام، وروابط يوتيوب تسمع منها إنجليزي حقيقي. وتقدر تسجّل ريكورد لإجابتك تحت كل سؤال.')}</p>
+    </Card>
+
+    <Card dir={dir}>
+      <SectionTitle title={tr('أسئلة شائعة')} />
+      <div className="faq-list">{FAQ.map((f) => <details key={f.q}><summary>{tr(f.q)}</summary><p>{tr(f.a)}</p></details>)}</div>
     </Card>
 
     <Card dir={dir}>

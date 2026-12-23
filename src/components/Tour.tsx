@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useApp } from '../lib/store';
 import { TOURS } from '../lib/tours';
 import { tr, uiDir } from '../lib/i18n';
-import { onStartTour, isNewAccount, clearNewAccount, markTourSeen } from '../lib/help';
+import { onStartTour, tourSeen, markTourSeen } from '../lib/help';
 
-/** Step-by-step intro of the page. Opens by itself only once, right after the account is created;
+/** Step-by-step intro of the page. Opens by itself once, the first time the student reaches the home page;
  *  afterwards only from the account menu ("جولة تعريفية"). */
 export function PageTour({ id }: { id: string }) {
   const { user } = useApp();
@@ -13,14 +13,14 @@ export function PageTour({ id }: { id: string }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     setOpen(false); setI(0);
-    if (!user || user.role === 'admin' || !tour || !isNewAccount(user.id)) return;
+    if (!user || user.role === 'admin' || !tour || id !== 'dashboard' || tourSeen(user.id)) return;
     // it opens by itself exactly once: it is marked as seen the moment it appears, so moving to another page or refreshing never brings it back
     const t = window.setTimeout(() => { markTourSeen(user.id); setOpen(true); }, 700);
     return () => window.clearTimeout(t);
   }, [id, user?.id]);
   useEffect(() => (tour ? onStartTour(() => { setI(0); setOpen(true); }) : undefined), [id, !!tour]);
   if (!user || user.role === 'admin' || !tour) return null;
-  const close = () => { clearNewAccount(user.id); setOpen(false); };
+  const close = () => setOpen(false);
   const step = tour.steps[i];
   const last = i === tour.steps.length - 1;
   return <>

@@ -6,6 +6,9 @@ export interface User {
   demoPassword?: string; subscribed?: boolean; /** computed in the app: a free trial is running */ trial?: boolean; trialEnd?: string; phone?: string;
   /** the level the student picked as the one he is working on now (inside his opened range) */ currentLevelId?: string;
   /** set only on the in-app view: the first level of the opened range when levelId is swapped for currentLevelId */ rangeStartId?: string;
+  gender?: 'male' | 'female';
+  /** levels the admin opened on top of the student's own level */ extraLevelIds?: string[];
+  /** levels he studied before; they stay in his account */ pastLevelIds?: string[];
   /** YYYY-MM-DD: the last day of the subscription; after it the student is automatically treated as not subscribed */ subscriptionEnd?: string;
 }
 

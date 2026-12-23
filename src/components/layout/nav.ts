@@ -1,7 +1,7 @@
 import {
   Home, Map, User,
   LayoutDashboard, Users, Layers, FileText, PenLine, Inbox, Award, Settings,
-  Headphones, Mic2, ClipboardCheck, BellRing,
+  Headphones, Mic2, BellRing,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { tr } from '../../lib/i18n';
@@ -16,8 +16,7 @@ export const adminNav: NavItem[] = [
   { path: '/admin/curriculum', label: 'المستويات والجلسات', ic: Layers },
   { path: '/admin/content', label: 'المحتوى', ic: FileText },
   { path: '/admin/lesson', label: 'تعديل السيشنات', ic: PenLine },
-  { path: '/admin/reviews', label: 'مراجعة النتائج', ic: Inbox },
-  { path: '/admin/task-reviews', label: 'مراجعة التاسكات', ic: ClipboardCheck },
+  { path: '/admin/reviews', label: 'تسجيلات الكلام', ic: Inbox },
   { path: '/admin/operations', label: 'التاسكات والإشعارات', ic: BellRing },
   { path: '/admin/listen', label: 'كليبات الشادوينج', ic: Headphones },
   { path: '/admin/pdfs', label: 'ملفات PDF', ic: FileText },
@@ -29,7 +28,7 @@ export interface StudentTab extends NavItem { also: string[] }
 /** The student app has four tabs only; every other page lives inside one of them. */
 export const studentTabs: StudentTab[] = [
   { path: '/', label: 'الرئيسية', ic: Home, also: [] },
-  { path: '/roadmap', label: 'كورساتي', ic: Map, also: ['/materials', '/session', '/quiz', '/exam'] },
+  { path: '/roadmap', label: 'كورساتي', ic: Map, also: ['/materials', '/level', '/session', '/quiz', '/exam'] },
   { path: '/train', label: 'تدرّب', ic: Mic2, also: ['/shadowing', '/listen', '/words', '/tasks', '/yalla-netkellem', '/dictionary', '/play', '/resources'] },
   { path: '/profile', label: 'حسابي', ic: User, also: ['/leaderboard', '/notifications', '/trial', '/how-to-study', '/testimonials'] },
 ];
@@ -37,7 +36,7 @@ export const isTabActive = (current: string, t: StudentTab) => isActivePath(curr
 
 const SHORT_LABELS: Record<string, string> = {
   'المستويات والجلسات': 'المستويات', 'استوديو الجرامر': 'الجرامر', 'تعديل السيشنات': 'السيشنات',
-  'مراجعة النتائج': 'المراجعة', 'التاسكات والإشعارات': 'التاسكات',
+  'تسجيلات الكلام': 'التسجيلات', 'التاسكات والإشعارات': 'التاسكات',
 };
 export const shortLabel = (label: string) => tr(SHORT_LABELS[label] || label.split(' ')[0]);
 

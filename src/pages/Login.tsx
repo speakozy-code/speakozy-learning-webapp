@@ -99,7 +99,7 @@ export default function Login() {
           <button className={`auth-tab ${mode === 'signup' ? 'active' : ''}`} onClick={() => { setMode('signup'); setError(''); }}>{tr('إنشاء حساب')}</button>
         </div>
         <h2>{mode === 'signin' ? tr('أهلًا بعودتك') : tr('انضم لـ Speakozy')}</h2>
-        <p className="muted">{mode === 'signin' ? tr('سجّل دخول عشان تكمل خطة تعلمك.') : tr('اعمل حسابك وابدأ بأول سيشن من أي مستوى.')}</p>
+        <p className="muted">{mode === 'signin' ? tr('سجّل دخول عشان تكمل خطة تعلمك.') : tr('اعمل حسابك وابدأ أول سيشن في مستواك.')}</p>
         {demo && <div className="note" style={{ margin: '1rem 0' }}>{tr('وضع تجريبي: الحسابات محفوظة على الجهاز ده. وصّل الخدمة الحقيقية عشان حسابات فعلية.')}</div>}
         {forgot ? <form onSubmit={sendReset}>
           <h2>{tr('نسيت الباسورد؟')}</h2>

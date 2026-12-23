@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../lib/store';
 import { go } from '../App';
 import { isSubscribed } from '../lib/subscription';
+import { subscriptionExpired } from '../lib/domain';
 import { usePullToRefresh } from '../lib/pullToRefresh';
 import { ThemeToggle } from './ThemeToggle';
 import { Menu } from 'lucide-react';
@@ -38,7 +39,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
   const push = usePushPrompt(!admin);
   const unsubscribed = !admin && (!isSubscribed(user) || !!user.trial);
   const doLogout = () => { logout(); go('/'); };
-  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} push={current === '/' || current === '' ? push : { ...push, show: false, denied: false }} />;
+  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} ended={subscriptionExpired(user)} push={current === '/' || current === '' ? push : { ...push, show: false, denied: false }} />;
 
   return <>
     {pull.active && <div className="ptr"><span>{pull.ready ? tr('سيب للتحديث ↻') : tr('اسحب للتحديث ↓')}</span></div>}
@@ -47,7 +48,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
       <div className="auth-brand"><img className="brand-logo logo-for-dark" src="./logo-on-dark.png" alt="Speakozy" /><img className="brand-logo logo-for-light" src="./logo-on-light.png" alt="Speakozy" /></div>
       <ThemeToggle />
     </div>}
-    {!admin && <StudentHeader user={user} data={data} unread={unread} onBell={() => setBell(true)} onLogout={doLogout} />}
+    {!admin && <StudentHeader user={user} unread={unread} onBell={() => setBell(true)} onLogout={doLogout} />}
     {!admin && <SideRail current={current} />}
     <div className={`shell ${admin ? 'is-admin' : 'is-student'}`}>
       {admin && <Sidebar nav={nav} current={current} admin={admin} user={user} open={drawer} onClose={() => setDrawer(false)} onLogout={doLogout} />}
@@ -59,7 +60,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
     </div>
     {drawer && <div className="drawer-scrim" onClick={() => setDrawer(false)} />}
     <MobileNav nav={nav} current={current} onMore={() => setDrawer(true)} admin={admin} />
-    <FloatingActions showPricing={unsubscribed} />
+    <FloatingActions showPricing={unsubscribed} admin={admin} />
     <NotificationsModal open={bell} onClose={() => setBell(false)} notes={notes} admin={admin} user={user} put={put} />
   </>;
 }

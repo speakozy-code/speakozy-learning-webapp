@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { LEVELS_COUNT } from './offer.ts';
 import { DEFAULT_CLIPS } from './defaultClips';
 import { DRIVE_CURRICULUM } from './driveCurriculum';
 import type { AppData, User } from '../types';
@@ -11,8 +10,7 @@ import { mergeWords } from './wordFixes';
 import { setGrammarOverrides } from './grammar/index';
 import { uid, today, addScoreOnce, buildStudentAccount, dailyNotifications, withExpiry, withTrial, withCurrentLevel, subscriptionDaysLeft, cairoToday, arabicDate } from './domain';
 import { isFirebase, fbSignIn, fbSignOut, fbLoadAll, fbWrite, fbDelete } from './firebase';
-import { markNewAccount } from './help';
-import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbChangePassword, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz } from './supabase';
+import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbSendPasswordReset, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz } from './supabase';
 import { englishify } from './translate';
 
 const KEY = 'speakozy-demo-v12';
@@ -71,6 +69,11 @@ function withDailyNotes(d: AppData, user: any): AppData {
     const when = left === 0 ? 'النهارده' : left === 1 ? 'بكرة' : `بعد ${left} أيام`;
     const id = `daily-subend-${user.id}-${day}`;
     notes.push({ id, targetId: user.id, title: 'اشتراكك قرب ينتهي', body: `اشتراكك هينتهي ${when} (آخر يوم ${arabicDate(user.subscriptionEnd)}). جدّد علشان تكمّل من غير توقف.`, href: '#/profile', read: reads.has(id), createdAt: nowIso });
+  }
+  // the subscription is over: tell the student how to come back
+  if (left !== null && left < 0) {
+    const id = `daily-subover-${user.id}-${user.subscriptionEnd}`;
+    notes.push({ id, targetId: user.id, title: 'اشتراكك خلص', body: 'اشترك من جديد أو راجع الإدارة لتفعيل اشتراكك.', href: '#/profile', read: reads.has(id), createdAt: nowIso });
   }
   const ids = new Set(notes.map((n) => n.id));
   return { ...d, notifications: [...notes, ...((d.notifications || []).filter((n: any) => !ids.has(n.id)))] };
@@ -171,8 +174,8 @@ type Ctx = {
   loginWithGoogle: (phone?: string) => Promise<void>;
   logout: () => Promise<void>;
   setUser: (u: User | null) => void;
-  saveProfile: (updates: { avatar?: string; name?: string; phone?: string; currentLevelId?: string }) => Promise<void>;
-  changePassword: (newPassword: string) => Promise<void>;
+  saveProfile: (updates: { avatar?: string; name?: string; phone?: string; gender?: 'male' | 'female' }) => Promise<void>;
+  requestPasswordChange: () => Promise<void>;
   put: (collectionName: string, value: any) => Promise<void>;
   remove: (collectionName: string, id: string) => Promise<void>;
   putSettings: (s: AppData['settings']) => Promise<void>;
@@ -217,12 +220,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       } else {
         let loaded: Record<string, any[]> = {};
-        let freshProfile = false;
         try { loaded = await refresh(); }
         catch (e) {
           // a brand-new Google user has no student role yet, so the doc load is refused ("not authorized"):
           // create the profile first, then load again
-          if (CLOUD === 'supabase' && await sbCurrentAuth()) { await sbEnsureProfile(); loaded = await refresh(); freshProfile = true; }
+          if (CLOUD === 'supabase' && await sbCurrentAuth()) { await sbEnsureProfile(); loaded = await refresh(); }
           else throw e;
         }
         if (CLOUD === 'supabase') {
@@ -235,10 +237,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               await sbEnsureProfile();
               loaded = await refresh();
               found = match(loaded.users);
-              if (found) markNewAccount(found.id);
             }
             if (found) {
-              if (freshProfile) markNewAccount(found.id);
               // phone typed on the sign-up screen before the Google redirect
               try {
                 const ph = localStorage.getItem('speakozy-pending-phone');
@@ -287,7 +287,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const loaded = await refresh();
       const authId = await sbCurrentUserId();
       const account = (loaded.users || []).find((u: any) => (u.email || '').toLowerCase() === email.trim().toLowerCase() || u.id === `auth-${authId}` || u.authId === authId);
-      if (account) { markNewAccount((account as User).id); setUser(account as User); }
+      if (account) setUser(account as User);
       return;
     }
     const d = readDemo();
@@ -306,7 +306,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       d.users.push(account);
     }
     saveDemo(d);
-    markNewAccount(account.id);
     localStorage.setItem('speakozy-user', account.id);
     setData(d);
     setUser(account);
@@ -318,7 +317,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   }
 
-  async function saveProfile(updates: { avatar?: string; name?: string; phone?: string; currentLevelId?: string }) {
+  async function saveProfile(updates: { avatar?: string; name?: string; phone?: string; gender?: 'male' | 'female' }) {
     if (!user) return;
     if (demo) {
       const d = readDemo();
@@ -400,16 +399,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  async function changePassword(newPassword: string) {
-    if (demo) {
-      if (!user) return;
-      const d = readDemo();
-      const me = d.users.find((u) => u.id === user.id);
-      if (me) { me.demoPassword = newPassword; saveDemo(d); setData(d); setUser({ ...me }); }
-      return;
-    }
-    if (CLOUD === 'supabase') { await sbChangePassword(newPassword); return; }
-    throw new Error('Password change needs the live account service');
+  /** Sends the password-change link to the account's own email (the new password is typed on the page that link opens). */
+  async function requestPasswordChange() {
+    if (!user) return;
+    if (CLOUD !== 'supabase') throw new Error('Password change needs the live account service');
+    await sbSendPasswordReset(user.email);
   }
 
   async function putSettings(s: AppData['settings']) {
@@ -449,8 +443,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   }
 
-  // the app shows the same number of levels as the site (LEVELS_COUNT); empty placeholder levels beyond it stay in the data but are not listed.
   // hidden words (deleted in the admin lesson editor) never reach any page; grammar edits are registered for every reader
-  const view = React.useMemo(() => { setGrammarOverrides(data.grammarNotes as any); return { ...data, users: (data.users || []).map(withExpiry), dictionary: (data.dictionary || []).filter((w) => !w.hidden), levels: (data.levels || []).filter((l) => (l.order || 0) <= LEVELS_COUNT) } as AppData; }, [data]);
-  return <AppCtx.Provider value={{ user: user ? withCurrentLevel(withTrial(withExpiry(user)), view.levels) : null, ready, demo, data: view, login, signup, loginWithGoogle, logout, setUser, saveProfile, changePassword, put, remove, putSettings, grantScore, gradeQuiz, log, resetDemo }}>{children}</AppCtx.Provider>;
+  const view = React.useMemo(() => { setGrammarOverrides(data.grammarNotes as any); return { ...data, users: (data.users || []).map(withExpiry), dictionary: (data.dictionary || []).filter((w) => !w.hidden) } as AppData; }, [data]);
+  return <AppCtx.Provider value={{ user: user ? withCurrentLevel(withTrial(withExpiry(user)), view.levels) : null, ready, demo, data: view, login, signup, loginWithGoogle, logout, setUser, saveProfile, requestPasswordChange, put, remove, putSettings, grantScore, gradeQuiz, log, resetDemo }}>{children}</AppCtx.Provider>;
 }

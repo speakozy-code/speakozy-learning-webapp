@@ -1,16 +1,14 @@
-import { SHADOWING_VIDEOS } from '../lib/videoSlots';
 import React, { useEffect, useState } from 'react';
 import { listAllRecordings, recordingUrl, deleteRecording, type Recording } from '../lib/recordings';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, Stat, SectionTitle, Empty, Tabs, Field, Modal, Table, fmtDate, fmtDay, isLate } from '../components/UI';
-import { uid, today, totalScore, levelProgress, needsReview, buildStudentAccount, scoreRule, subscriptionExpired, extendEnd, cairoToday, arabicDate } from '../lib/domain';
+import { uid, today, totalScore, buildStudentAccount, withCurrentLevel, pickableLevels, subscriptionExpired, extendEnd, cairoToday, arabicDate } from '../lib/domain';
 import { grammarSlides } from '../lib/lessonContent';
 import { go } from '../App';
 
 export function AdminDashboard() {
   const { data } = useApp();
   const students = data.users.filter((u) => u.role === 'student');
-  const pending = needsReview(data.attempts);
   const late = data.tasks.filter((t) => t.active && isLate(t.dueAt)).length;
   return <div className="stack">
     <div><h1>لوحة التحكم</h1><p className="muted">عدّل الكويزات والكلمات وسلايدات الجرامر ومحتوى الدرس من هنا.</p></div>
@@ -23,12 +21,12 @@ export function AdminDashboard() {
     <div className="grid g4">
       <Stat label="طلاب نشطين" value={students.filter((u) => u.active).length} tone="green" />
       <Stat label="طلاب موقوفين" value={students.filter((u) => !u.active).length} />
-      <Stat label="نتايج منتظرة المراجعة" value={pending} tone={pending ? 'danger' : ''} />
+      <Stat label="مشتركين" value={students.filter((u) => u.subscribed !== false).length} tone="green" />
       <Stat label="تاسكات متأخرة" value={late} />
     </div>
     <div className="grid g2">
       <Card><SectionTitle title="توزيع الطلاب على المستويات" />
-        {data.levels.map((l) => <div key={l.id} className="row between" style={{ padding: '.45rem 0' }}><span>{l.title}</span><Badge>{students.filter((u) => u.levelId === l.id).length}</Badge></div>)}
+        {data.levels.map((l) => <div key={l.id} className="row between" style={{ padding: '.45rem 0' }}><span>{l.title}</span><Badge>{students.filter((u) => withCurrentLevel(u, data.levels).levelId === l.id).length}</Badge></div>)}
       </Card>
       <Card><SectionTitle title="آخر الإجراءات الإدارية" />
         {data.logs.length ? data.logs.slice(-5).reverse().map((l) => <div key={l.id} className="row between" style={{ padding: '.4rem 0' }}><span>{l.action}</span><small className="muted">{fmtDate(l.createdAt)}</small></div>) : <Empty title="مفيش إجراءات مسجلة" />}
@@ -44,18 +42,32 @@ export function StudentsPage() {
   const [form, setForm] = useState<any>({});
   const [error, setError] = useState('');
   const [created, setCreated] = useState<{ email: string } | null>(null);
+  const levels = [...data.levels].sort((a, b) => a.order - b.order);
   const rows = data.users.filter((u) => !q || (u.name + u.email + (u.phone || "")).toLowerCase().includes(q.toLowerCase()));
 
   function openEdit(u?: any) {
     setError('');
     setCreated(null);
     setEditing(u || { id: uid(), role: 'student', active: true, subscribed: false, createdAt: today(), levelId: data.levels[0]?.id, maxLevelId: data.levels[0]?.id, plan: 'starter' });
-    setForm(u ? { ...u } : { name: '', email: '', role: 'student', active: true, subscribed: false, levelId: data.levels[0]?.id, maxLevelId: data.levels[0]?.id, plan: 'starter', createdAt: today() });
+    // older accounts had a first → last range: the current level stays, the rest of the range is kept as past levels
+    const cur = u && (withCurrentLevel(u, data.levels).levelId);
+    setForm(u ? { ...u, levelId: cur, maxLevelId: cur, currentLevelId: undefined, extraLevelIds: u.extraLevelIds || [], pastLevelIds: openOf(u).filter((x) => x !== cur && !(u.extraLevelIds || []).includes(x)) } : { name: '', email: '', role: 'student', active: true, subscribed: false, levelId: data.levels[0]?.id, maxLevelId: data.levels[0]?.id, plan: 'starter', createdAt: today() });
+  }
+  /** Levels a saved account has open today (older accounts: a first → last range). */
+  const openOf = (u: any): string[] => (u ? pickableLevels(u, data.levels).map((l) => l.id) : []);
+  const toggleId = (list: string[] | undefined, id: string) => ((list || []).includes(id) ? (list || []).filter((x) => x !== id) : [...(list || []), id]);
+  function pickLevel(levelId: string) {
+    // a student who already studied with us keeps the level he leaves
+    const studied = editing && data.users.some((u) => u.id === editing.id) && (editing.subscribed !== false || editing.subscriptionEnd);
+    const past = new Set<string>([...(form.pastLevelIds || []), ...(studied && form.levelId ? [form.levelId] : [])]);
+    past.delete(levelId);
+    setForm({ ...form, levelId, maxLevelId: levelId, pastLevelIds: [...past], extraLevelIds: (form.extraLevelIds || []).filter((x: string) => x !== levelId) });
   }
   async function save() {
     try {
       const account = buildStudentAccount({
         ...form,
+        maxLevelId: form.levelId, // one level per student; anything more is in the extra / past lists
         id: editing.id,
         createdAt: data.users.some((u) => u.id === editing.id) ? (data.users.find((u) => u.id === editing.id)?.createdAt || form.createdAt) : today(),
       });
@@ -88,11 +100,11 @@ export function StudentsPage() {
     <div className="between"><div><h1>إدارة الطلاب</h1><p className="muted">كل طالب بيسجّل بيظهر هنا تلقائي. غيّر حالة الاشتراك بضغطة على الشارة. امنح صلاحية بالإيميل وتحكم في المستويات اللي الطالب يقدر يفتحها. الطالب بيحط الباسورد بنفسه من صفحة إنشاء حساب.</p></div><Button onClick={() => openEdit()}>+ حساب جديد</Button></div>
     {created && <div className="result-good">Access granted to {created.email}. The student signs up with this email and chooses their own password.</div>}
     <Card><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="دوّر بالاسم أو الإيميل أو الموبايل..." /></Card>
-    <Card><Table head={['طالب', 'أول مستوى', 'آخر مستوى', 'النقاط', 'الاشتراك', 'الحالة', 'إجراءات']}>
+    <Card><Table head={['طالب', 'المستوى', 'مستويات تانية مفتوحة', 'النقاط', 'الاشتراك', 'الحالة', 'إجراءات']}>
       {rows.map((u) => <tr key={u.id}>
         <td><strong>{u.name}</strong><div className="muted">{u.email}</div>{u.phone && <div className="muted" dir="ltr" style={{ textAlign: 'right' }}>📞 {u.phone}</div>}</td>
-        <td>{data.levels.find((l) => l.id === u.levelId)?.title || '—'}</td>
-        <td>{data.levels.find((l) => l.id === u.maxLevelId)?.title || '—'}</td>
+        <td>{data.levels.find((l) => l.id === withCurrentLevel(u, data.levels).levelId)?.title || '—'}</td>
+        <td>{openOf(u).filter((x) => x !== withCurrentLevel(u, data.levels).levelId).map((x) => data.levels.find((l) => l.id === x)?.title).join('، ') || '—'}</td>
         <td>{totalScore(data, u.id)}</td>
         <td>{u.role === 'admin' ? <Badge tone="blue">أدمن</Badge> : <><button className="icon-btn" title="غيّر حالة الاشتراك" onClick={async () => { const ended = subscriptionExpired(u); const nextU = { ...u, subscribed: ended ? true : u.subscribed === false, ...(ended ? { subscriptionEnd: extendEnd(u.subscriptionEnd, 30) } : {}) }; await put('users', nextU); await notifyActivated(u, nextU); await log(ended ? 'renew-subscription' : 'toggle-subscription', u.email); }}>{u.subscribed === false ? <Badge tone="amber">{subscriptionExpired(u) ? 'انتهى اشتراكه' : 'غير مشترك'}</Badge> : <Badge tone="green">مشترك ✓</Badge>}</button>{u.subscriptionEnd && <div className="muted" style={{ fontSize: '.78rem' }} dir="ltr">{subscriptionExpired(u) ? 'ended' : 'until'} {u.subscriptionEnd}</div>}</>}</td>
         <td><Badge tone={u.active ? 'green' : 'red'}>{u.active ? 'نشط' : 'موقوف'}</Badge></td>
@@ -114,8 +126,14 @@ export function StudentsPage() {
             {form.subscriptionEnd && <Button size="sm" variant="ghost" type="button" onClick={() => setForm({ ...form, subscriptionEnd: '' })}>مفتوح</Button>}
           </div>
         </Field>
-        <Field label="من ليفل (أول مستوى)" hint="كل المستويات من ده لحد «إلى ليفل» بتفتح كاملة للطالب المشترك: سيشنات، تاسكات، PDF، شادوينج…"><select value={form.levelId || ''} onChange={(e) => setForm({ ...form, levelId: e.target.value })}>{data.levels.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}</select></Field>
-        <Field label="إلى ليفل (آخر مستوى)" hint="مثال: من E1 إلى Upper 1 = كل اللي بينهم مفتوح. اللي بره النطاق: أول سيشن/فيديو بس."><select value={form.maxLevelId || ''} onChange={(e) => setForm({ ...form, maxLevelId: e.target.value })}>{data.levels.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}</select></Field>
+        <Field label="المستوى" hint="مستوى واحد بس بيبقى مفتوح للطالب. لو غيّرته، المستوى القديم بيتحفظ في حسابه."><select value={form.levelId || ''} onChange={(e) => pickLevel(e.target.value)}>{levels.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}</select></Field>
+        <Field label="ولد / بنت"><select value={form.gender || ''} onChange={(e) => setForm({ ...form, gender: e.target.value || undefined })}><option value="">غير محدد</option><option value="male">ولد</option><option value="female">بنت</option></select></Field>
+      </div>
+      {([['extraLevelIds', 'ليفلات إضافية', 'علّم على أي مستوى عايز تفتحه للطالب ده زيادة عن مستواه.'], ['pastLevelIds', 'مستويات درسها قبل كده', 'محفوظة في حسابه ومفتوحة للمراجعة طول ما اشتراكه شغّال. شيل العلامة لو مش عايزها تظهر.']] as const).map(([key, label, hint]) => {
+        const options = levels.filter((l) => l.id !== form.levelId && (key === 'extraLevelIds' ? !(form.pastLevelIds || []).includes(l.id) : (form.pastLevelIds || []).includes(l.id) || (editing?.pastLevelIds || []).includes(l.id)));
+        return options.length > 0 && <div key={key} className="field"><span className="field-label">{label}</span><div className="level-checks">{options.map((l) => <label key={l.id}><input type="checkbox" checked={(form[key] || []).includes(l.id)} onChange={() => setForm({ ...form, [key]: toggleId(form[key], l.id) })} /> {l.title}</label>)}</div><span className="field-hint">{hint}</span></div>;
+      })}
+      <div>
       </div>
       {error && <div className="note">{error}</div>}
       <div className="row between"><Button onClick={save}>احفظ الحساب</Button><Button variant="ghost" onClick={() => setEditing(null)}>إلغاء</Button></div>
@@ -248,83 +266,11 @@ function SpeakingRecordings() {
   </Table> : <Empty title="مفيش تسجيلات لسه" />}</Card>;
 }
 
+/** Every quiz is graded automatically; this page only keeps the students' voice recordings. */
 export function ReviewsPage() {
-  const { data, put, log, grantScore } = useApp();
-  const [tab, setTab] = useState('pending');
-  const pending = data.attempts.filter((a) => a.status === 'pending');
-  const reviewed = data.attempts.filter((a) => a.status !== 'pending');
-  const list = tab === 'pending' ? pending : reviewed;
-  async function decide(a: any, status: string) {
-    await put('attempts', { ...a, status, reviewedBy: 'admin', reviewedAt: today() });
-    // Speaking / writing exercises only earn points once the teacher approves them.
-    const kind = String(a.questionId || '').split(':')[0];
-    if (status === 'approved' && (kind === 'speaking' || kind === 'writing')) {
-      await grantScore(a.studentId, 'exercise', scoreRule(data.settings.scoreRules, kind === 'speaking' ? 'speakingExercise' : 'writingExercise'), `approved-${a.questionId}-${a.studentId}`);
-    }
-    await log(status === 'approved' ? 'approve-attempt' : 'reject-attempt', a.id);
-  }
   return <div className="stack">
-    <div><h1>مراجعة النتائج</h1><p className="muted">حل الكويز مش نجاح تلقائي. الاعتماد النهائي بيحصل هنا.</p></div>
-    <Tabs tabs={[{ id: 'pending', label: `Awaiting review (${pending.length})` }, { id: 'done', label: 'اتراجع' }, { id: 'recordings', label: 'تسجيلات الكلام' }]} active={tab} onChange={setTab} />
-    {tab === 'recordings' ? <SpeakingRecordings /> : <Card>{list.length ? <Table head={['الطالب', 'السيشن', 'السؤال', 'الإجابة', 'النتيجة', 'إجراء']}>
-      {list.map((a) => {
-        const st = data.users.find((u) => u.id === a.studentId);
-        const q = data.questions.find((x) => x.id === a.questionId);
-        const s = data.sessions.find((x) => x.id === a.sessionId);
-        return <tr key={a.id}><td>{st?.name || '—'}</td><td>{s?.title || '—'}</td><td>{q?.prompt || '—'}</td><td dir="auto">{a.answer}</td>
-          <td>{a.autoScore}/{a.maxScore}</td><td>{a.status === 'pending' ? <div className="row"><Button size="sm" onClick={() => decide(a, 'approved')}>اعتماد</Button><Button size="sm" variant="danger" onClick={() => decide(a, 'rejected')}>رفض</Button></div> : <Badge tone={a.status === 'approved' ? 'green' : 'red'}>{a.status === 'approved' ? 'معتمد' : 'مرفوض'}</Badge>}</td></tr>;
-      })}
-    </Table> : <Empty title="مفيش نتايج هنا" />}</Card>}
-  </div>;
-}
-
-const shadowTitle = (taskId: string) => {
-  if (!taskId.startsWith('shadow-')) return '';
-  const id = taskId.slice(7);
-  for (const [lv, list] of Object.entries(SHADOWING_VIDEOS)) { const v = list.find((x) => x.youtubeId === id); if (v) return `🎧 ${v.title}`; }
-  return '🎧 Shadowing';
-};
-export function TaskReviewsPage() {
-  const { data, put, remove, log, grantScore } = useApp();
-  const [tab, setTab] = useState('pending');
-  const [picked, setPicked] = useState<string[]>([]);
-  const statusOf = (c: any) => c.status || 'approved';
-  const rows = data.taskCompletions.filter((c) => statusOf(c) === tab);
-  async function decide(c: any, status: 'approved' | 'rejected') {
-    await put('taskCompletions', { ...c, status, reviewedAt: today() });
-    if (status === 'approved') await grantScore(c.studentId, 'task', scoreRule(data.settings.scoreRules, 'taskApproved'), `task-approved-${c.taskId}`);
-    else {
-      // rejected: take back the provisional point so points only come from approval
-      const prov = data.scores.find((x) => x.studentId === c.studentId && x.refId === `task-pending-${c.taskId}`);
-      if (prov) await remove('scores', prov.id);
-    }
-    await log(status === 'approved' ? 'approve-task' : 'reject-task', c.id);
-  }
-  async function approveSelected() {
-    for (const c of rows.filter((x) => picked.includes(x.id))) await decide(c, 'approved');
-    setPicked([]);
-  }
-  const pendingCount = data.taskCompletions.filter((c) => statusOf(c) === 'pending').length;
-  return <div className="stack">
-    <div><h1>مراجعة التاسكات اليومية</h1><p className="muted">الطالب بياخد نقطة مبدئية لما يسلّم، والنقاط الكاملة بتتحسب لما تعتمد التاسك هنا بعد ما تراجعه على الواتساب.</p></div>
-    <Tabs tabs={[{ id: 'pending', label: `بانتظار المراجعة (${pendingCount})` }, { id: 'approved', label: 'معتمدة' }, { id: 'rejected', label: 'مرفوضة' }]} active={tab} onChange={(t) => { setTab(t); setPicked([]); }} />
-    <Card>
-      {tab === 'pending' && rows.length > 0 && <div className="row" style={{ marginBottom: '.8rem' }}>
-        <Button size="sm" variant="ghost" onClick={() => setPicked(picked.length === rows.length ? [] : rows.map((r) => r.id))}>{picked.length === rows.length ? 'إلغاء التحديد' : 'تحديد الكل'}</Button>
-        <Button size="sm" onClick={approveSelected} disabled={!picked.length}>اعتماد المحدد ({picked.length})</Button>
-      </div>}
-      {rows.length ? <Table head={tab === 'pending' ? ['', 'الطالب', 'التاسك', 'التاريخ', 'إجراء'] : ['الطالب', 'التاسك', 'التاريخ']}>
-        {rows.map((c) => {
-          const st = data.users.find((u) => u.id === c.studentId);
-          const t = data.tasks.find((x) => x.id === c.taskId);
-          return <tr key={c.id}>
-            {tab === 'pending' && <td><input type="checkbox" checked={picked.includes(c.id)} onChange={() => setPicked((p) => p.includes(c.id) ? p.filter((x) => x !== c.id) : [...p, c.id])} style={{ width: 'auto' }} aria-label="تحديد" /></td>}
-            <td>{st?.name || '—'}</td><td dir="auto">{t?.title || shadowTitle(c.taskId) || c.taskId}</td><td>{fmtDate(c.completedAt)}</td>
-            {tab === 'pending' && <td><div className="row"><Button size="sm" onClick={() => decide(c, 'approved')}>اعتماد</Button><Button size="sm" variant="danger" onClick={() => decide(c, 'rejected')}>رفض</Button></div></td>}
-          </tr>;
-        })}
-      </Table> : <Empty title="مفيش تاسكات هنا" />}
-    </Card>
+    <div><h1>تسجيلات الكلام</h1><p className="muted">الكويزات والنقط بتتحسب تلقائي. هنا بتسمع تسجيلات الطلبة بس.</p></div>
+    <SpeakingRecordings />
   </div>;
 }
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ExternalLink, Copy, Check, Volume2, Play } from 'lucide-react';
 import { Card, Badge, Button } from '../../components/UI';
 import { tr } from '../../lib/i18n';
-import type { MoreContent, MoreQuestion } from '../../lib/content/more';
+import type { MoreContent } from '../../lib/content/more';
 import type { Recording } from '../../lib/recordings';
 import { VoiceRecorder, useRecordings } from './VoiceRecorder';
 
@@ -15,24 +15,6 @@ function Reading({ r }: { r: MoreContent['reading'] }) {
     <p className="en" style={{ lineHeight: 2, margin: 0, fontSize: '1.02rem' }}>{r.text.split(re).map((part, i) => (i % 2 ? <mark key={i} style={{ background: '#fde68a', borderRadius: 4, padding: '0 .2rem' }}>{part}</mark> : part))}</p>
     <div><Button size="sm" variant="ghost" onClick={() => speak(r.text)}><Volume2 size={14} /> {tr('اسمع الفقرة')}</Button></div>
   </div>;
-}
-
-function Mcq({ title, list, hint }: { title: string; list: MoreQuestion[]; hint?: string }) {
-  const [picked, setPicked] = useState<Record<number, number>>({});
-  const n = Object.keys(picked).length;
-  const right = list.filter((q, i) => picked[i] === q.answer).length;
-  return <Card><div className="stack">
-    <div className="row between"><div><b>{title}</b>{hint && <div className="muted" style={{ fontSize: '.85rem' }}>{hint}</div>}</div><Badge tone={n === list.length && right === list.length ? 'green' : ''}>{n ? `${right} / ${list.length}` : `${list.length}`}</Badge></div>
-    {list.map((q, i) => <div key={i} className="stack" dir="ltr" style={{ gap: '.4rem' }}>
-      <b className="en">{i + 1}. {q.q}</b>
-      <div className="row" style={{ gap: '.4rem', flexWrap: 'wrap' }}>{q.options.map((o, j) => {
-        const chosen = picked[i] !== undefined; const isRight = j === q.answer; const isPick = picked[i] === j;
-        const style = chosen ? (isRight ? { background: '#dcfce7', borderColor: '#16a34a', color: '#166534' } : isPick ? { background: '#fee2e2', borderColor: '#dc2626', color: '#991b1b' } : { opacity: .6 }) : undefined;
-        return <button key={j} type="button" className="btn btn-ghost btn-sm" style={style} onClick={() => !chosen && setPicked({ ...picked, [i]: j })}>{o}{chosen && isRight ? ' ✓' : ''}</button>;
-      })}</div>
-    </div>)}
-    {n > 0 && <div><Button size="sm" variant="ghost" onClick={() => setPicked({})}>{tr('ابدأ من الأول')}</Button></div>}
-  </div></Card>;
 }
 
 function SpeakPrompt({ q, n, sessionId, saved, onSaved, onDeleted }: { q: string; n: number; sessionId: string; saved: Recording[]; onSaved: (r: Recording) => void; onDeleted: (r: Recording) => void }) {
@@ -75,9 +57,6 @@ export function MoreTab({ more, sessionId, onYouglish }: { more: MoreContent; se
       <b>{tr('فقرة فيها كل الكلمات دي')}</b>
       <Reading r={more.reading} />
     </div></Card>
-    <Mcq title={tr('أسئلة على الفقرة')} list={more.reading.questions} hint={tr('جاوب من الفقرة فوق.')} />
-    <Mcq title={tr('أسئلة على الدرس')} list={more.questions} hint={tr('كلمات وجرامر الجلسة.')} />
-
     <Card><div className="stack">
       <div><b>{tr('اتكلم')}</b><div className="muted" style={{ fontSize: '.85rem' }}>{tr('جاوب بصوتك: سجّل نفسك واسمع الإجابة، أو انسخ السؤال وجاوب مع أي ذكاء اصطناعي يصحّح لك.')}</div></div>
       {more.speaking.map((q, i) => <SpeakPrompt key={i} q={q} n={i + 1} sessionId={sessionId} saved={saved.filter((r) => r.question_index === i)} onSaved={add} onDeleted={remove} />)}
