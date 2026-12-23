@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, Check, ChevronLeft, ChevronDown, Play, PlayCircle } from 'lucide-react';
+import { Lock, Check, ChevronLeft, ChevronDown, ClipboardCheck, Play, PlayCircle } from 'lucide-react';
 import type { Level } from '../../types';
 import { PageTour } from '../../components/Tour';
 import { SubscribeButtons } from '../../components/Upsell';
@@ -7,7 +7,8 @@ import { useApp } from '../../lib/store';
 import { Badge, Progress, SectionTitle, fmtDay } from '../../components/UI';
 import { upcomingDate, sessionOpen, levelFullyOpen, levelLabel, arabicDate } from '../../lib/domain';
 import { isSubscribed } from '../../lib/subscription';
-import { blockedBy, continueSession, finishedCount, sessionComplete } from '../../lib/sessionDone';
+import { blockedBy, continueSession, examStatus, finishedCount, levelSize, sessionComplete } from '../../lib/sessionDone';
+import { examResult, hasExam } from '../../lib/levelExam';
 import { sessionScore } from '../../lib/sessionScore';
 import { go } from '../../App';
 import { tr, localeTag } from '../../lib/i18n';
@@ -32,7 +33,22 @@ export function SessionList({ level }: { level: Level }) {
       {score.total > 0 && <b className="course-score" dir="ltr">{score.total}/{score.max}</b>}
       <ChevronLeft size={18} className="plan-chev" />
     </button>;
-  })}</div>;
+  })}{sessions.length > 0 && hasExam(level.id) && <ExamRow level={level} />}</div>;
+}
+
+/** Last row of every level: session 8, the assessment. */
+function ExamRow({ level }: { level: Level }) {
+  const { user, data } = useApp();
+  const state = examStatus(data, user!, level.id);
+  const n = levelSize(data, level.id);
+  const result = examResult(data, level.id, user!.id);
+  const closed = state === 'closed' || state === 'sessions';
+  return <button className={`course-row ${state === 'open' && user!.role !== 'admin' ? 'is-now' : ''} ${state === 'done' ? 'is-done' : ''} ${closed ? 'is-closed' : ''}`} onClick={() => go(`/exam/${level.id}`)}>
+    <span className="course-n">{state === 'done' ? <Check size={18} strokeWidth={3} /> : closed ? <Lock size={16} /> : <ClipboardCheck size={18} />}</span>
+    <span className="plan-text"><strong>{tr('امتحان التقييم')}</strong><small>{`Session ${n} · ${tr('30 سؤال على الليفل كله')}`}</small></span>
+    {result && <b className="course-score" dir="ltr">{result.score}/{result.max}</b>}
+    <ChevronLeft size={18} className="plan-chev" />
+  </button>;
 }
 
 /** "كورساتي": the student's course first, then the other levels opened for him, then the rest of the path (titles only). */
@@ -42,19 +58,20 @@ export function Roadmap() {
   if (!user) return null;
   const levels = [...data.levels].sort((a, b) => a.order - b.order);
   const level = levels.find((l) => l.id === user.levelId) || levels[0];
-  const sessions = sessionsOf(data, level?.id) as any[];
   const next = continueSession(data, user, level?.id);
   const mine = levels.filter((l) => l.id !== level?.id && levelFullyOpen(user, l, data.levels));
   const kept = levels.filter((l) => l.id !== level?.id && !mine.includes(l) && (user.pastLevelIds || []).includes(l.id)); // studied before, closed until he renews
   const rest = levels.filter((l) => l.id !== level?.id && !mine.includes(l) && !kept.includes(l));
   const done = level ? finishedCount(data, level.id, user.id) : 0;
+  const total = level ? levelSize(data, level.id) : 0;
+  const examNow = level && !next && hasExam(level.id) && examStatus(data, user, level.id) === 'open';
   const card = (l: Level, kind: 'open' | 'kept' | 'locked') => {
     const list = sessionsOf(data, l.id) as any[];
     const on = shown === l.id;
     return <section key={l.id} className={`course-card is-${kind}`}>
       <button type="button" className="course-head" aria-expanded={on} disabled={!list.length} onClick={() => setShown(on ? '' : l.id)}>
         <strong><bdi dir="ltr">{levelLabel(l)}</bdi></strong>
-        {kind !== 'locked' && <Badge tone="green"><bdi dir="ltr">{finishedCount(data, l.id, user.id)}/{list.length}</bdi></Badge>}
+        {kind !== 'locked' && <Badge tone="green"><bdi dir="ltr">{finishedCount(data, l.id, user.id)}/{levelSize(data, l.id)}</bdi></Badge>}
         {kind !== 'open' && <Lock size={16} aria-label={tr('🔒 مقفول')} />}
         {list.length > 0 && <ChevronDown size={18} className={on ? 'is-up' : ''} />}
       </button>
@@ -66,10 +83,11 @@ export function Roadmap() {
     <h1>{tr('كورساتي')}</h1>
     {level && <section className="course-hero">
       <div className="between"><h2><bdi dir="ltr">{levelLabel(level)}</bdi></h2><Badge tone="green">{tr('كورسك الحالي')}</Badge></div>
-      <small>{done} {tr('من')} {sessions.length} {tr('سيشن')}{isSubscribed(user) && user.subscriptionEnd ? ` · ${tr('اشتراكك لحد {0}', [arabicDate(user.subscriptionEnd, localeTag())])}` : ''}</small>
-      <Progress value={sessions.length ? (done / sessions.length) * 100 : 0} />
+      <small>{done} {tr('من')} {total} {tr('سيشن')}{isSubscribed(user) && user.subscriptionEnd ? ` · ${tr('اشتراكك لحد {0}', [arabicDate(user.subscriptionEnd, localeTag())])}` : ''}</small>
+      <Progress value={total ? (done / total) * 100 : 0} />
       <div className="row">
         {next && <button className="btn btn-primary" onClick={() => go(`/session/${next.id}`)}>{tr('كمّل')} · <bdi dir="ltr">Session {next.order}</bdi></button>}
+        {examNow && <button className="btn btn-primary" onClick={() => go(`/exam/${level.id}`)}>{tr('امتحان التقييم')}</button>}
         <button className="btn btn-ghost" onClick={() => go(`/level/${level.id}`)}><PlayCircle size={18} /> {tr('شرح الليفل')}</button>
       </div>
     </section>}

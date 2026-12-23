@@ -1,6 +1,7 @@
 import type { AppData, Session, User } from '../types';
 import { placeTime } from './lessonPlace.ts';
 import { getBank } from './questionBank.ts';
+import { examState, examTaken, hasExam } from './levelExam.ts';
 import { priorFor } from './review.ts';
 import { sessionOpen, sessionStatus, wordProgressId, practiceId, COMPLETE_LABEL } from './domain.ts';
 
@@ -42,7 +43,14 @@ export function continueSession(data: AppData, user: User, levelId?: string): Se
     ...data.attempts.filter((a) => a.studentId === user.id && a.sessionId === s.id).map((a) => Date.parse(a.createdAt) || 0));
   return open.map((s) => ({ s, t: last(s) })).reduce<{ s: Session; t: number } | undefined>((best, x) => (!best || x.t > best.t ? x : best), undefined)?.s;
 }
-export const finishedCount = (data: AppData, levelId: string, studentId: string) => data.sessions.filter((s) => s.levelId === levelId && sessionComplete(data, s, studentId)).length;
+/** Sessions of a level, the assessment (its last session) included. */
+export const levelSize = (data: AppData, levelId: string) => { const n = data.sessions.filter((s) => s.levelId === levelId).length; return n && hasExam(levelId) ? n + 1 : n; };
+export const finishedCount = (data: AppData, levelId: string, studentId: string) => data.sessions.filter((s) => s.levelId === levelId && sessionComplete(data, s, studentId)).length + (hasExam(levelId) && examTaken(data, levelId, studentId) ? 1 : 0);
+/** Can the student take the level's assessment now? Every session must be complete, unless the admin opened it for him. */
+export function examStatus(data: AppData, user: User, levelId: string) {
+  const all = data.sessions.filter((s) => s.levelId === levelId);
+  return examState(data, user, levelId, all.length > 0 && all.every((s) => sessionComplete(data, s, user.id)));
+}
 
 /** Same as sessionStatus, but a fully finished session reads "مكتمل". */
 export function sessionView(data: AppData, s: Session, studentId: string) {

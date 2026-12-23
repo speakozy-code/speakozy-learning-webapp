@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { examResult, hasExam } from '../lib/levelExam';
 import { listAllRecordings, recordingUrl, deleteRecording, type Recording } from '../lib/recordings';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, Stat, SectionTitle, Empty, Tabs, Field, Modal, Table, fmtDate, fmtDay, isLate } from '../components/UI';
@@ -133,8 +134,13 @@ export function StudentsPage() {
         const options = levels.filter((l) => l.id !== form.levelId && (key === 'extraLevelIds' ? !(form.pastLevelIds || []).includes(l.id) : (form.pastLevelIds || []).includes(l.id) || (editing?.pastLevelIds || []).includes(l.id)));
         return options.length > 0 && <div key={key} className="field"><span className="field-label">{label}</span><div className="level-checks">{options.map((l) => <label key={l.id}><input type="checkbox" checked={(form[key] || []).includes(l.id)} onChange={() => setForm({ ...form, [key]: toggleId(form[key], l.id) })} /> {l.title}</label>)}</div><span className="field-hint">{hint}</span></div>;
       })}
-      <div>
-      </div>
+      {form.role !== 'admin' && (() => {
+        const list = levels.filter((l) => hasExam(l.id) && (l.id === form.levelId || (form.extraLevelIds || []).includes(l.id) || (form.pastLevelIds || []).includes(l.id)));
+        return list.length > 0 && <div className="field"><span className="field-label">فتح امتحان التقييم (سيشن 8)</span><div className="level-checks">{list.map((l) => {
+          const r = examResult(data, l.id, editing?.id);
+          return <label key={l.id}><input type="checkbox" disabled={!!r} checked={!!r || (form.examOpenLevelIds || []).includes(l.id)} onChange={() => setForm({ ...form, examOpenLevelIds: toggleId(form.examOpenLevelIds, l.id) })} /> {l.title}{r && <> · <bdi dir="ltr">{r.score}/{r.max}</bdi></>}</label>;
+        })}</div><span className="field-hint">الامتحان بيفتح لوحده لما الطالب يخلّص كل سيشنات الليفل. علّم هنا لو عايز تفتحه ليه كاستثناء. اللي امتحن بتظهر درجته من 30.</span></div>;
+      })()}
       {error && <div className="note">{error}</div>}
       <div className="row between"><Button onClick={save}>احفظ الحساب</Button><Button variant="ghost" onClick={() => setEditing(null)}>إلغاء</Button></div>
     </Modal>

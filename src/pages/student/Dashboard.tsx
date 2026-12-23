@@ -8,8 +8,9 @@ import { VideoCard } from '../../components/VideoCard';
 import { Card, SectionTitle, Progress, fmtDay, isLate } from '../../components/UI';
 import { sessionOpen, upcomingDate, arabicDate } from '../../lib/domain';
 import { dueWords } from '../../lib/srs';
-import { continueSession, finishedCount, sessionComplete } from '../../lib/sessionDone';
+import { continueSession, examStatus, finishedCount, levelSize, sessionComplete } from '../../lib/sessionDone';
 import { sessionScore, lessonsThisWeek, WEEK_GOAL } from '../../lib/sessionScore';
+import { hasExam } from '../../lib/levelExam';
 import { TRIAL_VIDEO, HOWTO_VIDEO } from '../../lib/videoSlots';
 import { tr, localeTag } from '../../lib/i18n';
 
@@ -39,7 +40,9 @@ export function StudentDashboard() {
   const late = openTasks.filter((t) => isLate(t.dueAt)).length;
   const due = dueWords(data.savedWords.filter((w) => w.studentId === user.id), new Date().toISOString()).length;
   const done = level ? finishedCount(data, level.id, user.id) : 0;
-  const pct = sessions.length ? (done / sessions.length) * 100 : 0;
+  const total = level ? levelSize(data, level.id) : 0;
+  const pct = total ? (done / total) * 100 : 0;
+  const examNow = !!level && !next && hasExam(level.id) && examStatus(data, user, level.id) === 'open';
   const week = Math.min(WEEK_GOAL, lessonsThisWeek(data, user.id));
   const date = after ? upcomingDate(after.dueAt) : '';
   const hide = () => { try { localStorage.setItem(INTRO_KEY, '1'); } catch {} setHidden(true); };
@@ -56,6 +59,9 @@ export function StudentDashboard() {
         <ScoreRing value={score.total} max={score.max} label={tr('من {0}', [score.max])} />
         <div className="hero-text"><small>{tr('كمّل من حيث وقفت')}</small><h2><bdi dir="ltr">{next.title}</bdi></h2><small><bdi dir="ltr">{level?.title}</bdi> · <bdi dir="ltr">Session {next.order}</bdi></small></div>
         <button className="btn btn-primary hero-go" onClick={() => go(`/session/${next.id}`)}>{tr('كمّل الدرس')}</button>
+      </> : examNow ? <>
+        <div className="hero-text"><small>{tr('خلّصت كل سيشنات الليفل')}</small><h2>{tr('امتحان التقييم')}</h2><small><bdi dir="ltr">{level.title}</bdi> · <bdi dir="ltr">Session {total}</bdi></small></div>
+        <button className="btn btn-primary hero-go" onClick={() => go(`/exam/${level.id}`)}>{tr('ابدأ الامتحان')}</button>
       </> : <>
         <div className="hero-text"><h2>{tr('مفيش سيشن مفتوحة دلوقتي')}</h2></div>
         <button className="btn btn-primary hero-go" onClick={() => go('/roadmap')}>{tr('افتح كورساتي')}</button>
@@ -74,7 +80,7 @@ export function StudentDashboard() {
       <section className="stack">
         <SectionTitle title={tr('مستواك')} />
         <Card className="stack">
-          <div className="between"><h3><bdi dir="ltr">{level?.title}</bdi></h3><small className="muted">{done} {tr('من')} {sessions.length} {tr('سيشن')}</small></div>
+          <div className="between"><h3><bdi dir="ltr">{level?.title}</bdi></h3><small className="muted">{done} {tr('من')} {total} {tr('سيشن')}</small></div>
           <Progress value={pct} />
           {user.subscriptionEnd && <small className="muted">{tr('اشتراكك لحد {0}', [arabicDate(user.subscriptionEnd, localeTag())])}</small>}
         </Card>

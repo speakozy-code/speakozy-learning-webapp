@@ -9,6 +9,7 @@ export interface User {
   gender?: 'male' | 'female';
   /** levels the admin opened on top of the student's own level */ extraLevelIds?: string[];
   /** levels he studied before; they stay in his account */ pastLevelIds?: string[];
+  /** levels whose assessment (session 8) the admin opened before the sessions were finished */ examOpenLevelIds?: string[];
   /** YYYY-MM-DD: the last day of the subscription; after it the student is automatically treated as not subscribed */ subscriptionEnd?: string;
 }
 

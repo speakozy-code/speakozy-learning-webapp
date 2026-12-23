@@ -10,7 +10,7 @@ import { mergeWords } from './wordFixes';
 import { setGrammarOverrides } from './grammar/index';
 import { uid, today, addScoreOnce, buildStudentAccount, dailyNotifications, withExpiry, withTrial, withCurrentLevel, subscriptionDaysLeft, cairoToday, arabicDate } from './domain';
 import { isFirebase, fbSignIn, fbSignOut, fbLoadAll, fbWrite, fbDelete } from './firebase';
-import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbSendPasswordReset, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz } from './supabase';
+import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbSendPasswordReset, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz, sbGradeExam } from './supabase';
 import { englishify } from './translate';
 
 const KEY = 'speakozy-demo-v12';
@@ -182,6 +182,8 @@ type Ctx = {
   grantScore: (studentId: string, source: string, points: number, refId: string) => Promise<void>;
   /** Cloud mode: the server grades the answers (returns the result). Demo / local mode: returns null and the page grades locally. */
   gradeQuiz: (sessionId: string, kind: 'word' | 'grammar' | 'quiz' | 'pron', answers: Record<string, string>) => Promise<null | { score: number; max: number; points: number; marks: Record<string, boolean> }>;
+  /** level assessment; null = not a cloud student (graded in the page) */
+  gradeExam: (levelId: string, answers: Record<string, string>) => Promise<null | { score: number; max: number; points: number; marks: Record<string, boolean> }>;
   log: (action: string, target: string) => Promise<void>;
   resetDemo: () => void;
 };
@@ -433,6 +435,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return r;
   }
 
+  async function gradeExam(levelId: string, answers: Record<string, string>) {
+    if (CLOUD !== 'supabase' || !user || user.role !== 'student') return null;
+    const r = await sbGradeExam(levelId, answers);
+    await refresh();
+    return r;
+  }
+
   async function log(action: string, target: string) {
     await put('logs', { actorId: user?.id || 'system', action, target, createdAt: today() });
   }
@@ -445,5 +454,5 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // hidden words (deleted in the admin lesson editor) never reach any page; grammar edits are registered for every reader
   const view = React.useMemo(() => { setGrammarOverrides(data.grammarNotes as any); return { ...data, users: (data.users || []).map(withExpiry), dictionary: (data.dictionary || []).filter((w) => !w.hidden) } as AppData; }, [data]);
-  return <AppCtx.Provider value={{ user: user ? withCurrentLevel(withTrial(withExpiry(user)), view.levels) : null, ready, demo, data: view, login, signup, loginWithGoogle, logout, setUser, saveProfile, requestPasswordChange, put, remove, putSettings, grantScore, gradeQuiz, log, resetDemo }}>{children}</AppCtx.Provider>;
+  return <AppCtx.Provider value={{ user: user ? withCurrentLevel(withTrial(withExpiry(user)), view.levels) : null, ready, demo, data: view, login, signup, loginWithGoogle, logout, setUser, saveProfile, requestPasswordChange, put, remove, putSettings, grantScore, gradeQuiz, gradeExam, log, resetDemo }}>{children}</AppCtx.Provider>;
 }
