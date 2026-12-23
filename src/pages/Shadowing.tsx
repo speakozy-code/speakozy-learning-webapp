@@ -6,17 +6,17 @@ import { ShadowClipView } from './ListenClips';
 import { Headphones } from 'lucide-react';
 import { UpsellModal, SubscribeButtons } from '../components/Upsell';
 import { isSubscribed } from '../lib/subscription';
+import { NO_SHADOWING, pickableLevels } from '../lib/domain';
 import { tr } from '../lib/i18n';
 
 
 export default function ShadowingPage() {
   const { user, data } = useApp();
   const admin = user?.role === 'admin';
-  const allLevels = [...data.levels].sort((a, b) => a.order - b.order);
-  // every level is visible to everyone; only the student's own level can be practiced
-  const levels = allLevels;
-  const [tab, setTab] = useState(user?.levelId || allLevels[0]?.id);
-  React.useEffect(() => { if (user?.levelId) setTab(user.levelId); }, [user?.levelId]);
+  // the student sees the levels opened for him only (usually one); elementary levels have no shadowing
+  const levels = (!user ? [] : admin ? [...data.levels].sort((a, b) => a.order - b.order) : pickableLevels(user, data.levels)).filter((l) => !NO_SHADOWING.includes(l.id));
+  const [picked, setTab] = useState('');
+  const tab = (levels.find((l) => l.id === picked) || levels.find((l) => l.id === user?.levelId) || levels[0])?.id;
   const [upsell, setUpsell] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   if (!user) return null;
@@ -31,9 +31,9 @@ export default function ShadowingPage() {
     <div><h1><Headphones size={22} /> {tr('الشادوينج')}</h1>
       <p className="muted">{tr('اتكلم إنجليزي زي المتحدثين الأصليين — اسمع، ردّد، سجّل، وابعت. فيديوهات مختارة لكل مستوى.')}</p></div>
 
-    <Tabs tabs={levels.map((l) => ({ id: l.id, label: l.title }))} active={tab} onChange={setTab} />
+    {levels.length > 1 && <Tabs tabs={levels.map((l) => ({ id: l.id, label: l.title }))} active={tab} onChange={setTab} />}
 
-    {openClip ? <ShadowClipView clip={openClip} canComplete={subscribed && !admin} onBack={() => setOpenId(null)} /> : <Card>
+    {!levels.length ? <Card><Empty icon="🎬" title={tr('الشادوينج بيبدأ من Pre 1')} hint={tr('ركّز دلوقتي على سيشنات مستواك، وهيفتحلك مع أول مستوى بعد E3.')} /></Card> : openClip ? <ShadowClipView clip={openClip} canComplete={subscribed && !admin} onBack={() => setOpenId(null)} /> : <Card>
       <SectionTitle title={tr('كليبات {0}', [level?.title || ''])} action={<Badge tone="blue">{clips.length} {tr('كليب')}</Badge>} />
       {clips.length ? <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '.8rem' }}>
         {clips.map((c, k) => {

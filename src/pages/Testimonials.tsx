@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty } from '../components/UI';
-import { go } from '../App';
 import { MessageSquareHeart } from 'lucide-react';
 import { tr } from '../lib/i18n';
 import { FeedbackGallery } from '../components/FeedbackGallery';

@@ -6,6 +6,7 @@ import { Card, Button, Badge, SectionTitle } from '../components/UI';
 import { go } from '../App';
 import { TRIAL_VIDEO, youtubeEmbed } from '../lib/videoSlots';
 import { Play, MessageCircle, Gift, BookOpen, Headphones, Mic } from 'lucide-react';
+import { LEVELS_COUNT } from '../lib/offer';
 import { tr } from '../lib/i18n';
 import { FeedbackGallery } from '../components/FeedbackGallery';
 import { FEEDBACK_COUNT } from '../lib/feedbackQuotes';
@@ -27,7 +28,7 @@ const COURSE_FACTS = [
 
 export default function TrialPage() {
   const { user, data } = useApp();
-  const levels = [...data.levels].sort((a, b) => a.order - b.order);
+  const levels = [...data.levels].sort((a, b) => a.order - b.order).slice(0, LEVELS_COUNT);
   return <div className="stack trial-page">
     {!user && <div className="trial-topbar">
       <div className="auth-brand"><span className="brand-dot" /> SPEAKOZY</div>
@@ -75,7 +76,7 @@ export default function TrialPage() {
       <div className="row">
         {levels.map((l) => <Badge key={l.id} tone="green">{l.title}</Badge>)}
       </div>
-      <p className="muted" style={{ lineHeight: 1.8 }}>{tr('من E1 لحد Upper 2 — كل مستوى فيه جلسات مباشرة وكلمات وجرامر وتمارين محادثة، وتاسكات يومية على الجروب.')}</p>
+      <p className="muted" style={{ lineHeight: 1.8 }}>{tr('من E1 لحد Upper 3 — كل مستوى فيه جلسات مباشرة وكلمات وجرامر وتمارين محادثة، وتاسكات يومية على الجروب.')}</p>
     </Card>
 
     <Card style={{ textAlign: 'center' }}>

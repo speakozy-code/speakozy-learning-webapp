@@ -1,7 +1,7 @@
 import type { AppData, Session } from '../types';
-import { getBank } from './questionBank';
-import { priorFor } from './review';
-import { sessionStatus, wordProgressId, practiceId, COMPLETE_LABEL } from './domain';
+import { getBank } from './questionBank.ts';
+import { priorFor } from './review.ts';
+import { sessionStatus, wordProgressId, practiceId, COMPLETE_LABEL } from './domain.ts';
 
 /**
  * A session is complete once the student studied every word and took each of its quizzes
@@ -22,6 +22,17 @@ export function sessionComplete(data: AppData, s: Session, studentId: string): b
   if (grammar.length && !priorFor(data, studentId, grammar as any, (q) => [`gq:${s.id}:${q.id}`, practiceId('grammar', s.id, Number(String(q.id).split('-').pop()) || 1)])) return false;
   return true;
 }
+
+/** The earlier session of the same level that must be finished first, if any. A session the student already started is never closed again. */
+export function blockedBy(data: AppData, s: Session, user: { id: string; role?: string }): Session | null {
+  if (user.role === 'admin') return null;
+  if (data.progress.some((p) => p.studentId === user.id && p.sessionId === s.id) || data.attempts.some((a) => a.studentId === user.id && a.sessionId === s.id)) return null;
+  const bank = getBank(data);
+  const before = data.sessions.filter((x) => x.levelId === s.levelId && x.order < s.order).sort((a, b) => b.order - a.order);
+  const prev = before.find((x) => (bank.get(x.id)?.session || []).length); // sessions without a quiz cannot hold anyone back
+  return prev && !sessionComplete(data, prev, user.id) ? prev : null;
+}
+export const finishedCount = (data: AppData, levelId: string, studentId: string) => data.sessions.filter((s) => s.levelId === levelId && sessionComplete(data, s, studentId)).length;
 
 /** Same as sessionStatus, but a fully finished session reads "مكتمل". */
 export function sessionView(data: AppData, s: Session, studentId: string) {

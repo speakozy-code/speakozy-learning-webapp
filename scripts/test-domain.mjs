@@ -7,6 +7,10 @@ import { schedule, dueWords } from '../src/lib/srs.ts';
 import { levelFullyOpen } from '../src/lib/domain.ts';
 import { subscriptionExpired, withExpiry, extendEnd, withCurrentLevel, pickableLevels, scoreLevelId, levelScore, engagementProgress } from '../src/lib/domain.ts';
 import { readFileSync } from 'node:fs';
+import { seedData } from '../src/lib/seed.ts';
+import { blockedBy } from '../src/lib/sessionDone.ts';
+import { needsProfileCompletion } from '../src/lib/profileRules.ts';
+import { getBank } from '../src/lib/questionBank.ts';
 
 let pass = 0;
 const t = (name, fn) => { fn(); pass++; console.log('ok -', name); };
@@ -38,33 +42,51 @@ t('حالة الجلسة تتبع الإكمال والاعتماد', () => {
   assert.equal(sessionStatus(base, s, 'stu').key, 'approved');
   assert.equal(levelProgress(base, 'l1', 'stu'), 100);
 });
-t('نطاق المستويات من أول ليفل لآخر ليفل', () => {
-  const levels = [{ id: 'l1', order: 1 }, { id: 'l2', order: 2 }, { id: 'l3', order: 3 }, { id: 'l4', order: 4 }];
-  const u = { id: 'u', name: '', email: '', role: 'student', active: true, levelId: 'l2', maxLevelId: 'l3', createdAt: '' };
-  assert.equal(canOpenLevel(u, levels[0], levels), true);
-  assert.equal(canOpenLevel(u, levels[3], levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l2', order: 3 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l3', order: 5 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 1 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 2 }, levels), false);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l4', order: 1 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l4', order: 2 }, levels), false);
-});
-t('نطاق مستوى واحد: أول ليفل = آخر ليفل', () => {
+t('الطالب بيدخل سيشنات مستواه بس، والباقي عناوين', () => {
   const levels = [{ id: 'l1', order: 1 }, { id: 'l7', order: 7 }, { id: 'l8', order: 8 }];
-  const u = { id: 'u', name: '', email: '', role: 'student', active: true, subscribed: true, levelId: 'l7', maxLevelId: 'l7', createdAt: '' };
+  const u = { id: 'u', role: 'student', active: true, subscribed: true, levelId: 'l7', maxLevelId: 'l7' };
+  assert.equal(canOpenLevel(u, levels[0], levels), true); // the level is listed
   assert.equal(sessionOpen(u, { id: 's', levelId: 'l7', order: 4 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 1 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 2 }, levels), false);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l8', order: 2 }, levels), false);
+  for (const levelId of ['l1', 'l8']) for (const order of [1, 2]) assert.equal(sessionOpen(u, { id: 's', levelId, order }, levels), false);
 });
-t('غير المشترك: أول سيشن فقط من كل ليفل حتى لو النطاق واسع', () => {
-  const levels = [{ id: 'l1', order: 1 }, { id: 'l2', order: 2 }, { id: 'l7', order: 7 }];
-  const u = { id: 'u', name: '', email: '', role: 'student', active: true, subscribed: false, levelId: 'l1', maxLevelId: 'l7', createdAt: '' };
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 1 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l1', order: 2 }, levels), false);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l7', order: 1 }, levels), true);
-  assert.equal(sessionOpen(u, { id: 's', levelId: 'l7', order: 3 }, levels), false);
+t('الليفلات الإضافية والسابقة مفتوحة زيادة عن المستوى، والنطاق القديم لسه شغال', () => {
+  const levels = [1, 2, 3, 4, 5].map((o) => ({ id: 'l' + o, order: o }));
+  const u = { id: 'u', role: 'student', subscribed: true, levelId: 'l3', maxLevelId: 'l3', extraLevelIds: ['l5'], pastLevelIds: ['l2'] };
+  assert.deepEqual(pickableLevels(u, levels).map((l) => l.id), ['l2', 'l3', 'l5']);
+  assert.equal(sessionOpen(u, { levelId: 'l5', order: 3 }, levels), true);
+  assert.equal(sessionOpen(u, { levelId: 'l4', order: 1 }, levels), false);
+  assert.deepEqual(pickableLevels({ role: 'student', levelId: 'l2', maxLevelId: 'l4' }, levels).map((l) => l.id), ['l2', 'l3', 'l4']);
+});
+t('غير المشترك: أول سيشن من مستواه بس', () => {
+  const levels = [{ id: 'l1', order: 1 }, { id: 'l2', order: 2 }];
+  const u = { id: 'u', role: 'student', subscribed: false, levelId: 'l1', maxLevelId: 'l1', extraLevelIds: ['l2'], pastLevelIds: ['l2'] };
+  assert.equal(sessionOpen(u, { levelId: 'l1', order: 1 }, levels), true);
+  assert.equal(sessionOpen(u, { levelId: 'l1', order: 2 }, levels), false);
+  assert.equal(sessionOpen(u, { levelId: 'l2', order: 1 }, levels), false);
+});
+t('سيشن جديدة مابتفتحش غير لما اللي قبلها تخلص (كلمات + كل الكويزات)', () => {
+  const data = { ...seedData(), progress: [], attempts: [] };
+  const user = { id: 'stu-1', role: 'student' };
+  const [s1, s2] = data.sessions.filter((s) => s.levelId === 'l1').sort((a, b) => a.order - b.order);
+  assert.equal(blockedBy(data, s1, user), null);
+  assert.equal(blockedBy(data, s2, user)?.id, s1.id);
+  assert.equal(blockedBy(data, s2, { ...user, role: 'admin' }), null);
+  const started = { ...data, progress: [{ studentId: 'stu-1', sessionId: s2.id, sectionId: 'word:x' }] };
+  assert.equal(blockedBy(started, s2, user), null, 'a started session is never closed again');
+  const bank = getBank(data).get(s1.id);
+  const words = data.dictionary.filter((w) => (w.sessionIds || []).includes(s1.id));
+  const att = (questionId) => ({ studentId: 'stu-1', sessionId: s1.id, questionId, answer: 'x', autoScore: 0, status: 'rejected' });
+  const noQuiz = { ...data, progress: words.map((w) => ({ studentId: 'stu-1', sessionId: s1.id, sectionId: `word:${w.word.toLowerCase()}` })) };
+  assert.equal(blockedBy(noQuiz, s2, user)?.id, s1.id, 'words alone are not enough');
+  const all = { ...noQuiz, attempts: [...bank.words.map((q) => att(`wordquiz:${s1.id}:${q.id}`)), ...bank.grammar.map((q) => att(`gq:${s1.id}:${q.id}`)), ...bank.session.map((q) => att(q.id))] };
+  assert.equal(blockedBy(all, s2, user), null);
+});
+t('الحساب الجديد لازم يختار ولد أو بنت، والقديم مابيتقفلش', () => {
+  const u = { role: 'student', name: 'Sara Ali', phone: '01012345678', createdAt: '2026-12-25T10:00:00Z' };
+  assert.equal(needsProfileCompletion(u), true);
+  assert.equal(needsProfileCompletion({ ...u, gender: 'female' }), false);
+  assert.equal(needsProfileCompletion({ ...u, createdAt: '2026-12-01T10:00:00Z' }), false);
+  assert.equal(needsProfileCompletion({ ...u, gender: 'male', phone: '' }), true);
 });
 t('النقاط لا تُحتسب مرتين لنفس النشاط', () => {
   const d = { scores:[], settings:{} };
@@ -93,7 +115,7 @@ t('نقاط نسبية: نص الدرجة = نص النقاط', () => assert.equ
 t('نقاط نسبية: صفر = صفر نقاط', () => assert.equal(proportionalScore(0, 10, 10), 0));
 t('نقاط نسبية: لا تتخطى الحد الأقصى ولا تقل عن صفر', () => { assert.equal(proportionalScore(99, 10, 10), 10); assert.equal(proportionalScore(-3, 10, 10), 0); assert.equal(proportionalScore(5, 0, 10), 0); });
 t('markWord() مفيهاش نقاط مجانية', () => assert.ok(!fnBody('markWord').includes('grantScore')));
-t('submitGrammar() و submitWordQuiz() بيستخدموا النقاط النسبية', () => { for (const n of ['submitGrammar', 'submitWordQuiz']) assert.ok(fnBody(n).includes('proportionalScore'), n); });
+t('كل كويز نقاطه نسبية، والتاسكات من غير نقاط', () => { assert.ok(fnBody('submitQuiz').includes('proportionalScore')); assert.ok(!fnBody('toggle').includes('grantScore')); });
 t('قواعد النقاط الجديدة ليها قيم افتراضية', () => { for (const k of ['taskPending', 'taskApproved', 'speakingExercise', 'writingExercise']) assert.ok(scoreRule({}, k) > 0, k); assert.equal(scoreRule({ taskApproved: 9 }, 'taskApproved'), 9); });
 t('نفس النشاط لا يتحسب مرتين (اعتماد التاسك)', () => {
   const d = { scores: [] };

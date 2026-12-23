@@ -13,6 +13,7 @@ export const PLANNED_LEVELS: AppData['levels'] = [
   { id: 'l12', title: 'Upper 3', cefr: 'B2++', order: SOURCE_LEVELS.length + 1, description: 'Upper Intermediate 3 · content coming soon', active: true },
   { id: 'l13', title: 'Advanced 1', cefr: 'C1', order: SOURCE_LEVELS.length + 2, description: 'Advanced 1 · content coming soon', active: true },
   { id: 'l14', title: 'Advanced 2', cefr: 'C1+', order: SOURCE_LEVELS.length + 3, description: 'Advanced 2 · content coming soon', active: true },
+  { id: 'l15', title: 'Advanced 3', cefr: 'C1++', order: SOURCE_LEVELS.length + 4, description: 'Advanced 3 · content coming soon', active: true },
 ].filter((l) => !SOURCE_LEVELS.some((x) => x.id === l.id));
 const LEVELS = [...SOURCE_LEVELS, ...PLANNED_LEVELS];
 const SESSIONS = ((D as any).sessions as AppData['sessions']).map((session) => {

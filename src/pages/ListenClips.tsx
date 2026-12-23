@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, Field } from '../components/UI';
-import { uid, today, scoreRule } from '../lib/domain';
+import { uid, today } from '../lib/domain';
 import { lookupWord, type LookupEntry } from '../lib/dictionaryProvider';
 import type { ListenClip, ListenLine } from '../types';
 import { Headphones, Play, Snail, Repeat, Bookmark, Volume2 } from 'lucide-react';
@@ -168,7 +168,7 @@ function SpeedPick({ value, onChange }: { value: number; onChange: (r: number) =
 }
 
 export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip; canComplete: boolean; onBack: () => void }) {
-  const { user, data, put, remove, grantScore } = useApp();
+  const { user, data, put, remove } = useApp();
   const main = useRef<PlayerApi>(null);
   const card = useRef<PlayerApi>(null);
   const [rates, setRates] = useState<Record<number, number>>({});
@@ -188,7 +188,6 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
   const all = clip.lines.length > 0 && doneCount === clip.lines.length;
   const taskId = `shadow-${clip.id}`;
   const comp = data.taskCompletions.find((c) => c.studentId === user.id && c.taskId === taskId);
-  const st = comp ? (comp.status || 'approved') : '';
   const range = (i: number): [number, number] => [Math.max(clip.start, clip.lines[i].t - 0.15), lineEnd(clip, i)];
 
   function playCard(i: number) {
@@ -213,15 +212,11 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
   async function master(i: number) {
     if (mastered(i)) return;
     await put('attempts', { id: uid(), studentId: user!.id, sessionId: 'shadow', questionId: key(i), answer: 'mastered', autoScore: 0, maxScore: 0, status: 'approved', createdAt: today() });
-    const pts = scoreRule(data.settings.scoreRules, 'shadowLine');
-    if (pts > 0) await grantScore(user!.id, 'shadow', pts, `shadow-line-${clip.id}-${i}-${user!.id}`);
   }
   async function unmaster(i: number) { const a = mastered(i); if (a) await remove('attempts', a.id); }
   async function complete() {
     if (!canComplete || comp) return;
     await put('taskCompletions', { taskId, studentId: user!.id, completedAt: new Date().toISOString().slice(0, 10), status: 'approved' });
-    const pts = scoreRule(data.settings.scoreRules, 'shadowDone');
-    if (pts > 0) await grantScore(user!.id, 'shadow', pts, `shadow-done-${clip.id}-${user!.id}`);
   }
 
   return <div className="stack">
@@ -279,9 +274,7 @@ export function ShadowClipView({ clip, canComplete, onBack }: { clip: ListenClip
           {!all ? <p className="muted" style={{ margin: 0 }}>{tr('اتقن كل الجمل الأول (')}{doneCount} / {clip.lines.length}).</p> : <div className="row" style={{ gap: '.5rem', flexWrap: 'wrap' }}>
             <Button onClick={playAll}><Play size={16} /> {tr('شغّل وشادو')}</Button>
             {canComplete && !comp && <Button onClick={complete}>{tr('عملتها ✓')}</Button>}
-            {st === 'pending' && <Badge tone="amber">{tr('بانتظار المدرّس')}</Badge>}
-            {st === 'approved' && <Badge tone="green">{tr('معتمد')}</Badge>}
-            {st === 'rejected' && <Badge tone="red">{tr('اتردّ — جرّب تاني')}</Badge>}
+            {comp && <Badge tone="green">✓ {tr('اكتمل')}</Badge>}
           </div>}
         </div>
       </Card>

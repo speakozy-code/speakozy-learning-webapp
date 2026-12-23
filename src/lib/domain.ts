@@ -77,21 +77,21 @@ export function withCurrentLevel(u: User, levels: { id: string; order: number }[
   return { ...u, levelId: cur.id, rangeStartId: u.levelId };
 }
 
-/** Levels the student may pick as his current one. */
+/** Levels opened for the student: his level (older accounts: a first → last range), the extra ones the admin added and the ones he studied before. */
 export function pickableLevels<T extends { id: string; order: number }>(u: User, levels: T[]): T[] {
   const { first, last } = levelRange(u, levels);
-  return [...levels].sort((a, b) => a.order - b.order).filter((l) => l.order >= first && l.order <= last);
+  const more = new Set([...(u.extraLevelIds || []), ...(u.pastLevelIds || [])]);
+  return [...levels].sort((a, b) => a.order - b.order).filter((l) => (l.order >= first && l.order <= last) || more.has(l.id));
 }
 
 export function levelFullyOpen(user: User, level: { id: string; order: number }, levels: { id: string; order: number }[]) {
   if (user.role === 'admin') return true;
-  // غير المشترك: مفيش أي ليفل مفتوح كامل — أول سيشن بس من كل ليفل.
+  // غير المشترك: مفيش ليفل مفتوح كامل — أول سيشن بس من مستواه.
   if (user.subscribed === false) return false;
-  const { first, last } = levelRange(user, levels);
-  return level.order >= first && level.order <= last;
+  return pickableLevels(user, levels).some((l) => l.id === level.id);
 }
 
-// كل المستويات ظاهرة؛ اللي بره النطاق بيفتح أول سيشن بس.
+// كل المستويات ظاهرة بعناوين سيشناتها؛ السيشنات نفسها بتفتح للمستوى المفتوح بس.
 export function canOpenLevel(_user: User, _level: { id: string; order: number }, _levels: { id: string; order: number }[]) {
   return true;
 }
@@ -101,7 +101,7 @@ export function sessionOpen(user: User, session: { levelId: string; order: numbe
   if (!level) return false;
   if (user.role === 'admin') return true;
   if (levelFullyOpen(user, level, levels)) return true;
-  return session.order === 1;
+  return user.subscribed === false && session.levelId === user.levelId && session.order === 1; // free taste of the student's own level
 }
 
 /** PDFs: not subscribed → none at all; subscribed → only the levels opened for the student. */
@@ -124,6 +124,9 @@ export const speakProgressId = (sessionId: string, n: number) => `${SPEAK_PREFIX
 export const wordProgressId = (word: string) => `word:${word.toLowerCase()}`;
 export const practiceId = (kind: string, sessionId: string, n: number) => `${kind}:${sessionId}:${n}`;
 
+/** Elementary levels have no shadowing. */
+export const NO_SHADOWING = ['l1', 'l2', 'l3'];
+
 // Engagement progress covers words, grammar quiz, session quiz, speaking, writing, listening and the level test.
 export function engagementProgress(data: AppData, levelId: string, studentId: string) {
   const sessions = data.sessions.filter((s) => s.levelId === levelId);
@@ -131,7 +134,7 @@ export function engagementProgress(data: AppData, levelId: string, studentId: st
     .filter((d) => (d.sessionIds || []).some((id) => sessions.some((s) => s.id === id)))
     .map((d) => d.word.toLowerCase()))];
   const tasks = levelTasks(data, levelId, studentId);
-  const clips = (data.listenClips || []).filter((c) => c.active && c.levelId === levelId);
+  const clips = NO_SHADOWING.includes(levelId) ? [] : (data.listenClips || []).filter((c) => c.active && c.levelId === levelId);
   const total = words.length + sessions.length * 5 + 1 + tasks.length + clips.length;
   if (!total) return 0;
   const mine = (p: any) => p.studentId === studentId;
@@ -239,6 +242,7 @@ export function buildStudentAccount(input: {
   id?: string; name?: string; email?: string; demoPassword?: string;
   role?: User['role']; active?: boolean; plan?: User['plan'];
   levelId: string; maxLevelId: string; createdAt?: string; avatar?: string; subscribed?: boolean; phone?: string; subscriptionEnd?: string;
+  gender?: User['gender']; extraLevelIds?: string[]; pastLevelIds?: string[];
 }): User {
   const name = String(input.name || '').trim();
   const email = String(input.email || '').trim().toLowerCase();
@@ -259,6 +263,9 @@ export function buildStudentAccount(input: {
     createdAt: input.createdAt || today(),
     avatar: input.avatar,
     ...(input.phone ? { phone: String(input.phone).trim() } : {}),
+    ...(input.gender ? { gender: input.gender } : {}),
+    ...(input.extraLevelIds?.length ? { extraLevelIds: input.extraLevelIds } : {}),
+    ...(input.pastLevelIds?.length ? { pastLevelIds: input.pastLevelIds } : {}),
     ...(input.subscriptionEnd ? { subscriptionEnd: String(input.subscriptionEnd).slice(0, 10) } : {}),
   };
 }
@@ -269,7 +276,7 @@ const CEFR_NAMES: Record<string,string> = {
   l8:'Pre-Intermediate 1', l9:'Pre-Intermediate 2', l10:'Pre-Intermediate 3',
   l4:'Intermediate 1', l5:'Intermediate 2', l6:'Intermediate 3',
   l7:'Upper-Intermediate 1', l11:'Upper-Intermediate 2', l12:'Upper-Intermediate 3',
-  l13:'Advanced 1', l14:'Advanced 2',
+  l13:'Advanced 1', l14:'Advanced 2', l15:'Advanced 3',
 };
 export function levelLabel(level: { id: string; title: string; cefr?: string }): string {
   const name = CEFR_NAMES[level.id] || level.title;
@@ -282,7 +289,7 @@ export function dailyNotifications(studentId: string, studentLevel: string, date
   const d = date.toISOString().slice(0, 10);
   return [
     { id: `daily-task-${studentId}-${d}`, targetId: studentId, title: 'تاسك اليوم', body: 'سجّل صوتك وابعته على جروب الواتساب — اتكلم كل يوم.', href: '#/tasks', read: false, createdAt: `${d}T08:00:00.000Z` },
-    { id: `daily-shadow-${studentId}-${d}`, targetId: studentId, title: 'شادوينج اليوم', body: 'اسمع وردّد ورا المتحدث في فيديو الشادوينج.', href: '#/shadowing', read: false, createdAt: `${d}T08:05:00.000Z` },
+    ...(NO_SHADOWING.includes(studentLevel) ? [] : [{ id: `daily-shadow-${studentId}-${d}`, targetId: studentId, title: 'شادوينج اليوم', body: 'اسمع وردّد ورا المتحدث في فيديو الشادوينج.', href: '#/shadowing', read: false, createdAt: `${d}T08:05:00.000Z` }]),
     { id: `daily-review-${studentId}-${d}`, targetId: studentLevel, title: 'ذاكر سيشناتك', body: 'راجع سيشنات مستواك اللي فاتت وكمّل اللي ما خلصتش.', href: '#/roadmap', read: false, createdAt: `${d}T08:10:00.000Z` },
   ];
 }

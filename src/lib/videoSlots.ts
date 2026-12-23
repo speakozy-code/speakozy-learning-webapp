@@ -15,6 +15,9 @@ export const HOWTO_VIDEO: { youtubeId: string; title: string } = {
 // أي سيشن مش مكتوبة هنا بيظهر مكان الفيديو بتاعها بكلمة «قريبًا».
 export const SESSION_VIDEOS: Record<string, string> = {};
 
+// فيديو شرح كل ليفل (صفحة «شرح الليفل»). المفتاح هو id الليفل (مثال: 'l4').
+export const LEVEL_VIDEOS: Record<string, string> = {};
+
 export type ShadowVideo = { title: string; youtubeId: string };
 
 export const SHADOWING_VIDEOS: Record<string, ShadowVideo[]> = {
