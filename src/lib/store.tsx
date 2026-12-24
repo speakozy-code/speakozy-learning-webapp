@@ -118,6 +118,16 @@ function withE1Curriculum(d: AppData): AppData {
   ];
   return { ...d, sessions, questions, dictionary } as AppData;
 }
+/** Sessions whose deck was replaced on Drive while the stored document kept the old lesson: name and texts come from the bundled deck.
+ *  Only while the old name is still stored, so an admin edit always wins. */
+const RENAMED: Record<string, { was: string; title: string }> = { 'l3-s1': { was: 'Weekend break', title: 'A bad day' } };
+function withRenamedSessions(d: AppData): AppData {
+  const B: any = DRIVE_CURRICULUM;
+  return { ...d, sessions: (d.sessions || []).map((x: any) => {
+    const r = RENAMED[x.id], deck = r && x.title === r.was && (B.sessions || []).find((y: any) => y.id === x.id);
+    return deck ? { ...x, title: r.title, topic: '', sections: deck.sections } : x;
+  }) };
+}
 /** Inter 1 vocabulary comes from the bundled Drive curriculum too (words, their quiz questions and the Vocabulary section). */
 const isI1 = (id?: string) => !!id && /^l4-/.test(id);
 function withDeckWords(d: AppData, levelIds: string[], isIn: (id: string) => boolean): AppData {
@@ -157,7 +167,7 @@ function withDefaultClips(d: AppData): AppData {
   return add.length ? { ...d, listenClips: [...(d.listenClips || []), ...add] } : d;
 }
 function withLevelTasks(d0: AppData): AppData {
-  const d = withUpperWords(withE3Words(withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(cleanSessions(withAllLevels(d0))))))));
+  const d = withUpperWords(withE3Words(withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(withRenamedSessions(cleanSessions(withAllLevels(d0)))))))));
   const daily = buildDailyTasks(d.levels || [], d.sessions || []);
   // the old imported tasks (LEVEL_TASKS) are retired: drop them and rebuild daily tasks from the level's topics
   const taskIds = new Set([...LEVEL_TASKS.map((t) => t.id), ...daily.map((t) => t.id)]);
