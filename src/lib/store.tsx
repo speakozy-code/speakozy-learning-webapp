@@ -120,7 +120,13 @@ function withE1Curriculum(d: AppData): AppData {
 }
 /** Sessions whose deck was replaced on Drive while the stored document kept the old lesson: name and texts come from the bundled deck.
  *  Only while the old name is still stored, so an admin edit always wins. */
-const RENAMED: Record<string, { was: string; title: string }> = { 'l3-s1': { was: 'Weekend break', title: 'A bad day' } };
+const RENAMED: Record<string, { was: string; title: string }> = {
+  'l3-s1': { was: 'Weekend break', title: 'A bad day' },
+  'l5-s6': { was: 'Crimes', title: 'Accidents & Emergencies' },
+  'l5-s7': { was: 'Shop smart', title: 'Urban Legends & Mysteries' },
+  'l6-s5': { was: 'Left on read', title: 'Weather & Natural Disasters' },
+  'l6-s7': { was: 'Mind and body', title: 'Art, Music & Creativity' },
+};
 function withRenamedSessions(d: AppData): AppData {
   const B: any = DRIVE_CURRICULUM;
   return { ...d, sessions: (d.sessions || []).map((x: any) => {
