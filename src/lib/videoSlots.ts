@@ -26,6 +26,11 @@ export const SESSION_VIDEOS: Record<string, LessonVideo> = {
   'l1-s6': { youtubeId: 'EvtG9y4gzGg', short: true },
   'l1-s7': { youtubeId: 'UJV7Ztnpdw8', short: true },
   // E2
+  'l2-s1': { youtubeId: 'l9atoD6uJtU' },
+  'l2-s2': { youtubeId: 'jjBAV4V79Ts' },
+  'l2-s3': { youtubeId: 'Qzo8MY7aZYQ' },
+  'l2-s4': { youtubeId: 'q4cLV16XnAY' },
+  'l2-s5': { youtubeId: 'npnKmUql8GI' },
   'l2-s6': { youtubeId: 'cdbLez6tols' },
   'l2-s7': { youtubeId: 'OZb3Rb8Ym4o' },
 };
@@ -33,6 +38,7 @@ export const SESSION_VIDEOS: Record<string, LessonVideo> = {
 // فيديو شرح كل ليفل (صفحة «شرح الليفل»). المفتاح هو id الليفل (مثال: 'l4').
 export const LEVEL_VIDEOS: Record<string, LessonVideo> = {
   l1: { youtubeId: 'JLY_E98CQ2U', short: true }, // E1
+  l2: { youtubeId: 'R01Gu0dfblE' }, // E2
 };
 
 export type ShadowVideo = { title: string; youtubeId: string };
