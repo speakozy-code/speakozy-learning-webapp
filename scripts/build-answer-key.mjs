@@ -3,9 +3,11 @@
 import fs from 'node:fs';
 import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
 import { getBank } from '../src/lib/questionBank.ts';
+import { mergeWords } from '../src/lib/wordFixes.ts';
+import { UNIT_WORDS } from '../src/lib/unitWords.ts';
 import { labForLevel, labPartsForSession } from '../src/lib/pronunciationLabs.ts';
 
-const bank = getBank(C);
+const bank = getBank({ ...C, dictionary: mergeWords(UNIT_WORDS, C.dictionary) }); // the same word list the app shows
 const rows = [];
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
 for (const s of C.sessions) {

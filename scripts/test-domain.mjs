@@ -62,7 +62,8 @@ t('غير المشترك: أول سيشن من مستواه بس', () => {
   const u = { id: 'u', role: 'student', subscribed: false, levelId: 'l1', maxLevelId: 'l1', extraLevelIds: ['l2'], pastLevelIds: ['l2'] };
   assert.equal(sessionOpen(u, { levelId: 'l1', order: 1 }, levels), true);
   assert.equal(sessionOpen(u, { levelId: 'l1', order: 2 }, levels), false);
-  assert.equal(sessionOpen(u, { levelId: 'l2', order: 1 }, levels), false);
+  assert.equal(sessionOpen(u, { levelId: 'l2', order: 1 }, levels), true); // the first session of every level
+  assert.equal(sessionOpen(u, { levelId: 'l2', order: 2 }, levels), false);
 });
 t('سيشن جديدة مابتفتحش غير لما اللي قبلها تخلص (كلمات + كل الكويزات)', () => {
   const data = { ...seedData(), progress: [], attempts: [] };

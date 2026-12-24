@@ -29,7 +29,7 @@ export function StudentHeader({ user, unread, onBell, onLogout }: Props) {
       <div className="tnav-user" ref={userRef}>
         <button className="tnav-avatar" onClick={() => setProfile((p) => !p)} aria-label={tr('الملف الشخصي')} aria-expanded={profile}>
           <span className="avatar-letter" aria-hidden="true">{[...String(user.name || 'S').trim()][0]?.toUpperCase()}</span>
-          {isSubscribed(user) && !user.trial && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}
+          {isSubscribed(user) && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}
         </button>
         {profile && <ProfileMenu user={user} onClose={() => setProfile(false)} onLogout={onLogout} />}
       </div>

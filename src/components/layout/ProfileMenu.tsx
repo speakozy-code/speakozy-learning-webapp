@@ -15,7 +15,7 @@ export function ProfileMenu({ user, onClose, onLogout }: { user: any; onClose: (
   };
   return <div className="profile-menu">
     <div className="pm-head">
-      <span className="pm-who"><b>{user.name}{isSubscribed(user) && !user.trial && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}</b><small dir="ltr">{user.email}</small></span>
+      <span className="pm-who"><b>{user.name}{isSubscribed(user) && <span className="verified-badge" title={tr('طالب مشترك')}>✓</span>}</b><small dir="ltr">{user.email}</small></span>
     </div>
     <button onClick={nav('/profile')}><Settings size={17} />{tr('الحساب والإعدادات')}</button>
     <button onClick={nav('/trial')}><BookOpen size={17} />{tr('تفاصيل الكورس')}</button>

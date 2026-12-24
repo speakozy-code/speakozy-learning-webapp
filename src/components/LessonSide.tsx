@@ -4,6 +4,7 @@ import { useApp } from '../lib/store';
 import { levelFullyOpen, sessionOpen } from '../lib/domain';
 import { blockedBy, examStatus, finishedCount, levelSize, sessionComplete } from '../lib/sessionDone';
 import { examPlaceId, hasExam } from '../lib/levelExam';
+import { askSubscribe } from './Upsell';
 import { tr } from '../lib/i18n';
 
 /** Laptop lesson page: the student's levels with their sessions, next to the open lesson. */
@@ -26,15 +27,15 @@ export function LessonSide({ sessionId, levelId }: { sessionId: string; levelId:
         {open === l.id && sessions.map((s) => {
           const closed = !sessionOpen(user, s, data.levels) || !!blockedBy(data, s, user);
           const ok = sessionComplete(data, s, user.id);
-          return <a key={s.id} href={`#/session/${s.id}`} className={`side-session ${s.id === sessionId ? 'is-now' : ''} ${ok ? 'is-done' : ''}`}>
+          return <a key={s.id} href={`#/session/${s.id}`} onClick={(e) => { if (!sessionOpen(user, s, data.levels)) { e.preventDefault(); askSubscribe(l.id); } }} className={`side-session ${s.id === sessionId ? 'is-now' : ''} ${ok ? 'is-done' : ''}`}>
             <span className="side-dot">{ok ? <Check size={14} strokeWidth={3} /> : s.id === sessionId ? <Play size={11} fill="currentColor" /> : closed ? <Lock size={12} /> : null}</span><span dir="ltr">{s.order}. {s.title}</span>
           </a>;
         })}
-        {exam && <a href={`#/exam/${l.id}`} className={`side-session ${inExam ? 'is-now' : ''} ${exam === 'done' ? 'is-done' : ''}`}>
+        {exam && <a href={`#/exam/${l.id}`} onClick={(e) => { if (exam === 'closed') { e.preventDefault(); askSubscribe(l.id); } }} className={`side-session ${inExam ? 'is-now' : ''} ${exam === 'done' ? 'is-done' : ''}`}>
           <span className="side-dot">{exam === 'done' ? <Check size={14} strokeWidth={3} /> : inExam ? <Play size={11} fill="currentColor" /> : exam !== 'open' ? <Lock size={12} /> : null}</span><span><bdi>{levelSize(data, l.id)}</bdi>. {tr('امتحان التقييم')}</span>
         </a>}
       </section>;
     })}
-    {rest.map((l) => <div key={l.id} className="side-level is-locked"><div className="side-level-head"><strong dir="ltr">{l.title}</strong><Lock size={14} aria-label={tr('🔒 مقفول')} /></div></div>)}
+    {rest.map((l) => <div key={l.id} className="side-level is-locked"><button type="button" className="side-level-head" onClick={() => askSubscribe(l.id)}><strong dir="ltr">{l.title}</strong><Lock size={14} aria-label={tr('🔒 مقفول')} /></button></div>)}
   </aside>;
 }

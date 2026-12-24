@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Lock, Check, ChevronLeft, ChevronDown, ClipboardCheck, Play, PlayCircle } from 'lucide-react';
 import type { Level } from '../../types';
 import { PageTour } from '../../components/Tour';
-import { SubscribeButtons } from '../../components/Upsell';
+import { askSubscribe, SubscribeButtons } from '../../components/Upsell';
 import { useApp } from '../../lib/store';
 import { Badge, Progress, SectionTitle, fmtDay } from '../../components/UI';
 import { upcomingDate, sessionOpen, levelFullyOpen, levelLabel, arabicDate } from '../../lib/domain';
@@ -27,7 +27,7 @@ export function SessionList({ level }: { level: Level }) {
     const closed = !sessionOpen(user, s, data.levels) || !!blockedBy(data, s, user);
     const score = sessionScore(data, s, user.id);
     const date = upcomingDate(s.dueAt);
-    return <button key={s.id} className={`course-row ${s.id === nextId ? 'is-now' : ''} ${finished ? 'is-done' : ''} ${closed ? 'is-closed' : ''}`} onClick={() => go(`/session/${s.id}`)}>
+    return <button key={s.id} className={`course-row ${s.id === nextId ? 'is-now' : ''} ${finished ? 'is-done' : ''} ${closed ? 'is-closed' : ''}`} onClick={() => (sessionOpen(user, s, data.levels) ? go(`/session/${s.id}`) : askSubscribe(level.id))}>
       <span className="course-n">{finished ? <Check size={18} strokeWidth={3} /> : closed ? <Lock size={16} /> : s.id === nextId ? <Play size={16} fill="currentColor" /> : s.order}</span>
       <span className="plan-text"><strong><bdi dir="ltr">{s.title}</bdi></strong><small>{[`Session ${s.order}`, tr('{0} كلمة', [wordCount(s.id)]), date && fmtDay(date)].filter(Boolean).join(' · ')}</small></span>
       {score.total > 0 && <b className="course-score" dir="ltr">{score.total}/{score.max}</b>}
@@ -43,7 +43,7 @@ function ExamRow({ level }: { level: Level }) {
   const n = levelSize(data, level.id);
   const result = examResult(data, level.id, user!.id);
   const closed = state === 'closed' || state === 'sessions';
-  return <button className={`course-row ${state === 'open' && user!.role !== 'admin' ? 'is-now' : ''} ${state === 'done' ? 'is-done' : ''} ${closed ? 'is-closed' : ''}`} onClick={() => go(`/exam/${level.id}`)}>
+  return <button className={`course-row ${state === 'open' && user!.role !== 'admin' ? 'is-now' : ''} ${state === 'done' ? 'is-done' : ''} ${closed ? 'is-closed' : ''}`} onClick={() => (state === 'closed' ? askSubscribe(level.id) : go(`/exam/${level.id}`))}>
     <span className="course-n">{state === 'done' ? <Check size={18} strokeWidth={3} /> : closed ? <Lock size={16} /> : <ClipboardCheck size={18} />}</span>
     <span className="plan-text"><strong>{tr('امتحان التقييم')}</strong><small>{`Session ${n} · ${tr('30 سؤال على الليفل كله')}`}</small></span>
     {result && <b className="course-score" dir="ltr">{result.score}/{result.max}</b>}
@@ -75,7 +75,7 @@ export function Roadmap() {
         {kind !== 'open' && <Lock size={16} aria-label={tr('🔒 مقفول')} />}
         {list.length > 0 && <ChevronDown size={18} className={on ? 'is-up' : ''} />}
       </button>
-      {on && (kind === 'open' ? <SessionList level={l} /> : <ol className="title-list" dir="ltr">{list.map((s) => <li key={s.id}>{s.title}</li>)}</ol>)}
+      {on && (kind === 'open' || !isSubscribed(user) ? <SessionList level={l} /> : <ol className="title-list" dir="ltr">{list.map((s) => <li key={s.id}><button type="button" onClick={() => askSubscribe(l.id)}>{s.title}</button></li>)}</ol>)}
     </section>;
   };
   return <div className="stack">
@@ -96,7 +96,7 @@ export function Roadmap() {
     {(mine.length > 0 || kept.length > 0) && <><SectionTitle title={tr('مستوياتي التانية')} />
       <div className="course-stack">{mine.map((l) => card(l, 'open'))}{kept.map((l) => card(l, 'kept'))}</div></>}
     <SectionTitle title={tr('كورسات تانية')} />
-    {user.subscribed === false && <div className="note row between"><span>{tr('اشترك عشان تفتح سيشنات مستواك.')}</span><SubscribeButtons size="sm" /></div>}
+    {user.subscribed === false && <div className="note row between"><span>{tr('أول سيشن من كل كورس مفتوحة ليك. اشترك عشان تفتح الباقي.')}</span><SubscribeButtons size="sm" /></div>}
     <div className="course-stack">{rest.map((l) => card(l, 'locked'))}</div>
   </div>;
 }

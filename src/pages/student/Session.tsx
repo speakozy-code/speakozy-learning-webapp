@@ -8,7 +8,7 @@ import { LessonSide } from '../../components/LessonSide';
 import { Card, Button, Badge, SectionTitle, Empty } from '../../components/UI';
 import { GrammarExplain, GrammarFormula, InfoBox } from '../../components/GrammarExplain';
 import { PronunciationSlide, pronSlides, type PronSlide } from '../../components/PronunciationLab';
-import { SubscribeButtons } from '../../components/Upsell';
+import { LockedNote } from '../../components/Upsell';
 import { YouGlishDock } from '../../components/YouGlishDock';
 import { SESSION_VIDEOS } from '../../lib/videoSlots';
 import { MORE } from '../../lib/content/more';
@@ -62,8 +62,7 @@ export function SessionPage({ sessionId }: any) {
   const back = <Button variant="ghost" onClick={() => go('/roadmap')}>{tr('رجوع لكورساتي')}</Button>;
   if (!sessionOpen(user, s, data.levels)) return <Card className="gate-card"><Lock size={34} />
     <h2>{tr('السيشن دي مش مفتوحة في حسابك')}</h2>
-    <p className="muted">{user.subscribed === false ? tr('اشترك عشان تفتح سيشنات مستواك.') : tr('المستوى ده مش من مستوياتك المفتوحة. لو محتاجه كلّم الإدارة.')}</p>
-    <div className="row">{user.subscribed === false && <SubscribeButtons size="sm" />}{back}</div></Card>;
+    <LockedNote levelId={s.levelId} />{back}</Card>;
   const prev = blockedBy(data, s, user);
   if (prev) return <Card className="gate-card"><Lock size={34} />
     <h2>{tr('خلّص مذاكرة السيشن اللي فاتت الأول')}</h2>

@@ -86,7 +86,7 @@ export function getBank(data: Pick<AppData, 'levels' | 'sessions' | 'dictionary'
         // strict pass first; only if the lesson cannot fill its quota, a slightly looser pass (never beyond the next tier)
         for (const loose of [false, true]) {
           const c = loose ? { ...caps, prompt: caps.prompt + 3, opt: caps.opt + 2 } : caps;
-          for (const q of list) { if (out.length >= max) break; if (!out.includes(q) && !hidden.has(q.id) && (q.id.startsWith('aq-') || fits(q, c)) && claim(questionKey(q))) out.push(q); }
+          for (const q of list) { if (out.length >= max) break; if (!out.includes(q) && !hidden.has(q.id) && (q.id.startsWith('aq-') || /^w-.*?-(emean|eword)-/.test(q.id) /* length already checked */ || fits(q, c)) && claim(questionKey(q))) out.push(q); }
         }
         return out;
       };

@@ -46,7 +46,8 @@ function makeRounds(words: W[], n = 10): Round[] {
   });
 }
 
-function GuessWord({ words }: { words: W[] }) {
+/** `ar`: Arabic clues are for the first level (E1) only; every other level plays in English. */
+function GuessWord({ words, ar }: { words: W[]; ar: boolean }) {
   const [rounds, setRounds] = useState<Round[]>(() => makeRounds(words));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState('');
@@ -72,8 +73,8 @@ function GuessWord({ words }: { words: W[] }) {
       <h3 className="en" style={{ margin: '.4rem 0', lineHeight: 1.6 }}>{r.clue}</h3>
       {r.blank && <p className="en muted" style={{ margin: '.3rem 0' }}>“{r.blank}”</p>}
     </div>
-    {!answered && !hint && <div className="row" dir={uiDir()}><Button size="sm" variant="ghost" onClick={() => setHint(true)}><Lightbulb size={14} /> {tr('تلميح بالعربي')}</Button></div>}
-    {(hint || answered) && <div className="note" dir={uiDir()}>{tr('المعنى بالعربي:')} {r.word.arabic || r.word.meaning}</div>}
+    {ar && !answered && !hint && <div className="row" dir={uiDir()}><Button size="sm" variant="ghost" onClick={() => setHint(true)}><Lightbulb size={14} /> {tr('تلميح بالعربي')}</Button></div>}
+    {ar && (hint || answered) && <div className="note" dir={uiDir()}>{tr('المعنى بالعربي:')} {r.word.arabic || r.word.meaning}</div>}
     <div className="play-opts" dir="ltr">
       {r.options.map((o) => <button key={o} type="button" className={`play-opt en ${answered ? (o === r.word.word ? 'ok' : o === picked ? 'bad' : '') : ''}`} onClick={() => choose(o)}>{o}</button>)}
     </div>
@@ -91,7 +92,7 @@ const forms = (w: string) => {
 };
 const usesWord = (story: string, w: string) => forms(w).some((f) => new RegExp(`\\b${f}(s|es|ed|d|ing|ies|ly|er)?\\b`, 'i').test(story));
 
-function ThreeWords({ words, levelTitle }: { words: W[]; levelTitle: string }) {
+function ThreeWords({ words, levelTitle, ar }: { words: W[]; levelTitle: string; ar: boolean }) {
   const draw = () => shuffle(words).slice(0, 3);
   const [three, setThree] = useState<W[]>(draw);
   const [story, setStory] = useState('');
@@ -107,7 +108,8 @@ function ThreeWords({ words, levelTitle }: { words: W[]; levelTitle: string }) {
     <div className="play-words" dir="ltr">
       {three.map((w, k) => <span key={w.word} className={`play-word en ${checked && used[k] ? 'used' : ''}`}>{w.word}{checked && (used[k] ? ' ✓' : ' ✗')}</span>)}
     </div>
-    <div className="muted" dir="rtl" style={{ textAlign: 'center', fontSize: '.85rem' }}>{three.map((w) => `${w.word} = ${w.arabic || w.meaning}`).join(' · ')}</div>
+    {ar ? <div className="muted" dir="rtl" style={{ textAlign: 'center', fontSize: '.85rem' }}>{three.map((w) => `${w.word} = ${w.arabic || w.meaning}`).join(' · ')}</div>
+      : <div className="muted en" dir="ltr" style={{ textAlign: 'center', fontSize: '.85rem' }}>{three.map((w) => <div key={w.word}>{w.word}{clueOf(w) && `: ${clueOf(w)}`}</div>)}</div>}
     <textarea dir="ltr" className="en" rows={7} value={story} onChange={(e) => { setStory(e.target.value); setChecked(false); }} placeholder="Once upon a time..." />
     <div className="between" dir={uiDir()}><small className="muted">{count} {tr('كلمة (المطلوب 20 على الأقل)')}</small>
       <div className="row"><Button onClick={() => setChecked(true)} disabled={!story.trim()}>{tr('تحقق')}</Button>
@@ -120,18 +122,20 @@ function ThreeWords({ words, levelTitle }: { words: W[]; levelTitle: string }) {
 }
 
 const arOf = (w: W) => (w.arabic || w.meaning || '').split(/[،,;/]/)[0].replace(/\(.*?\)/g, '').trim();
-const playableAr = (words: W[]) => words.filter((w) => { const a = arOf(w); return hasAr(a) && a.length <= 18; });
+/** What a word is matched with: its Arabic meaning in E1, its English definition everywhere else. */
+const sideOf = (w: W, ar: boolean) => (ar ? arOf(w) : clueOf(w).replace(/[.]$/, ''));
+const playable = (words: W[], ar: boolean) => words.filter((w) => { const a = sideOf(w, ar); return ar ? hasAr(a) && a.length <= 18 : a.length > 0 && a.length <= 90; });
 
-/** Match each English word with its Arabic meaning. */
-function MatchGame({ words }: { words: W[] }) {
-  const deal = () => shuffle(playableAr(words)).slice(0, 6);
+/** Match each English word with its meaning. */
+function MatchGame({ words, ar }: { words: W[]; ar: boolean }) {
+  const deal = () => shuffle(playable(words, ar)).slice(0, 6);
   const [pairs, setPairs] = useState<W[]>(deal);
   const [arOrder, setArOrder] = useState<string[]>(() => shuffle(pairs.map((w) => w.word)));
   const [left, setLeft] = useState('');
   const [done, setDone] = useState<string[]>([]);
   const [wrong, setWrong] = useState('');
   const [tries, setTries] = useState(0);
-  if (playableAr(words).length < 6) return <Empty icon="🧩" title={tr('الكلمات في المستوى ده لسه مش كفاية للعبة')} hint={tr('جرّب مستوى تاني.')} />;
+  if (playable(words, ar).length < 6) return <Empty icon="🧩" title={tr('الكلمات في المستوى ده لسه مش كفاية للعبة')} hint={tr('جرّب مستوى تاني.')} />;
   const restart = () => { const p = deal(); setPairs(p); setArOrder(shuffle(p.map((w) => w.word))); setLeft(''); setDone([]); setWrong(''); setTries(0); };
   const pickRight = (word: string) => {
     if (!left || done.includes(word)) return;
@@ -141,20 +145,20 @@ function MatchGame({ words }: { words: W[] }) {
   };
   const finished = done.length === pairs.length;
   return <Card className="stack">
-    <div className="between"><div><h3 style={{ margin: 0 }}>{tr('وصّل الكلمة بمعناها')}</h3><small className="muted">{tr('اضغط كلمة إنجليزي وبعدين معناها بالعربي.')}</small></div>
+    <div className="between"><div><h3 style={{ margin: 0 }}>{tr('وصّل الكلمة بمعناها')}</h3><small className="muted">{ar ? tr('اضغط كلمة إنجليزي وبعدين معناها بالعربي.') : tr('اضغط الكلمة وبعدين معناها بالإنجليزي.')}</small></div>
       <Badge tone="green">{done.length} / {pairs.length}</Badge></div>
     <div className="grid g2">
       <div className="stack" dir="ltr">{pairs.map((w) => <button key={w.word} type="button" disabled={done.includes(w.word)} className={`play-opt en ${done.includes(w.word) ? 'ok' : left === w.word ? 'bad' : ''}`} style={left === w.word ? { outline: '2px solid var(--green, #22c55e)' } : undefined} onClick={() => setLeft(w.word)}>{w.word}</button>)}</div>
-      <div className="stack" dir="rtl">{arOrder.map((word) => { const w = pairs.find((x) => x.word === word)!; return <button key={word} type="button" disabled={done.includes(word)} className={`play-opt ${done.includes(word) ? 'ok' : wrong === word ? 'bad' : ''}`} onClick={() => pickRight(word)}>{arOf(w)}</button>; })}</div>
+      <div className="stack" dir={ar ? 'rtl' : 'ltr'}>{arOrder.map((word) => { const w = pairs.find((x) => x.word === word)!; return <button key={word} type="button" disabled={done.includes(word)} className={`play-opt ${done.includes(word) ? 'ok' : wrong === word ? 'bad' : ''}`} onClick={() => pickRight(word)}>{sideOf(w, ar)}</button>; })}</div>
     </div>
     {finished && <div className="result-good" dir={uiDir()}>{tr('ممتاز! وصّلت الكل في')} {tries} {tr('محاولة')} {tries === pairs.length ? tr('— من غير غلطة 🎉') : ''}</div>}
     <div className="row"><Button variant={finished ? 'primary' : 'ghost'} onClick={restart}>{finished ? tr('العب تاني') : tr('كلمات جديدة')}</Button></div>
   </Card>;
 }
 
-/** Build the word from its shuffled letters, with the Arabic meaning as the clue. */
-function ScrambleGame({ words }: { words: W[] }) {
-  const deal = () => shuffle(playableAr(words).filter((w) => w.word.length >= 4 && w.word.length <= 9)).slice(0, 8);
+/** Build the word from its shuffled letters, with its meaning as the clue. */
+function ScrambleGame({ words, ar }: { words: W[]; ar: boolean }) {
+  const deal = () => shuffle(playable(words, ar).filter((w) => w.word.length >= 4 && w.word.length <= 9)).slice(0, 8);
   const mix = (w: string) => { let s = shuffle(w.split('')); for (let k = 0; k < 5 && s.join('') === w; k++) s = shuffle(w.split('')); return s; };
   const [rounds, setRounds] = useState<W[]>(deal);
   const [i, setI] = useState(0);
@@ -174,7 +178,7 @@ function ScrambleGame({ words }: { words: W[] }) {
   </Card>;
   return <Card className="stack">
     <div className="between"><Badge tone="blue">{tr('كلمة')} {i + 1} / {rounds.length}</Badge><Badge tone="green">{tr('النتيجة')} {score}</Badge></div>
-    <div className="section-card" dir={uiDir()} style={{ textAlign: 'center' }}><div className="muted" style={{ fontSize: '.8rem' }}>{tr('رتّب الحروف علشان تكوّن الكلمة اللي معناها:')}</div><h2 style={{ margin: '.3rem 0' }}>{arOf(w)}</h2></div>
+    <div className="section-card" dir={uiDir()} style={{ textAlign: 'center' }}><div className="muted" style={{ fontSize: '.8rem' }}>{tr('رتّب الحروف علشان تكوّن الكلمة اللي معناها:')}</div><h2 dir="auto" style={{ margin: '.3rem 0', fontSize: ar ? undefined : '1.15rem', lineHeight: 1.6 }}>{sideOf(w, ar)}</h2></div>
     <div dir="ltr" className="row" style={{ justifyContent: 'center', minHeight: '3rem', gap: '.4rem' }}>
       {used.length ? used.map((k, n) => <span key={n} className="play-word en">{letters[k]}</span>) : <span className="muted">{tr('اضغط على الحروف بالترتيب…')}</span>}
     </div>
@@ -217,6 +221,6 @@ export default function PlayPage() {
       <SectionTitle title={tr('اختار مستواك')} action={<Badge tone="blue">{words.length} {tr('كلمة')}</Badge>} />
       <Tabs tabs={levels.map((l) => ({ id: l.id, label: cefrName(l) }))} active={level} onChange={setLevel} />
     </Card>
-    {game === 'guess' ? <GuessWord key={`g-${level}`} words={words} /> : game === 'story' ? <ThreeWords key={`s-${level}`} words={words} levelTitle={lv?.title || ''} /> : game === 'match' ? <MatchGame key={`m-${level}`} words={words} /> : <ScrambleGame key={`x-${level}`} words={words} />}
+    {game === 'guess' ? <GuessWord key={`g-${level}`} words={words} ar={level === 'l1'} /> : game === 'story' ? <ThreeWords key={`s-${level}`} words={words} levelTitle={lv?.title || ''} ar={level === 'l1'} /> : game === 'match' ? <MatchGame key={`m-${level}`} words={words} ar={level === 'l1'} /> : <ScrambleGame key={`x-${level}`} words={words} ar={level === 'l1'} />}
   </div>;
 }
