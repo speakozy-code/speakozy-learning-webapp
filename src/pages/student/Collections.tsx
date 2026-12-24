@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Volume2, Lock, ChevronLeft, Plus, Check } from 'lucide-react';
 import { Card, Button, Badge, Empty } from '../../components/UI';
-import { UpsellModal } from '../../components/Upsell';
+import { askSubscribe } from '../../components/Upsell';
 import { COLLECTIONS, FREE_COLLECTION_ITEMS, loadCollection, type CollectionItem } from '../../lib/collections';
 import { tr } from '../../lib/i18n';
 
@@ -23,7 +23,6 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
   const [items, setItems] = useState<CollectionItem[] | null>(null);
   const [q, setQ] = useState('');
   const [level, setLevel] = useState('');
-  const [upsell, setUpsell] = useState(false);
   const info = COLLECTIONS.find((c) => c.id === openId);
 
   useEffect(() => {
@@ -70,7 +69,7 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
         const [term, arabic, example, lv, extra] = item;
         const locked = !subscribed && index >= FREE_COLLECTION_ITEMS;
         if (locked) return <div key={index} className="collection-item collection-item--locked">
-          <button type="button" className="collection-item__lockbtn" onClick={() => setUpsell(true)}><Lock size={16} aria-hidden="true" /><span className="en" dir="ltr">{term}</span></button>
+          <button type="button" className="collection-item__lockbtn" onClick={() => askSubscribe()}><Lock size={16} aria-hidden="true" /><span className="en" dir="ltr">{term}</span></button>
           <button type="button" className="yg-btn en" onClick={() => onYouGlish(term.split(' / ')[0])}>YouGlish</button>
         </div>;
         const saved = isSaved(term);
@@ -99,6 +98,5 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
         </Card>;
       })}
     </div>}
-    <UpsellModal open={upsell} onClose={() => setUpsell(false)} />
   </div>;
 }

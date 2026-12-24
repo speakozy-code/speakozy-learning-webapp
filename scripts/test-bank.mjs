@@ -1,5 +1,7 @@
 // Global question bank: counts per lesson and no repeated question anywhere on the site.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
 import { getBank, questionKey, GRAMMAR_PRACTICE_SIZE, SESSION_QUIZ_SIZE } from '../src/lib/questionBank.ts';
 import { GRAMMAR_QUESTIONS as G } from '../src/lib/content/grammarQuestions.ts';
@@ -132,6 +134,29 @@ t('wrong grammar answers get an Arabic reason with the rule', () => {
   const s = C.sessions[0]; const q = bank.get(s.id).grammar[0];
   const why = whyWrong(q, s.id, C.dictionary);
   assert.ok(/[\u0600-\u06FF]/.test(why) && why.includes(String(q.correct)));
+});
+
+t('Arabic appears in questions of E1 only (the word list is the one the app shows)', () => {
+  const app = getBank({ ...C, dictionary: mergeWords(UNIT_WORDS, C.dictionary) });
+  let english = 0;
+  for (const s of C.sessions) {
+    const b = app.get(s.id);
+    assert.equal(b.session.length, SESSION_QUIZ_SIZE, s.id);
+    if (s.levelId === 'l1') continue;
+    for (const q of [...b.words, ...b.grammar, ...b.session]) {
+      assert.ok(!/[\u0600-\u06FF]/.test(q.prompt + q.options.join('')), `${s.id} Arabic in ${q.prompt}`);
+      if (/-(emean|eword)-/.test(q.id)) { english++; assert.equal(new Set(q.options.map((o) => o.toLowerCase())).size, 4, q.id); assert.ok(q.options.includes(q.correct), q.id); }
+    }
+  }
+  assert.ok(english > 700);
+});
+
+t('the server answer key covers every question of the app', () => {
+  const h8 = (x) => createHash('md5').update(x).digest('hex').slice(0, 8);
+  const key = new Map(fs.readFileSync('supabase/answer_key.txt', 'utf8').trim().split('\n').map((l) => { const [sid, kind, e] = l.split('|'); return [`${sid}|${kind}`, new Set(e.split(','))]; }));
+  const app = getBank({ ...C, dictionary: mergeWords(UNIT_WORDS, C.dictionary) });
+  for (const s of C.sessions) for (const [kind, k] of [['word', 'words'], ['grammar', 'grammar'], ['quiz', 'session']]) for (const q of app.get(s.id)[k])
+    assert.ok(key.get(`${s.id}|${kind}`).has(h8(q.id) + h8(String(q.correct).trim().toLowerCase())), `${q.id} is not in the answer key: run scripts/build-answer-key.mjs and add a migration`);
 });
 
 t('questions get shorter and simpler at the lower levels', () => {

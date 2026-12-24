@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import { useApp } from '../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty, Tabs } from '../components/UI';
 import { ShadowClipView } from './ListenClips';
-import { Headphones } from 'lucide-react';
-import { UpsellModal, SubscribeButtons } from '../components/Upsell';
-import { isSubscribed } from '../lib/subscription';
+import { Headphones, Lock } from 'lucide-react';
+import { askSubscribe, SubscribeButtons } from '../components/Upsell';
+import { FREE_SHADOWING_VIDEOS, isSubscribed } from '../lib/subscription';
 import { NO_SHADOWING, pickableLevels } from '../lib/domain';
 import { tr } from '../lib/i18n';
 
@@ -17,7 +17,6 @@ export default function ShadowingPage() {
   const levels = (!user ? [] : admin ? [...data.levels].sort((a, b) => a.order - b.order) : pickableLevels(user, data.levels)).filter((l) => !NO_SHADOWING.includes(l.id));
   const [picked, setTab] = useState('');
   const tab = (levels.find((l) => l.id === picked) || levels.find((l) => l.id === user?.levelId) || levels[0])?.id;
-  const [upsell, setUpsell] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   if (!user) return null;
   const subscribed = isSubscribed(user);
@@ -39,17 +38,17 @@ export default function ShadowingPage() {
         {clips.map((c, k) => {
           const n = doneLines(c.id);
           const full = n > 0 && n === c.lines.length;
-          return <button key={c.id} type="button" className="section-card" onClick={() => setOpenId(c.id)} style={{ aspectRatio: '1 / 1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'start', cursor: 'pointer', padding: '.9rem', borderColor: full ? 'var(--green, #16a34a)' : undefined }}>
+          const locked = !subscribed && k >= FREE_SHADOWING_VIDEOS;
+          return <button key={c.id} type="button" className="section-card" onClick={() => (locked ? askSubscribe(tab) : setOpenId(c.id))} style={{ aspectRatio: '1 / 1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'start', cursor: 'pointer', padding: '.9rem', borderColor: full ? 'var(--green, #16a34a)' : undefined }}>
             <div className="row between" style={{ gap: '.3rem' }}><Badge tone={full ? 'green' : 'blue'}>{k + 1}</Badge>{!c.active && <Badge tone="amber">{tr('مخفي')}</Badge>}</div>
             <div><strong dir="ltr" style={{ display: 'block' }}>{c.title}</strong>
               <div className="muted" style={{ fontSize: '.8rem', marginTop: '.2rem' }}>{Math.round((c.end - c.start) / 60 * 10) / 10} {tr('دقيقة ·')} {c.lines.length} {tr('جملة')}</div></div>
-            <div>{full ? <Badge tone="green">✓ {tr('اكتمل')}</Badge> : n > 0 ? <Badge tone="amber">{n} / {c.lines.length}</Badge> : <span style={{ display: 'inline-block', background: '#16a34a', color: '#fff', fontWeight: 700, fontSize: '.85rem', padding: '.3rem .9rem', borderRadius: '.5rem' }}>{tr('ابدأ')}</span>}</div>
+            <div>{locked ? <Lock size={18} aria-label={tr('🔒 مقفول')} /> : full ? <Badge tone="green">✓ {tr('اكتمل')}</Badge> : n > 0 ? <Badge tone="amber">{n} / {c.lines.length}</Badge> : <span style={{ display: 'inline-block', background: '#16a34a', color: '#fff', fontWeight: 700, fontSize: '.85rem', padding: '.3rem .9rem', borderRadius: '.5rem' }}>{tr('ابدأ')}</span>}</div>
           </button>;
         })}
       </div> : <Empty icon="🎬" title={tr('كليب الشادوينج لمستوى {0} هيضاف قريبًا', [level?.title || ''])} hint={tr('بنجهز كليب لكل مستوى — هيظهر هنا أول ما يتضاف.')} />}
     </Card>}
 
-    <UpsellModal open={upsell} onClose={() => setUpsell(false)} what={tr('الشادوينج')} />
     {!subscribed && <Card className="row between">
       <div><strong>{tr('عايز تبدأ معانا؟')}</strong><div className="muted">{tr('الشادوينج جزء من التاسكات اليومية في الكورس — متابعة يومية وتصحيح مباشر.')}</div></div>
       <SubscribeButtons size="sm" />

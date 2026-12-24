@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Lock, MessageCircle, X } from 'lucide-react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, Empty, SectionTitle } from '../../components/UI';
 import { LessonSide } from '../../components/LessonSide';
-import { SubscribeButtons } from '../../components/Upsell';
+import { LockedNote } from '../../components/Upsell';
 import { gradeQuestion, levelLabel, proportionalScore, scoreRule, today, uid } from '../../lib/domain';
 import { continueSession, examStatus, levelSize } from '../../lib/sessionDone';
 import { examAttemptId, examPlaceId, examQuestions, examWhy, type ExamQuestion } from '../../lib/levelExam';
@@ -24,8 +24,7 @@ export function LevelExamPage({ levelId }: { levelId: string }) {
   const state = examStatus(data, user, levelId);
   if (state === 'closed') return <Card className="gate-card"><Lock size={34} />
     <h2>{tr('السيشن دي مش مفتوحة في حسابك')}</h2>
-    <p className="muted">{user.subscribed === false ? tr('اشترك عشان تفتح سيشنات مستواك.') : tr('المستوى ده مش من مستوياتك المفتوحة. لو محتاجه كلّم الإدارة.')}</p>
-    <div className="row">{user.subscribed === false && <SubscribeButtons size="sm" />}{back}</div></Card>;
+    <LockedNote levelId={levelId} />{back}</Card>;
   if (state === 'sessions') {
     const next = continueSession(data, user, levelId);
     return <Card className="gate-card"><Lock size={34} />

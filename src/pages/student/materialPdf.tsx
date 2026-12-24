@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Button } from '../../components/UI';
 import { pdfAllowed } from '../../lib/domain';
-import { UpsellModal } from '../../components/Upsell';
+import { askSubscribe } from '../../components/Upsell';
 import { tr } from '../../lib/i18n';
 
 const MATERIAL_PDF: Record<string, string> = {
@@ -31,14 +31,10 @@ export function materialPdf(s: any): string {
 
 export function PdfActions({ s, stop = false, extra = null }: { s: any; stop?: boolean; extra?: React.ReactNode }) {
   const { user, data } = useApp();
-  const [upsell, setUpsell] = useState(false);
   if (!user || !materialPdf(s)) return null;
   const ok = pdfAllowed(user, s, data.levels);
   const st = stop ? { onClick: (e: React.MouseEvent) => e.stopPropagation() } : {};
-  if (!ok) return <>
-    <Button size="sm" variant="ghost" onClick={(e: any) => { e.stopPropagation(); setUpsell(true); }}>🔒 PDF</Button>
-    <UpsellModal open={upsell} onClose={() => setUpsell(false)} what={user.subscribed === false ? tr('ملفات PDF') : tr('PDF المستويات التانية')} />
-  </>;
+  if (!ok) return     <Button size="sm" variant="ghost" onClick={(e: any) => { e.stopPropagation(); askSubscribe(s.levelId); }}>🔒 PDF</Button>;
   return <>
     <a className="btn btn-primary btn-sm" href={materialPdf(s)} target="_blank" rel="noreferrer" {...st}>PDF</a>
     {extra}

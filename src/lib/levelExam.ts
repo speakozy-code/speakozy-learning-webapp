@@ -2,6 +2,7 @@ import type { AppData, Question, User } from '../types';
 import { LEVEL_EXAMS, type ExamRow } from './content/levelExams.ts';
 import { LEVEL_EXAM_WHY } from './content/levelExamWhy.ts';
 import { tr } from './i18n/index.ts';
+import { englishMeaning } from './reasons.ts';
 import { shuffle } from './grammarQuiz.ts';
 import { levelFullyOpen } from './domain.ts';
 
@@ -35,7 +36,7 @@ export function examResult(data: Pick<AppData, 'attempts'>, levelId: string, stu
   const qs = examQuestions(levelId);
   return { score: qs.filter((q) => right.has(examAttemptId(levelId, q.id))).length, max: qs.length };
 }
-type Word = { word: string; arabic?: string; meaning?: string; sessionIds?: string[] };
+type Word = { word: string; arabic?: string; meaning?: string; definitions?: string[]; examples?: string[]; sessionIds?: string[] };
 const clean = (t: string) => t.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\b(a|an|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
 const stem = (t: string) => clean(t).split(' ').map((w) => w.replace(/'s$/, '').replace(/(ing|ed|es|s|d|e)$/, '')).join(' ');
 /** The taught entry behind an answer: the reviewed session first; "takes after" finds "Take after", "France" finds "France / French". */
@@ -53,6 +54,7 @@ export function examWhy(q: ExamQuestion, answer: string, dictionary: Word[]): st
   if (q.scope === 'grammar') return [tr('📝 الجملة كاملة: {0}', [full]), tr('السبب — {0}', [LEVEL_EXAM_WHY[q.levelId][Number(q.id.split('-g')[1]) - 1]])].join('\n');
   const mean = (d?: Word) => d?.arabic || d?.meaning || '';
   const a = taughtWord(right, q.sid, dictionary), b = taughtWord(answer, q.sid, dictionary);
+  if (q.levelId !== 'l1') return [tr('📝 الجملة كاملة: {0}', [full]), englishMeaning(a)[0], b !== a && englishMeaning(b)[0]].filter(Boolean).join('\n');
   return [tr('📝 الجملة كاملة: {0}', [full]), mean(a) && tr('معنى «{0}»: {1}', [a!.word, mean(a)]), mean(b) && b !== a && tr('إنما «{0}» معناها: {1}', [b!.word, mean(b)])].filter(Boolean).join('\n');
 }
 /** The admin opened this level's assessment for the student although his sessions are not finished. */

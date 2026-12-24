@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LockedModal } from './Upsell';
 import { useApp } from '../lib/store';
 import { go } from '../App';
 import { isSubscribed } from '../lib/subscription';
@@ -37,9 +38,9 @@ function AuthedLayout({ current, children }: { current: string; children: React.
   const pull = usePullToRefresh();
   const { notes, unread } = useNotifications(user, data);
   const push = usePushPrompt(!admin);
-  const unsubscribed = !admin && (!isSubscribed(user) || !!user.trial);
+  const unsubscribed = !admin && !isSubscribed(user);
   const doLogout = () => { logout(); go('/'); };
-  const notices = !admin && <Notices showSubscribe={unsubscribed} trialEnd={user.trial ? user.trialEnd : undefined} ended={subscriptionExpired(user)} push={current === '/' || current === '' ? push : { ...push, show: false, denied: false }} />;
+  const notices = !admin && <Notices showSubscribe={unsubscribed} ended={subscriptionExpired(user)} push={current === '/' || current === '' ? push : { ...push, show: false, denied: false }} />;
 
   return <>
     {pull.active && <div className="ptr"><span>{pull.ready ? tr('سيب للتحديث ↻') : tr('اسحب للتحديث ↓')}</span></div>}
@@ -61,6 +62,7 @@ function AuthedLayout({ current, children }: { current: string; children: React.
     {drawer && <div className="drawer-scrim" onClick={() => setDrawer(false)} />}
     <MobileNav nav={nav} current={current} onMore={() => setDrawer(true)} admin={admin} />
     <FloatingActions showPricing={unsubscribed} admin={admin} />
+    {!admin && <LockedModal />}
     <NotificationsModal open={bell} onClose={() => setBell(false)} notes={notes} admin={admin} user={user} put={put} />
   </>;
 }

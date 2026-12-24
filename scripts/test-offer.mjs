@@ -45,18 +45,3 @@ t('New Year CSS is fully scoped to html[data-ny] (flag off = no trace)', () => {
   }
 });
 console.log(`${n} offer checks passed`);
-
-// ---- free trial for new accounts ----
-{
-  const { withTrial } = await import('../src/lib/domain.ts');
-  const { TRIAL_FROM, TRIAL_DAYS } = await import('../src/lib/offer.ts');
-  const start = Date.parse(TRIAL_FROM) + 3600e3;
-  const u = { role: 'student', subscribed: false, createdAt: new Date(start).toISOString() };
-  const day = 86400000;
-  if (!withTrial(u, start + 4 * day).trial) throw new Error('trial should be on in day 5');
-  if (withTrial(u, start + TRIAL_DAYS * day + 1).trial) throw new Error('trial should end after TRIAL_DAYS');
-  if (withTrial({ ...u, createdAt: '2026-01-01T00:00:00.000Z' }, start).trial) throw new Error('old accounts get no trial');
-  if (withTrial({ ...u, subscriptionEnd: '2026-12-01' }, start).trial) throw new Error('past subscribers get no trial');
-  if (withTrial({ ...u, subscribed: true }, start).trial) throw new Error('subscribers are not on trial');
-  console.log('trial checks passed');
-}

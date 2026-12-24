@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Badge, Stat, SectionTitle, Empty, Tabs, fmtDate } from '../../components/UI';
 import { levelFullyOpen, pickableLevels, today } from '../../lib/domain';
-import { UpsellModal } from '../../components/Upsell';
+import { askSubscribe } from '../../components/Upsell';
 import { isSubscribed, FREE_TASK_WEEKS } from '../../lib/subscription';
 import { tr, uiDir } from '../../lib/i18n';
 
@@ -22,11 +22,10 @@ export function TasksPage() {
   const levelTasks = mine.filter((t) => (t.instructions || []).length > 0).sort((a, b) => (a.order || 0) - (b.order || 0));
   const otherTasks = mine.filter((t) => !(t.instructions || []).length);
   const groups = selLevel ? [{ l: selLevel, tasks: levelTasks.filter((t) => (t.targetId || user.levelId) === selLevel.id) }].filter((g) => g.tasks.length) : [];
-  const [upsell, setUpsell] = useState(false);
   // outside the student's opened levels (or not subscribed): only the first week is free
   const taskLocked = (t: any) => (!isSubscribed(user) || (!!t.instructions?.length && !selOpen && user.role !== 'admin')) && (t.week || 1) > FREE_TASK_WEEKS;
   async function toggle(t: any) {
-    if (taskLocked(t)) { setUpsell(true); return; }
+    if (taskLocked(t)) { askSubscribe(sel); return; }
     const existing = data.taskCompletions.find((c) => c.studentId === user!.id && c.taskId === t.id);
     // the checklist is for the student's own follow-up: no points and no teacher approval
     if (existing) await remove('taskCompletions', existing.id);
@@ -60,7 +59,7 @@ export function TasksPage() {
                 <div><strong className="en">{topicName}</strong>{items[0]?.grammar && <div className="muted" style={{ fontSize: '.82rem' }}>{items[0].grammar}</div>}</div>
                 {items.map((t) => {
                   const done = isDone(t);
-                  return <div key={t.id} className={`task-item ${done ? 'is-done' : ''} ${taskLocked(t) ? 'locked-item' : ''}`} onClick={taskLocked(t) ? () => setUpsell(true) : undefined}>
+                  return <div key={t.id} className={`task-item ${done ? 'is-done' : ''} ${taskLocked(t) ? 'locked-item' : ''}`} onClick={taskLocked(t) ? () => askSubscribe(sel) : undefined}>
                     <div className="task-item-head">
                       <button className={`task-check ${done ? 'checked' : ''}`} onClick={() => toggle(t)} aria-label={done ? tr('علّم إنها ما خلصتش') : tr('علّم إنها خلصت')}>{done ? '✓' : ''}</button>
                       <div className="task-item-title" style={{ cursor: 'default' }}>
@@ -89,6 +88,5 @@ export function TasksPage() {
         <Button size="sm" variant={isDone(t) ? 'ghost' : 'primary'} onClick={() => toggle(t)}>{isDone(t) ? tr('✓ خلصت') : tr('تم')}</Button>
       </div>)}</div>
     </Card>}
-    <UpsellModal open={upsell} onClose={() => setUpsell(false)} what={tr('تاسكات الأسابيع الجاية')} />
   </div>;
 }

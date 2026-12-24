@@ -336,3 +336,10 @@ html[dir] .support .support-hint{left:auto;right:0}
 .exam-result p{margin:0}
 .exam-result .row{justify-content:center}
 .exam-send{max-width:34ch;font-weight:600;line-height:1.7}
+
+.locked-note{text-align:center;gap:.7rem}
+.locked-note p{margin:0;line-height:1.9}
+.locked-note .btn{justify-content:center}
+.title-list button{all:unset;cursor:pointer}
+.title-list button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+button.side-level-head{width:100%}

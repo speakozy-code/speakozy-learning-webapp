@@ -19,7 +19,7 @@ export function LevelIntroPage({ levelId }: { levelId: string }) {
   const next = continueSession(data, user, level.id) || sessions[0];
   const exam = sessions.length > 0 && hasExam(level.id) ? examStatus(data, user, level.id) : null;
   const examNow = exam === 'open' && !continueSession(data, user, level.id);
-  const mine = levelFullyOpen(user, level, data.levels) || level.id === user.levelId;
+  const mine = levelFullyOpen(user, level, data.levels) || level.id === user.levelId || user.subscribed === false;
   const label = user.gender === 'female' ? tr('ابدأي الليفل بتاعك يا بطلة') : user.gender === 'male' ? tr('ابدأ الليفل بتاعك يا بطل') : tr('ابدأ الليفل بتاعك');
   return <div className="stack level-intro">
     <button type="button" className="icon-btn" style={{ justifySelf: 'start' }} onClick={() => go('/roadmap')}>{tr('رجوع لكورساتي')}</button>
