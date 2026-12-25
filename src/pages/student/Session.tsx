@@ -38,6 +38,8 @@ const partLabel = (key: string) => (key === 'word' ? tr('الكلمات') : key 
 
 type QuizKind = 'word' | 'grammar' | 'quiz';
 type StepId = 'overview' | 'vocabulary' | 'grammar' | 'pronunciation' | 'practice' | 'quiz' | 'more';
+/** YouTube results for one grammar rule, explained in Arabic. */
+const ruleOnYoutube = (title: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح قاعدة ${title.replace(/[/·:…?]+/g, ' ').replace(/\s+/g, ' ').trim()} في الانجليزي بالعربي`)}`;
 type Slide = { t: 'overview' } | { t: 'word'; n: number } | { t: 'topic'; n: number } | { t: 'q'; kind: QuizKind; n: number } | { t: 'result'; kind: QuizKind } | { t: 'pron'; slide: PronSlide } | { t: 'talk'; n: number } | { t: 'more' } | { t: 'empty'; title: string };
 
 function speak(text: string) {
@@ -323,6 +325,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
             <h2 className="en" dir="ltr">{t.title}</h2>
             {t.rule && <GrammarFormula rule={t.rule} />}
             {t.detail && <GrammarExplain text={t.detail} />}
+            <a className="btn btn-primary btn-sm grammar-yt" dir={uiDir()} href={ruleOnYoutube(t.title)} target="_blank" rel="noopener noreferrer"><Play size={16} aria-hidden="true" />{tr('اسمع شرح على اليوتيوب')}</a>
             {t.examples?.length > 0 && <div className="grammar-examples"><div className="grammar-label" dir="ltr">Examples</div>
               {t.examples.map((ex: string, k: number) => <button key={k} type="button" className="grammar-example en" dir="ltr" onClick={() => speak(ex)} title={tr('استمع')}><Volume2 size={16} aria-hidden="true" /><span>{ex}</span></button>)}</div>}
             {t.mistakes?.length > 0 && <div className="grammar-mistakes"><div className="grammar-label" dir="ltr">Common Mistakes</div>
