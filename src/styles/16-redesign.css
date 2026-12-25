@@ -343,3 +343,4 @@ html[dir] .support .support-hint{left:auto;right:0}
 .title-list button{all:unset;cursor:pointer}
 .title-list button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 button.side-level-head{width:100%}
+.grammar-yt{margin:0 0 1rem;min-height:44px;text-decoration:none}

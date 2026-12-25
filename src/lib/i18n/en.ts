@@ -156,6 +156,7 @@ export const EN: Record<string, string> = {
   "مش قادر أفتح المايك. اسمح للموقع بالمايك أو جاوب مع الذكاء الاصطناعي.": "Can't open the microphone. Allow the site to use it, or answer with an AI.",
   "مصادر على يوتيوب": "YouTube resources",
   "افتح على يوتيوب": "Open on YouTube",
+  "اسمع شرح على اليوتيوب": "Hear it explained on YouTube",
   "مسح": "Delete",
   "سجّل دخولك عشان التسجيل يتحفظ.": "Sign in so your recording can be saved.",
   "مقدرناش نحفظ التسجيل. جرّب تاني.": "We couldn't save the recording. Try again.",

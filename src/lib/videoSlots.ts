@@ -56,6 +56,7 @@ export const SESSION_VIDEOS: Record<string, LessonVideo> = {
   'l9-s4': { youtubeId: 'Z4T8wgvsRtk' },
   'l9-s5': { youtubeId: 'ZWu5MW4l5fI' },
   'l9-s6': { youtubeId: 'u74qlyA2fbA' },
+  'l9-s7': { youtubeId: 'WFXLBNQ3tkg' },
 };
 
 // فيديو شرح كل ليفل (صفحة «شرح الليفل»). المفتاح هو id الليفل (مثال: 'l4').
