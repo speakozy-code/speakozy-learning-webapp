@@ -29,7 +29,7 @@ export interface StudentTab extends NavItem { also: string[] }
 export const studentTabs: StudentTab[] = [
   { path: '/', label: 'الرئيسية', ic: Home, also: [] },
   { path: '/roadmap', label: 'كورساتي', ic: Map, also: ['/materials', '/level', '/session', '/quiz', '/exam'] },
-  { path: '/train', label: 'تدرّب', ic: Mic2, also: ['/shadowing', '/listen', '/words', '/tasks', '/yalla-netkellem', '/dictionary', '/play', '/resources'] },
+  { path: '/train', label: 'تدرّب', ic: Mic2, also: ['/shadowing', '/listen', '/reading', '/writing', '/words', '/tasks', '/yalla-netkellem', '/dictionary', '/play', '/resources'] },
   { path: '/profile', label: 'حسابي', ic: User, also: ['/leaderboard', '/notifications', '/trial', '/how-to-study', '/testimonials'] },
 ];
 export const isTabActive = (current: string, t: StudentTab) => isActivePath(current || '/', t.path) || t.also.some((p) => current.startsWith(p));

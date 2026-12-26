@@ -1,5 +1,7 @@
 export { StudentDashboard } from './Dashboard';
 export { TrainPage } from './Train';
+export { ReadingPage } from './Reading';
+export { WritingPage } from './Writing';
 export { Roadmap } from './Roadmap';
 export { SessionPage } from './Session';
 export { QuizPage } from './Quiz';

@@ -1,4 +1,4 @@
-import { Headphones, Brain, ListChecks, Mic2, Gamepad2, Rocket, BookOpen, ChevronLeft } from 'lucide-react';
+import { Headphones, Brain, ListChecks, Mic2, Gamepad2, Rocket, BookOpen, BookText, PenLine, ChevronLeft } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../../lib/store';
 import { NO_SHADOWING, pickableLevels } from '../../lib/domain';
@@ -25,6 +25,8 @@ export function TrainPage() {
     <div><h1>{tr('تدرّب')}</h1><p className="muted">{tr('تمارين حرّة بره الدرس. اختار اللي يناسبك.')}</p></div>
     <div className="train-grid">
       {shadowing && <Tile to="/shadowing" ic={Headphones} title={tr('الشادوينج')} hint={tr('اسمع وردّد ورا متحدث أصلي')} wide tone="is-hero" />}
+      <Tile to="/reading" ic={BookText} title={tr('القراءة')} hint={tr('فقرات وقصص على قد مستواك')} wide />
+      <Tile to="/writing" ic={PenLine} title={tr('الكتابة')} hint={tr('مواضيع ومواقف حقيقية تكتبها')} wide />
       <Tile to="/words" ic={Brain} title={tr('مراجعة الكلمات')} hint={due ? tr('{0} كلمة مستنياك', [due]) : tr('مفيش كلمات مستحقة')} />
       <Tile to="/tasks" ic={ListChecks} title={tr('التاسكات اليومية')} hint={open ? tr('{0} مفتوحة', [open]) : tr('كلام وقراءة كل يوم')} />
       <Tile to="/yalla-netkellem" ic={Mic2} title={tr('يلا نتكلم')} hint={tr('أسئلة تجاوب عليها بصوتك')} />

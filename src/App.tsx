@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import CompleteProfile from './pages/CompleteProfile';
 import { needsProfileCompletion } from './lib/profileRules';
 import { Layout } from './components/Layout';
-import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, LevelIntroPage, TrainPage } from './pages/student';
+import { StudentDashboard, Roadmap, SessionPage, QuizPage, LevelExamPage, DictionaryPage, WordsPage, YallaNetkellemPage, TasksPage, NotificationsPage, LeaderboardPage, ProfilePage, LevelIntroPage, TrainPage, ReadingPage, WritingPage } from './pages/student';
 import TrialPage from './pages/Trial';
 import ResetPassword from './pages/ResetPassword';
 import { openedFromRecoveryLink, sbOnPasswordRecovery } from './lib/supabase';
@@ -97,6 +97,8 @@ export default function App() {
       case 'exam': page = <LevelExamPage levelId={parts[1]} />; break;
       case 'dictionary': page = <DictionaryPage />; break;
       case 'words': page = <WordsPage />; break;
+      case 'reading': page = <ReadingPage textKey={parts[1]} />; break;
+      case 'writing': page = <WritingPage taskKey={parts[1]} />; break;
       case 'yalla-netkellem': page = <YallaNetkellemPage />; break;
       case 'tasks': page = <TasksPage />; break;
       case 'notifications': page = <NotificationsPage />; break;
