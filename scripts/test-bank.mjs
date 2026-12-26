@@ -111,7 +111,7 @@ t('every grammar topic of every lesson has a detailed explanation (4 parts)', ()
 });
 
 import { isSubscribed, FREE_SHADOWING_VIDEOS, FREE_YALLA_PER_LEVEL } from '../src/lib/subscription.ts';
-import { SHADOWING_VIDEOS } from '../src/lib/videoSlots.ts';
+import { SHADOWING_VIDEOS } from '../src/lib/content/videos.ts';
 import { lessonOverview } from '../src/lib/overview.ts';
 import { whyWrong } from '../src/lib/reasons.ts';
 t('subscription: admin and subscribed see everything, unsubscribed are limited', () => {

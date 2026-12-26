@@ -2,19 +2,14 @@ import type { AppData } from '../types';
 import { DRIVE_CURRICULUM as D } from './driveCurriculum.ts';
 import { SOURCE_SESSION_REPAIRS, SOURCE_WORDS_BY_SESSION, replaceSessionSections } from './sourceSessionRepairs.ts';
 import { buildDailyTasks } from './dailyTasks.ts';
+import { DEFAULT_SETTINGS, PLANNED_LEVELS } from './defaults.ts';
 
+// Local demo and tests only (the live site gets its data from the server).
 // Full curriculum imported from the Speakozy Google Drive decks (E1 → Upper 1).
 // Seven levels, ordered from level 1 upwards; every session carries its original
 // presentation text, generated exercises, quiz questions, grammar slides and a
 // word list enriched with definition, part of speech, IPA and audio.
 const SOURCE_LEVELS = (D as any).levels as AppData['levels'];
-// Structure only: these levels have no sessions yet (content will be added later).
-export const PLANNED_LEVELS: AppData['levels'] = [
-  { id: 'l12', title: 'Upper 3', cefr: 'B2++', order: SOURCE_LEVELS.length + 1, description: 'Upper Intermediate 3 · content coming soon', active: true },
-  { id: 'l13', title: 'Advanced 1', cefr: 'C1', order: SOURCE_LEVELS.length + 2, description: 'Advanced 1 · content coming soon', active: true },
-  { id: 'l14', title: 'Advanced 2', cefr: 'C1+', order: SOURCE_LEVELS.length + 3, description: 'Advanced 2 · content coming soon', active: true },
-  { id: 'l15', title: 'Advanced 3', cefr: 'C1++', order: SOURCE_LEVELS.length + 4, description: 'Advanced 3 · content coming soon', active: true },
-].filter((l) => !SOURCE_LEVELS.some((x) => x.id === l.id));
 const LEVELS = [...SOURCE_LEVELS, ...PLANNED_LEVELS];
 const SESSIONS = ((D as any).sessions as AppData['sessions']).map((session) => {
   const repair = SOURCE_SESSION_REPAIRS[session.id];
@@ -79,11 +74,6 @@ export function seedData(): AppData {
     logs: [
       { id: 'lg1', actorId: 'admin-1', action: 'load-curriculum', target: `${LEVELS.length} levels / ${SESSIONS.length} sessions / ${DICTIONARY.length} words`, createdAt: '2026-11-18T09:00:00.000Z' },
     ],
-    settings: {
-      scoreRules: { wordQuiz: 25, grammarQuiz: 25, sessionQuiz: 25, pronunciation: 25, levelQuiz: 50, taskPending: 1, taskApproved: 5, speakingExercise: 5, writingExercise: 5, shadowLine: 1, shadowDone: 10 },
-      leaderboard: { enabled: true, nameMode: 'first', period: 'weekly', hidden: [] },
-      quizDefaults: { attempts: 2, passScore: 70, durationMin: 10 },
-      reminders: { inactivityDays: 3, reminderHours: 24 },
-    },
+    settings: DEFAULT_SETTINGS,
   };
 }

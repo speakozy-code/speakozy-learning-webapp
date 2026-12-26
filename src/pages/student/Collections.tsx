@@ -3,7 +3,8 @@ import { BiText } from '../../components/GrammarExplain';
 import { Volume2, Lock, ChevronLeft, Plus, Check } from 'lucide-react';
 import { Card, Button, Badge, Empty } from '../../components/UI';
 import { askSubscribe } from '../../components/Upsell';
-import { COLLECTIONS, FREE_COLLECTION_ITEMS, loadCollection, type CollectionItem } from '../../lib/collections';
+import { COLLECTIONS, FREE_COLLECTION_ITEMS, type CollectionItem } from '../../lib/collections';
+import { loadCollection } from '../../lib/loadLessons';
 import { tr, uiDir } from '../../lib/i18n';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -30,7 +31,7 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
     if (!openId) return;
     let alive = true;
     setItems(null); setQ(''); setLevel('');
-    loadCollection(openId).then((list) => { if (alive) setItems(list); });
+    loadCollection(openId, subscribed).then((list) => { if (alive) setItems(list); }).catch(() => { if (alive) setItems([]); });
     return () => { alive = false; };
   }, [openId]);
 

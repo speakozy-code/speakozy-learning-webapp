@@ -1,5 +1,4 @@
 import { createClient } from '@supabase/supabase-js';
-import { seedData } from './seed';
 
 const url = (import.meta.env.VITE_SUPABASE_URL as string) || 'https://jhcaqlhzfavpjqukaamu.supabase.co';
 const anon = (import.meta.env.VITE_SUPABASE_ANON_KEY as string) || 'sb_publishable_eOd1KcmZDtyduIFaYB0M7A_Y2bhSohK';
@@ -61,6 +60,14 @@ export async function sbCurrentAuth(): Promise<{ id: string; email: string } | n
   const { data } = await sb.auth.getUser();
   if (!data.user) return null;
   return { id: data.user.id, email: (data.user.email || '').toLowerCase() };
+}
+
+/** The saved sign-in, read from this device (no network call). */
+export async function sbSession(): Promise<{ id: string; email: string } | null> {
+  if (!sb) return null;
+  const { data } = await sb.auth.getSession();
+  const u = data.session?.user;
+  return u ? { id: u.id, email: (u.email || '').toLowerCase() } : null;
 }
 
 export async function sbEnsureProfile(): Promise<void> {
@@ -128,6 +135,14 @@ export async function sbGradeExam(level: string, answers: Record<string, string>
   return data as any;
 }
 
+/** Admin: replaces all the lessons with a file made by scripts/build-lessons.mjs. */
+export async function sbPublishLessons(version: string, parts: unknown[]): Promise<number> {
+  if (!sb) throw new Error('not connected');
+  const { data, error } = await sb.rpc('publish_lessons', { p_version: version, p_parts: parts });
+  if (error) throw error;
+  return data as number;
+}
+
 export async function sbDeleteRecord(collectionName: string, id: string): Promise<void> {
   if (!sb) return;
   const { error } = await sb.rpc('delete_student_record', { p_key: collectionName, p_id: id });
@@ -137,11 +152,11 @@ export async function sbDeleteRecord(collectionName: string, id: string): Promis
 export async function sbLoadDoc(): Promise<any> {
   if (!sb) return {};
   const { data: auth } = await sb.auth.getUser();
-  if (!auth.user) return seedData() as any;
+  if (!auth.user) return {};
   const { data, error } = await sb.rpc('load_session_state', { p_doc_id: DOC_ID });
   if (error) throw error;
   const doc = (data && typeof data === 'object' ? data : {}) as any;
-  if (!Array.isArray(doc.users) || !Array.isArray(doc.levels)) return seedData() as any;
+  if (!Array.isArray(doc.users) || !Array.isArray(doc.levels)) throw new Error('invalid academy data');
   return doc;
 }
 

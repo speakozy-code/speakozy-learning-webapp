@@ -6,7 +6,7 @@ import { askSubscribe } from '../../components/Upsell';
 import { levelFullyOpen, pickableLevels, sessionOpen, today } from '../../lib/domain';
 import { lookupWord } from '../../lib/dictionaryProvider';
 import { baseForms, localWord, readId, readingText, readScore, type ReadingText } from '../../lib/reading';
-import { STORIES } from '../../lib/content/stories';
+import { STORIES } from '../../lib/lessons';
 import { go } from '../../App';
 import { speakWord } from './wordHelpers';
 import { tr, uiDir } from '../../lib/i18n';

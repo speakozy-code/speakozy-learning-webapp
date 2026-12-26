@@ -1,6 +1,6 @@
 /**
  * Study collections shown in the dictionary ("المجموعات").
- * Each collection's items live in their own file and load only when a student opens it.
+ * The items come from the server when a student opens the collection (src/lib/loadCollection.ts).
  * Item tuple: [term, Egyptian-Arabic meaning, English example, level, extra]
  *  - extra: verb forms, the correct form of a mistake, the American word, or a short tip.
  */
@@ -31,14 +31,6 @@ export const COLLECTIONS: CollectionInfo[] = [
   { id: 'pronunciation', title: 'فرّق في النطق', hint: 'كلمات صوتها قريب من بعض ومعناها مختلف', extraLabel: 'مش كده' },
   { id: 'brAm', title: 'British vs American', hint: 'نفس الحاجة بكلمتين', extraLabel: 'American' },
 ];
-
-const loaders = import.meta.glob<{ default: CollectionItem[] }>('./data/*.ts');
-
-export async function loadCollection(id: string): Promise<CollectionItem[]> {
-  const load = loaders[`./data/${id}.ts`];
-  if (!load) return [];
-  return (await load()).default;
-}
 
 /** Number of free items a non-subscribed student can open in each collection. */
 export const FREE_COLLECTION_ITEMS = 20;

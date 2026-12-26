@@ -1,7 +1,5 @@
 import type { AppData, Task } from '../types';
-import { TASK_QUESTIONS } from './content/taskQuestions.ts';
-import { TASK_READINGS, TASK_EXTRA_QUESTIONS } from './content/taskReadings.ts';
-import { TASK_LISTENING } from './content/taskListening.ts';
+import { TASK_QUESTIONS, TASK_READINGS, TASK_EXTRA_QUESTIONS, TASK_LISTENING } from './lessons.ts';
 import { grammarFor } from './grammar/index.ts';
 
 export const TASKS_PER_WEEK = 6;

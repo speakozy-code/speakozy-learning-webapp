@@ -1,6 +1,5 @@
 /** The reading section: the paragraph every session already has, plus one longer story per level. */
-import { MORE } from './content/more';
-import { STORIES } from './content/stories.ts';
+import { MORE, STORIES } from './lessons.ts';
 import { shuffle } from './grammarQuiz.ts';
 import type { AppData, DictionaryEntry } from '../types';
 

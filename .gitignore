@@ -8,3 +8,5 @@ coverage/
 *.local
 *.log
 .DS_Store
+# packed lessons: uploaded to the server from the admin page, never committed
+/lessons.json

@@ -1,6 +1,6 @@
 import type { AppData, Session } from '../types';
 import { lessonScore, stepSeenId } from './domain.ts';
-import { PRON_LESSONS } from './content/pronLessons.ts';
+import { PRON_LESSONS } from './lessons.ts';
 
 /** The /100 lesson score of a session (sessions without a pronunciation part have a lower maximum). Read-only. */
 export function sessionScore(data: AppData, s: Session, studentId: string) {

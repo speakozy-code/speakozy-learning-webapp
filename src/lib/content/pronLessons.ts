@@ -119,5 +119,3 @@ export const PRON_LESSONS: Record<string, PronLesson> = {
 'l11-s7': P('French words in English', 'chic = /ʃiːk/', 'الموضة أخدت كلمات كتير من الفرنساوي، وبتتنطق بطريقتها.|/ʃ/ chic, machine|والنهاية دي بتتنطق «ك»:|boutique → /buːˈtiːk/|أما الكلمات الإنجليزي العادية:|/tʃ/ cheap, choose', 'الضغط غالبًا على آخر الكلمة.|bouTIQUE, techNIQUE', 'بنقول «تشيك».|chic', { '/ʃ/': 'chic=/ʃiːk/, machine=/məˈʃiːn/, brochure=/ˈbrəʊʃə/', '/tʃ/': 'cheap=/tʃiːp/, choose=/tʃuːz/, charm=/tʃɑːm/' }, ['I was going to buy a chic dress.', 'The boutique was not cheap.', 'Choose what suits you.'], SOUND),
 };
 
-/** Question ids of the pronunciation step (the server's answer key uses the same ids). */
-export const pronQuestionId = (sessionId: string, i: number) => `pron:${sessionId}:n${i}`;

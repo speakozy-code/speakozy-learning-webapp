@@ -28,6 +28,15 @@ Deno.serve(async (req) => {
   const { data: row } = await sb.from('academy_state').select('data').eq('id', 'academy/main').single();
   const doc: any = row?.data || {};
   const users: any[] = doc.users || [];
+  // saved words live in student_records since 20261230_student_records.sql; before it they are in the document
+  let savedWords: any[] = doc.savedWords || [];
+  if (!doc.savedWords) {
+    for (let from = 0; ; from += 1000) {
+      const { data } = await sb.from('student_records').select('data').eq('kind', 'savedWords').order('seq').range(from, from + 999);
+      savedWords = savedWords.concat((data || []).map((r: any) => r.data));
+      if (!data || data.length < 1000) break;
+    }
+  }
   const { data: roles } = await sb.from('user_roles').select('user_id, student_id').eq('active', true);
   const { data: subs } = await sb.from('push_subscriptions').select('*');
   const studentOf = new Map((roles || []).map((r: any) => [r.user_id, r.student_id]));
@@ -44,7 +53,7 @@ Deno.serve(async (req) => {
       const nudge = Math.floor(Date.parse(day + 'T00:00:00Z') / DAY_MS) % 3 === 0 ? '\nاشتغل على نفسك علشان تاخد أعلى سكور.' : '';
       add(u.id, { title: 'كلمة اليوم', body: `${w.word} — ${w.arabic}${nudge}`, href: './#/dictionary', tag: 'wotd' });
     }
-    const due = (doc.savedWords || []).filter((w: any) => w.studentId === u.id && (!w.nextReview || w.nextReview <= nowIso)).length;
+    const due = savedWords.filter((w: any) => w.studentId === u.id && (!w.nextReview || w.nextReview <= nowIso)).length;
     if (due > 0) add(u.id, { title: 'مراجعة الكلمات', body: `عندك ${due} كلمة مستحقة للمراجعة دلوقتي — راجعها قبل ما تنساها.`, href: './#/words', tag: 'srs' });
     const left = daysLeft(u.subscriptionEnd);
     if (left !== null && left >= 0 && left <= 7) {

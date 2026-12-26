@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js --host 0.0.0.0 --port 3000",
-    "build": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/vite/bin/vite.js build",
+    "lessons": "node scripts/build-lessons.mjs",
+    "build": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/vite/bin/vite.js build && node scripts/check-bundle.mjs",
     "preview": "node ./node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port 3000",
-    "test": "node scripts/test-domain.mjs && node scripts/test-curriculum.mjs && node scripts/test-lesson-ui.mjs && node scripts/test-requested-material-ui.mjs && node scripts/test-i18n.mjs && node scripts/test-drive-session-repairs.mjs && node scripts/test-pwa.mjs && node scripts/test-bank.mjs && node scripts/test-collections.mjs && node scripts/test-verbtable.mjs && node scripts/test-pronunciation.mjs && node scripts/test-clear-arabic.mjs && node scripts/test-offer.mjs && node scripts/test-level-exam.mjs && node scripts/test-reading-writing.mjs"
+    "test": "node --import ./scripts/load-lessons.mjs scripts/test-domain.mjs && node --import ./scripts/load-lessons.mjs scripts/test-curriculum.mjs && node --import ./scripts/load-lessons.mjs scripts/test-lesson-ui.mjs && node --import ./scripts/load-lessons.mjs scripts/test-requested-material-ui.mjs && node --import ./scripts/load-lessons.mjs scripts/test-i18n.mjs && node --import ./scripts/load-lessons.mjs scripts/test-drive-session-repairs.mjs && node --import ./scripts/load-lessons.mjs scripts/test-pwa.mjs && node --import ./scripts/load-lessons.mjs scripts/test-bank.mjs && node --import ./scripts/load-lessons.mjs scripts/test-collections.mjs && node --import ./scripts/load-lessons.mjs scripts/test-verbtable.mjs && node --import ./scripts/load-lessons.mjs scripts/test-pronunciation.mjs && node --import ./scripts/load-lessons.mjs scripts/test-clear-arabic.mjs && node --import ./scripts/load-lessons.mjs scripts/test-offer.mjs && node --import ./scripts/load-lessons.mjs scripts/test-level-exam.mjs && node --import ./scripts/load-lessons.mjs scripts/test-reading-writing.mjs && node --import ./scripts/load-lessons.mjs scripts/test-protected-lessons.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
