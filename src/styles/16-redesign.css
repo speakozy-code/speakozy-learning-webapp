@@ -344,3 +344,53 @@ html[dir] .support .support-hint{left:auto;right:0}
 .title-list button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 button.side-level-head{width:100%}
 .grammar-yt{margin:0 0 1rem;min-height:44px;text-decoration:none}
+/* reading and writing */
+.skill-head{margin:.4rem 0 0;font-size:1.05rem}
+.skill-list{display:grid;gap:.6rem}
+.skill-row{display:flex;align-items:center;gap:.85rem;width:100%;min-height:64px;padding:.75rem .95rem;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:start}
+.skill-row:hover{border-color:var(--green)}
+.skill-row:focus-visible,.rw:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.skill-row.is-closed .skill-text,.skill-row.is-closed .skill-n{opacity:.6}
+.skill-n{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:rgba(18,206,144,.14);color:var(--green-dark)}
+.skill-text{flex:1;min-width:0;display:grid;gap:.15rem;justify-items:start}
+.skill-text small{color:var(--muted);text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.reader h1,.write-task,.write-text,.write-points{text-align:left}
+.reader-text{font-size:1.12rem;line-height:2.05;text-align:left}
+.reader-text p{margin:0 0 .9rem;padding:.1rem .4rem;border-radius:10px}
+.reader-text p.is-playing{background:rgba(18,206,144,.12)}
+.rw{all:unset;cursor:pointer;border-radius:5px}
+.rw:hover{background:rgba(18,206,144,.22)}
+.rw.is-key{border-bottom:2px solid var(--green)}
+.reader-hint{margin:0;font-size:.85rem}
+.reader-q{border:0;margin:0 0 1.1rem;padding:0;min-width:0}
+.reader-q legend{font-weight:700;margin-bottom:.6rem;text-align:left}
+.reader-q .quiz-opt{width:100%;justify-content:space-between;align-items:center;color:var(--ink);font:inherit;min-height:46px}
+.reader-q .quiz-opt:disabled{cursor:default}
+.reader-q .quiz-opt.is-right{border-color:var(--green);background:rgba(18,206,144,.14)}
+.reader-q .quiz-opt.is-wrong{border-color:var(--danger);background:rgba(220,60,60,.1)}
+.reader-result{margin:0;font-weight:700;font-size:1.1rem}
+.word-sheet{position:sticky;bottom:.6rem;z-index:20;display:grid;gap:.5rem;justify-items:stretch;padding:.9rem 1rem;border:1px solid var(--green);border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(5,15,35,.22)}
+.word-sheet p{margin:0;max-height:5.2em;overflow:auto}
+.word-sheet strong{font-size:1.2rem}
+.word-ar{font-size:1.1rem}
+.write-steps{display:flex;gap:.5rem;list-style:none;margin:0;padding:0}
+.write-steps li{flex:1;padding-top:.5rem;border-top:4px solid var(--line);font-size:.85rem;color:var(--muted)}
+.write-steps .is-now,.write-steps .is-done{border-color:var(--green)}
+.write-steps .is-now{color:var(--ink);font-weight:700}
+.write-task{font-size:1.08rem;line-height:1.8;margin:.2rem 0}
+.write-text{white-space:pre-line;line-height:1.95;margin:0 0 .8rem}
+.write-points{margin:.3rem 0;padding-left:1.2rem;line-height:1.9}
+.write-words{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.write-words span{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
+.write-words .is-used{border-color:var(--green);background:rgba(18,206,144,.14)}
+.write-box{width:100%;box-sizing:border-box;text-align:left;line-height:1.8;font-size:1.02rem;resize:vertical}
+.write-ok{color:var(--green-dark);font-weight:700}
+.write-checks{list-style:none;margin:.3rem 0 .7rem;padding:0;display:grid;gap:.6rem}
+.write-checks li{display:flex;gap:.55rem;align-items:flex-start;color:#a15c07}
+.write-checks li.is-ok{color:var(--green-dark)}
+.write-checks span{display:grid;gap:.1rem}
+.write-checks small{color:var(--muted);text-align:left}
+html[data-theme="dark"] .write-checks li:not(.is-ok){color:#fbbf5b}
+.write-error{color:var(--danger);margin:0}
+.reader h1.en,.writer h1.en,.write-task.en,.write-text.en,.write-points.en{display:block;text-align:left}
+.write-note{display:block;margin-top:.6rem}

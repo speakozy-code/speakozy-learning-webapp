@@ -56,6 +56,7 @@ export function MoreTab({ more, sessionId, onYouglish }: { more: MoreContent; se
     <Card><div className="stack">
       <b>{tr('فقرة فيها كل الكلمات دي')}</b>
       <Reading r={more.reading} />
+      <div className="row"><a className="btn btn-ghost btn-sm" href={`#/reading/${sessionId}`}>{tr('جاوب على أسئلة الفقرة')}</a><a className="btn btn-ghost btn-sm" href={`#/writing/${sessionId}`}>{tr('اكتب عن نفس الموضوع')}</a></div>
     </div></Card>
     <Card><div className="stack">
       <div><b>{tr('اتكلم')}</b><div className="muted" style={{ fontSize: '.85rem' }}>{tr('جاوب بصوتك: سجّل نفسك واسمع الإجابة، أو انسخ السؤال وجاوب مع أي ذكاء اصطناعي يصحّح لك.')}</div></div>
