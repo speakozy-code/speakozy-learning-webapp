@@ -1,72 +1,73 @@
 import { D } from './dtypes.ts';
+/** Pre 1, Pre 2, Pre 3. */
 export const DEEP2: Record<string, string[]> = {
 'l8-s1': [
-D('am/is/are + الفعل-ing. للحاجة اللي بتحصل دلوقتي أو الفترة الحالية. النفي: am/is/are + not. السؤال: بنقدّم am/is/are.', 'نوصف اللي بيحصل قدامنا: She is wearing a red dress. I am studying English these days.', 'قواعد -ing: make → making، run → running، lie → lying. كلمات الوقت: now, at the moment, today, these days.', 'She wearing a hat / He is wear. الصح: She is wearing a hat.'),
+D('حاجة بتحصل دلوقتي:|am / is / are + verb-ing|النفي:|She isn\'t working.|السؤال:|Are you working?', 'علشان توصف اللي بيحصل قدامك، أو حاجة مؤقتة اليومين دول.|She is wearing a red dress.|I am studying English these days.', 'الكتابة بتتغيّر شوية:|make → making|run → running|lie → lying', 'She wearing a hat.', 'She is wearing a hat.'),
 ],
 'l8-s2': [
-D('الصفة القصيرة + er + than (faster than). الصفة الطويلة: more + الصفة + than (more expensive than). شواذ: good → better, bad → worse.', 'نقارن بين شيئين: A taxi is faster than a bus. Metro is cheaper than a taxi.', 'ساكن + y → ier (easy → easier). صفة بمقطع واحد بتنتهي بحرف ساكن واحد بين علّة بيتضاعف (big → bigger). ما بنجمعش more وer.', 'more cheaper / more fast. الصح: cheaper / faster.'),
+D('صفة قصيرة:|fast → faster than|صفة طويلة:|expensive → more expensive than|صفات ليها شكل خاص:|good → better|bad → worse', 'علشان تقارن بين حاجتين.|A taxi is faster than a bus.', 'الكتابة:|easy → easier|big → bigger|اختار طريقة واحدة بس، ما تجمعش الاتنين.', 'more cheaper', 'cheaper'),
 ],
 'l8-s3': [
-D('Present Simple للعادات والحقائق (usually, every day). Present Continuous للحاضر المؤقت (now, this week).', 'نفرّق بين الروتين والحاجة المؤقتة: I usually work at the office, but this week I am working from home.', 'أفعال الحالة (know, like, want, understand, need) ما بتتحطش في continuous: I know (مش I am knowing).', 'I am knowing the answer. الصح: I know the answer.'),
+D('عادة أو حقيقة ثابتة:|I work in a bank.|حاجة مؤقتة أو بتحصل دلوقتي:|I am working from home this week.', 'علشان تفرّق بين روتينك واللي بيحصل اليومين دول.|I usually work at the office, but this week I am working from home.', 'أفعال المعرفة والشعور ما بتاخدش النهاية دي:|know, like, want, need, understand', 'I am knowing the answer.', 'I know the answer.'),
 ],
 'l8-s4': [
-D('-ed للإحساس عند الشخص (bored, interested, tired). -ing للشيء أو الموقف اللي بيسبب الإحساس (boring, interesting, tiring).', 'نوصف مشاعرنا وأسبابها: I am bored because the film is boring.', 'اسأل نفسك: الصفة بتوصف شخص حاسس ولا شيء مسبب؟ شخص → ed، شيء → ing.', 'I am boring. معناها إني أنا ممل! الصح: I am bored.'),
+D('إحساس الشخص:|bored, tired, excited|الحاجة اللي بتعمل الإحساس:|boring, tiring, exciting', 'علشان تقول حاسس بإيه وليه.|I am bored because the film is boring.', 'اسأل نفسك: مين اللي حاسس، وإيه السبب؟|الجملة دي معناها «أنا شخص ممل»:|I am boring.', 'I am boring in this class.', 'I am bored in this class.'),
 ],
 'l8-s5': [
-D('am/is/are + going to + الفعل الأصلي. للخطط المقررة والتوقعات اللي ليها دليل. النفي: am/is/are + not going to.', 'نقول خططنا: I am going to visit Turkey next summer. Look at the clouds! It is going to rain.', 'going to خطط معمولة قبل الكلام، will قرار لحظي. السؤال: Are you going to …?', 'I going to travel / She is going to travels. الصح: I am going to travel / She is going to travel.'),
+D('خطة قررتها، أو توقع عليه دليل:|am / is / are + going to + verb|النفي:|I\'m not going to travel.|السؤال:|Are you going to travel?', 'علشان تحكي خططك.|I am going to visit Turkey next summer.|وعلشان تتوقع من اللي شايفه:|Look at the clouds! It is going to rain.', 'ما تنساش فعل الكينونة في الأول.', 'I going to travel.', 'I am going to travel.'),
 ],
 'l8-s6': [
-D('الصفة القصيرة: the + الصفة + est (the tallest). الصفة الطويلة: the most + الصفة. شواذ: the best, the worst. بعدها in (مكان/مجموعة) أو of (جمع).', 'نقول أعلى درجة في مجموعة: She is the tallest in the class. This is the most expensive watch.', 'لازم the قبل الصفة. ساكن + y → iest (happiest).', 'She is tallest. الصح: She is the tallest. والغلط: the most tallest.'),
+D('صفة قصيرة:|the tallest|صفة طويلة:|the most expensive|صفات ليها شكل خاص:|the best, the worst', 'علشان تقول الأكتر وسط مجموعة.|She is the tallest in the class.', 'أداة التعريف لازم تيجي قبل الصفة.|happy → the happiest', 'She is tallest.', 'She is the tallest.'),
 ],
 'l8-s7': [
-D('will + الفعل الأصلي. النفي: won\'t. السؤال: Will you …? الاختصار: I\'ll.', 'قرار لحظي، عرض، وعد، توقع: I\'ll help you with the bags. I think it will rain.', 'will شكلها واحد مع كل الفاعلين. فيه عبارات بتعتمد عليها: I think, maybe, probably.', 'She will to come / He wills help. الصح: She will come / He will help.'),
+D('المستقبل:|will + verb|النفي:|won\'t + verb|السؤال:|Will you help me?', 'قرار أخدته دلوقتي، أو عرض، أو وعد، أو رأيك في اللي جاي.|I\'ll help you with the bags.|I think it will rain.', 'شكلها واحد مع كل الأشخاص، والفعل بعدها زي ما هو.|she will come', 'She will to come.', 'She will come.'),
 ],
 'l9-s1': [
-D('was/were + الفعل-ing للفعل الطويل في الماضي، وPast Simple للفعل القصير اللي قطعه. while + طويل، when + قصير.', 'نحكي موقف: I was cooking when the phone rang. While she was reading, he was sleeping.', 'الفعل الطويل = Past Continuous، الحدث المفاجئ = Past Simple.', 'I was seeing him / When I was arriving. الصح: I saw him / When I arrived.'),
+D('حدث طويل كان شغال:|was / were + verb-ing|حدث قصير قطعه:|past verb', 'علشان تحكي موقف حصل وإنت بتعمل حاجة.|I was cooking when the phone rang.', 'قبل الحدث الطويل:|while I was cooking|قبل الحدث القصير:|when the phone rang', 'I cooking when the phone rang.', 'I was cooking when the phone rang.'),
 ],
 'l9-s2': [
-D('أسئلة الماضي: كلمة استفهام + did + فاعل + فعل أصلي؟ ومع be: كلمة استفهام + was/were + فاعل؟', 'نسأل عن الماضي والعلاقات: When did you meet? Where were you born?', 'did بتشيل علامة الماضي. وفي أسئلة الفاعل (Who called you?) ما بنستخدمش did.', 'Did you went? / Where did you born? الصح: Did you go? / Where were you born?'),
+D('مع الأفعال العادية:|When did you meet?|مع فعل الكينونة:|Where were you born?', 'علشان تسأل حد عن قصته.|How did they meet?|Was she nervous?', 'لو بتسأل عن الشخص اللي عمل الفعل، مش هتحتاج مساعد.|Who called you?', 'Did you went?', 'Did you go?'),
 ],
 'l9-s3': [
-D('If + present simple, present simple. للحقائق والقواعد اللي دايماً بتحصل.', 'حقائق علمية وقواعد عامة: If you heat ice, it melts. If I don\'t sleep, I get tired.', 'لازم الجملتين present. وفيه نفس المعنى مع when: When you heat ice, it melts.', 'If you will heat ice … الصح: If you heat ice, it melts.'),
+D('حاجة دايمًا بتحصل لو حاجة تانية حصلت، والاتنين مضارع:|If + present, present', 'علشان تقول حقيقة أو قاعدة عامة.|If you heat ice, it melts.|If I don\'t sleep, I get tired.', 'ممكن تبدّل الكلمة الأولى بدي، والمعنى قريب:|When you heat ice, it melts.', 'If you will heat ice, it melts.', 'If you heat ice, it melts.'),
 ],
 'l9-s4': [
-D('used to + الفعل الأصلي لعادات وحالات كانت في الماضي واتغيرت. النفي والسؤال: didn\'t use to / Did … use to?', 'نقارن زمان بدلوقتي: I used to play football every day. He used to be shy.', 'في النفي والسؤال بنحذف الـd: didn\'t use to. وما بنستخدمهاش مع حدث مرة واحدة.', 'I didn\'t used to smoke. الصح: I didn\'t use to smoke.'),
+D('حاجة كانت عادة زمان وخلصت:|used to + verb|النفي:|didn\'t use to + verb|السؤال:|Did you use to …?', 'علشان تقارن زمان بدلوقتي.|I used to play football every day.', 'في النفي والسؤال الحرف الأخير بيتشال.|didn\'t use to', 'I didn\'t used to smoke.', 'I didn\'t use to smoke.'),
 ],
 'l9-s5': [
-D('If + present simple, will + الفعل الأصلي. لاحتمال حقيقي في المستقبل.', 'نتوقع نتيجة: If you study, you will pass. If it rains, we won\'t go.', 'ما بنحطش will بعد if. وممكن نعكس الترتيب: We will go if it doesn\'t rain.', 'If it will rain … الصح: If it rains, …'),
+D('احتمال حقيقي في المستقبل، ونتيجته:|If + present, will + verb', 'علشان تقول إيه اللي هيحصل لو.|If you study, you will pass.|If it rains, we won\'t go.', 'كلمة المستقبل بتيجي في النتيجة بس، مش بعد كلمة الشرط.|If it rains', 'If it will rain, we won\'t go.', 'If it rains, we won\'t go.'),
 ],
 'l9-s6': [
-D('have/has + past participle. للتجارب في الحياة من غير وقت محدد. never / ever / twice / many times.', 'نسأل ونتكلم عن التجارب: Have you ever been to London? I have never eaten sushi.', 'ما بنحدّدش وقت: ما نقولش have seen yesterday. لو في وقت محدد نستخدم Past Simple.', 'I have went. الصح: I have gone / I went.'),
+D('تجربة في حياتك من غير ما تقول إمتى:|have / has + V3', 'علشان تحكي عملت إيه وما عملتش إيه.|Have you ever been to London?|I have never eaten sushi.', 'لو قلت وقت محدد، استخدم الماضي البسيط.|I went to London in 2020.', 'I have went to London.', 'I have been to London.'),
 ],
 'l9-s7': [
-D('for + مدة (for ten years). since + نقطة بداية (since 2015). الاتنين مع Present Perfect.', 'نقول من إمتى أو لحد كام مدة حاجة مستمرة: I have lived here for ten years. I have known him since 2015.', 'for = قد إيه، since = من إمتى. وفي السؤال: How long have you …?', 'I live here since 2015. الصح: I have lived here since 2015.'),
-D('already = خلصت (وبدري). just = لسه خلصت. yet = لسه ما خلصتش (نفي) أو هل خلصت؟ (سؤال).', 'نقول إذا حاجة اتعملت: I have just finished. Have you called him yet? I haven\'t paid yet.', 'yet في آخر الجملة، already/just بين have وpast participle. already ممكن في آخر الجملة للتأكيد.', 'I have yet finished. الصح: I haven\'t finished yet.'),
+D('مدة:|for ten years|نقطة بداية:|since 2015', 'علشان تقول حاجة مستمرة لحد دلوقتي بقالها قد إيه.|I have lived here for ten years.|I have known him since 2015.', 'علشان تسأل:|How long have you lived here?', 'I live here since 2015.', 'I have lived here since 2015.'),
+D('خلصت خلاص:|already|لسه خلصت حالًا:|just|لسه ما خلصتش، أو خلصت ولا لسه؟|yet', 'علشان تقول الحاجة اتعملت ولا لأ.|I have just finished.|Have you called him yet?|I haven\'t paid yet.', 'الأولى والتانية في نص الجملة، والتالتة في آخرها.', 'I have yet finished.', 'I haven\'t finished yet.'),
 ],
 'l10-s1': [
-D('had + past participle. للحدث اللي حصل قبل حدث تاني في الماضي.', 'نرتّب أحداث في الماضي: When I arrived, the film had already started.', 'الحدث الأقدم → Past Perfect، الأحدث → Past Simple. بتيجي مع before, after, by the time, already.', 'When I arrived, the film started. (الترتيب مش واضح). الصح: …had started.'),
-D('Whose بتسأل عن المالك، والرد بضمير الملكية: mine, yours, his, hers, ours, theirs.', 'نعرف الحاجة بتاعة مين: Whose phone is this? It is mine.', 'ضمير الملكية بيقف لوحده ومفيش اسم بعده (mine مش my).', 'It is my. الصح: It is mine.'),
-D('then = وقتها/زمان، now = دلوقتي، here = قريب مني، there = بعيد عني.', 'نقارن زمان بدلوقتي: Then, people wrote letters. Now, we send messages.', 'then بتيجي مع الماضي وnow مع الحاضر.', 'Now, people wrote letters. الصح: Then, people wrote letters.'),
+D('لما يبقى عندك حدثين في الماضي، الأقدم بياخد الشكل ده:|had + V3', 'علشان ترتّب الأحداث.|When I arrived, the film had already started.', 'الحدث الأحدث بيفضل ماضي بسيط.|I arrived.', 'When I arrived, the film has started.', 'When I arrived, the film had started.'),
+D('علشان تسأل الحاجة بتاعة مين:|Whose phone is this?|والرد بكلمة واحدة:|mine, yours, his, hers, ours, theirs', 'لما تلاقي حاجة ومش عارف صاحبها.|It is mine.', 'الكلمات دي بتقف لوحدها، من غير اسم بعدها.|It is mine.', 'It is my.', 'It is mine.'),
+D('زمان:|then|دلوقتي:|now|قريب مني:|here|بعيد عني:|there', 'علشان تقارن زمان بدلوقتي.|Then, people wrote letters.|Now, we send messages.', 'الأولى مع الماضي، والتانية مع المضارع.', 'Now, people wrote letters.', 'Then, people wrote letters.'),
 ],
 'l10-s2': [
-D('الصفات القوية (extreme) معناها very + الصفة العادية: exhausted = very tired. وبتاخد absolutely/really مش very.', 'نعبّر بقوة: The film was absolutely fantastic.', 'ما نقولش very exhausted. وmost extreme adjectives: freezing, boiling, delighted, furious, enormous.', 'very exhausted / very delicious. الصح: absolutely exhausted / absolutely delicious.'),
+D('فيه صفات قوية معناها «جدًا» جواها:|very tired → exhausted|very cold → freezing|very big → enormous', 'علشان كلامك يبقى أقوى.|The film was absolutely fantastic.', 'علشان تقوّيها، استخدم الكلمة دي قبلها:|absolutely exhausted', 'very exhausted', 'absolutely exhausted'),
 ],
 'l10-s3': [
-D('much مع غير المعدود (much time)، many مع الجمع المعدود (many friends)، a lot of مع الاتنين.', 'نسأل ونقول الكمية: How much money? How many people? She has a lot of friends.', 'much وmany بيتستخدموا في النفي والسؤال. في الإثبات الأفضل a lot of.', 'I don\'t have many money. الصح: I don\'t have much money.'),
-D('some في المثبت، any في النفي والأسئلة (مع المعدود وغير المعدود).', 'There are some students. There aren\'t any oranges. Is there any water?', 'some وany بيتستخدموا مع الجمع المعدود ومع غير المعدود.', 'There aren\'t some dogs. الصح: There aren\'t any dogs.'),
-D('a few مع المعدود، a little مع غير المعدود، ومعناهم شوية كفاية.', 'a few potatoes، a little cheese.', 'few وlittle لوحدهم معناهم قليل جداً (سلبي).', 'a few sugar. الصح: a little sugar.'),
+D('مع اللي ما بيتعدّش:|much time|مع اللي بيتعدّ:|many friends|مع الاتنين:|a lot of time, a lot of friends', 'علشان تسأل عن الكمية.|How much money?|How many people?', 'في الجملة العادية الأحسن تقول:|She has a lot of friends.', 'I don\'t have many money.', 'I don\'t have much money.'),
+D('في الجملة العادية:|some|في النفي والسؤال:|any', 'علشان تقول «شوية» أو «أي».|There are some students.|Is there any water?', 'الاتنين بينفعوا مع اللي بيتعدّ واللي ما بيتعدّش.', 'There aren\'t some dogs.', 'There aren\'t any dogs.'),
+D('معناهم «شوية كفاية».|مع اللي بيتعدّ:|a few potatoes|مع اللي ما بيتعدّش:|a little cheese', 'علشان تقول عندك كمية صغيرة بس كويسة.|I have a few ideas.', 'لو شلت الحرف الأول، المعنى بيبقى «قليل ومش كفاية».|few friends|little time', 'a few sugar', 'a little sugar'),
 ],
 'l10-s4': [
-D('كلمات الحشو (fillers) زي well, you know, I mean, kind of, sort of, actually, anyway. بتديّ وقت للتفكير.', 'نتكلم بشكل طبيعي زي الناطقين: Well, I mean, it was kind of difficult.', 'استخدمها بحساب. كتر الحشو بيخلي الكلام ضعيف. وكل كلمة ليها وظيفة: anyway لتغيير الموضوع.', 'تكرار "like like like" في كل جملة. اختار حشو متنوع وقليل.'),
+D('كلمات بنقولها علشان ناخد وقت نفكر:|Well…|Let me think…|You know…|I mean…', 'علشان كلامك يبقى طبيعي وما تسكتش فجأة.|Well, let me think. It was kind of difficult.', 'استخدمها بحساب. كترها بيخلّي الكلام ضعيف.|ولما تحب تغيّر الموضوع:|Anyway, …', 'It was like, like, like difficult.', 'Well, it was kind of difficult.'),
 ],
 'l10-s5': [
-D('who للأشخاص، which للأشياء، where للأماكن، whose للملكية. that بتحل مكان who/which.', 'نوصف شخص أو حاجة بجملة: The man who lives next door is a doctor.', 'الـrelative pronoun بيحل محل الاسم المتكرر، فما بنكررش الضمير: The man who he lives … غلط.', 'The book who I read. الصح: The book which/that I read.'),
+D('كلمات معناها «اللي».|للأشخاص:|who|للحاجات:|which|للأماكن:|where|للأشخاص والحاجات:|that', 'علشان توصف حد أو حاجة في نفس الجملة.|The man who lives next door is a doctor.', 'ما تكررش الضمير بعدها.|The man who lives here', 'The book who I read was good.', 'The book which I read was good.'),
 ],
 'l10-s6': [
-D('could للقدرة في الماضي (I could swim) وللطلبات المؤدبة. للتخمين: must (متأكد إنه صح)، can\'t (متأكد إنه مستحيل)، might/may (احتمال).', 'نتخيل ونخمّن: He must be tired. She can\'t be at home. They might be late.', 'must للاستنتاج مش للإلزام هنا. وmight/may ملهمش s ولا to.', 'He must to be at home. الصح: He must be at home.'),
-D('must + الفعل الأصلي: متأكد إن ده صح. can\'t + الفعل: متأكد إنه مستحيل. might/may: احتمال.', 'نستنتج من الأدلة: She must be at work. The lights are on.', 'ما بنقولش mustn\'t للاستنتاج السلبي، بنقول can\'t.', 'He mustn\'t be at home (للاستنتاج). الصح: He can\'t be at home.'),
+D('أقدر دلوقتي:|I can swim.|كنت أقدر زمان:|I could swim when I was five.|طلب بأدب:|Could you help me?', 'علشان تتكلم عن قدرتك، أو تطلب حاجة.|I couldn\'t open the door yesterday.', 'الفعل بعدهم زي ما هو.|could swim', 'I could to swim.', 'I could swim.'),
+D('متأكد إن ده صح:|It must be Ali.|احتمال:|It might be Ali.|It may be Ali.|متأكد إنه مستحيل:|It can\'t be Ali.', 'علشان تستنتج من اللي شايفه.|The lights are on. She must be at home.', 'لما تستبعد حاجة، استخدم الشكل ده:|can\'t be', 'He mustn\'t be at home. The lights are off.', 'He can\'t be at home. The lights are off.'),
 ],
 'l10-s7': [
-D('either … or: واحد من اتنين. neither … nor: ولا واحد من الاتنين. both … and: الاتنين.', 'نعبّر عن اختيار أو نفي مزدوج: I can neither swim nor ski. You can have either tea or coffee.', 'neither … nor معناها نفي بالفعل، فما نضيفش not. والفعل بيتوافق مع الاسم الأقرب.', 'I don\'t neither … الصح: I neither …'),
+D('يا ده يا ده:|either tea or coffee|لا ده ولا ده:|neither tea nor coffee', 'علشان تختار بين اتنين أو ترفض الاتنين.|You can have either tea or coffee.|I like neither tea nor coffee.', 'التانية معناها نفي لوحدها، فما تزودش نفي تاني.', 'I don\'t like neither tea nor coffee.', 'I like neither tea nor coffee.'),
 ],
 };

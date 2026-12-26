@@ -7,7 +7,7 @@ import { VideoCard } from '../../components/VideoCard';
 import { LessonSide } from '../../components/LessonSide';
 import { Card, Button, Badge, SectionTitle, Empty } from '../../components/UI';
 import { GrammarExplain, GrammarFormula, InfoBox } from '../../components/GrammarExplain';
-import { PronunciationSlide, pronSlides, type PronSlide } from '../../components/PronunciationLab';
+import { PronunciationSlide, pronSlides, type PronSlide } from '../../components/PronunciationStep';
 import { LockedNote } from '../../components/Upsell';
 import { YouGlishDock } from '../../components/YouGlishDock';
 import { SESSION_VIDEOS } from '../../lib/videoSlots';
@@ -23,7 +23,7 @@ import { YOUGLISH_ACCENTS } from '../../lib/youglish';
 import { getBank } from '../../lib/questionBank';
 import { lessonOverview } from '../../lib/overview';
 import { priorFor } from '../../lib/review';
-import { labForLevel, labPartsForSession } from '../../lib/pronunciationLabs';
+import { PRON_LESSONS, pronQuestionId } from '../../lib/content/pronLessons';
 import type { Question } from '../../types';
 import { MoreTab } from './MoreTab';
 import { QuizReview, QuizSlide, type QuizView } from './Quiz';
@@ -109,13 +109,11 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   // one attempt only: when the student comes back, the saved answers and mistakes are shown
   const taken = (kind: QuizKind): QuizView | null => results[kind] || priorFor(data, user.id, quizQs[kind], (q) => [attemptId(kind, q), ...(kind === 'grammar' ? [practiceId('grammar', s.id, Number(String(q.id).split('-').pop()) || 1)] : [])]);
   const view: Record<QuizKind, QuizView | null> = { word: taken('word'), grammar: taken('grammar'), quiz: taken('quiz') };
-  const lab = labForLevel(data.levels.find((l) => l.id === s.levelId)?.title);
-  const siblings = data.sessions.filter((x) => x.levelId === s.levelId).sort((a, b) => a.order - b.order);
-  const labParts = lab ? labPartsForSession(siblings.findIndex((x) => x.id === s.id), siblings.length) : [];
-  const labSlides = pronSlides(lab, labParts);
+  const pron = PRON_LESSONS[s.id];
+  const labSlides = pronSlides(pron);
   const labQs = labSlides.flatMap((x) => (x.kind === 'question' ? [x.i] : []));
   const pronDone = done.has(`pron:${s.id}`);
-  const pronKey = (i: number) => `pron:${s.id}:${i}`;
+  const pronKey = (i: number) => pronQuestionId(s.id, i);
   const picked: Record<number, number> = Object.fromEntries(labQs.filter((i) => answers[pronKey(i)] !== undefined).map((i) => [i, Number(answers[pronKey(i)])]));
 
   const quizPart = (kind: QuizKind): Slide[] => (!quizQs[kind].length ? [] : view[kind] ? [{ t: 'result', kind }] : quizQs[kind].map((_, n) => ({ t: 'q', kind, n })));
@@ -135,7 +133,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
     { id: 'overview', label: tr('الشرح'), done: seen('overview') },
     { id: 'vocabulary', label: tr('الكلمات'), done: wordsOk },
     { id: 'grammar', label: tr('الجرامر'), done: wordsOk && grammarOk },
-    ...(labSlides.length ? [{ id: 'pronunciation', label: tr('النطق'), done: pronDone || (!labQs.length && seen('pronunciation')) }] : []),
+    ...(labSlides.length ? [{ id: 'pronunciation', label: tr('النطق'), done: pronDone || seen('pronunciation') /* finished before it had questions */ }] : []),
     { id: 'quiz', label: tr('الكويز'), done: !!view.quiz },
     { id: 'practice', label: tr('التحدث'), done: seen('practice') },
     { id: 'more', label: tr('تطوّر أكتر'), done: false },
@@ -163,7 +161,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
   useEffect(() => { document.getElementById('app-main')?.scrollTo(0, 0); }, [cur, at]);
   // opened steps stay ticked on the next visit
   useEffect(() => {
-    const finished = cur === 'overview' || ((cur === 'practice' || cur === 'pronunciation') && at === list.length - 1);
+    const finished = cur === 'overview' || (cur === 'practice' && at === list.length - 1);
     if (!finished || seen(cur)) return;
     void put('progress', { studentId: user.id, sessionId: s.id, sectionId: stepSeenId(s.id, cur), completedAt: today() });
   }, [cur, at]);
@@ -214,8 +212,8 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
     finally { setBusy(false); }
   }
   async function finishPron(all: Record<number, number>) {
-    if (pronDone || !lab || !labQs.every((x) => all[x] !== undefined)) return;
-    const right = labQs.filter((x) => all[x] === lab.practice[x].answer).length;
+    if (pronDone || !pron || !labQs.every((x) => all[x] !== undefined)) return;
+    const right = labQs.filter((x) => all[x] === pron.practice[x].answer).length;
     try {
       const srv = await gradeQuiz(s.id, 'pron', Object.fromEntries(labQs.map((x) => [pronKey(x), String(all[x])])));
       await put('progress', { studentId: user.id, sessionId: s.id, sectionId: `pron:${s.id}`, completedAt: today() });
@@ -335,7 +333,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
 
         {slide.t === 'q' && <QuizSlide q={quizQs[slide.kind][slide.n]} value={answers[quizQs[slide.kind][slide.n].id] || ''} onPick={(v) => setAnswers((a) => ({ ...a, [quizQs[(slide as any).kind as QuizKind][(slide as any).n].id]: v }))} />}
         {slide.t === 'result' && <QuizReview title={quizTitle(slide.kind)} qs={quizQs[slide.kind]} view={view[slide.kind]!} sessionId={s.id} />}
-        {slide.t === 'pron' && lab && <PronunciationSlide slide={slide.slide} lab={lab} parts={labParts} picked={picked} onPick={pickPron} onYouGlish={(w) => setYg({ word: w, accent: 'us' })} />}
+        {slide.t === 'pron' && pron && <PronunciationSlide slide={slide.slide} lesson={pron} sessionTitle={s.title} picked={picked} onPick={pickPron} onYouGlish={(w) => setYg({ word: w, accent: 'us' })} />}
 
         {tab === 'practice' && <div className="stack ltr-scope" dir="ltr">{slide.t === 'talk' && <Card className="activity-card">
           <SectionTitle title="Speaking Practice" action={<Badge tone="blue">{(slide as any).n + 1} / {talk.length}</Badge>} />

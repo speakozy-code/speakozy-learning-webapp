@@ -6,7 +6,7 @@ bro | يا أخويا / يا صاحبي | Thanks, bro! | B1
 guys | يا جماعة (للكل) | Hey guys, what's up? | A2
 gonna | going to | I'm gonna call you later. | A2
 wanna | want to | Do you wanna come? | A2
-gotta | have got to / لازم | I gotta go. | B1
+gotta | لازم | I gotta go. | B1
 kinda | نوعًا ما | It's kinda cold. | B1
 sorta | نوعًا ما | I sorta like it. | B1
 lemme | let me | Lemme see. | B1
@@ -215,7 +215,7 @@ catfish | حساب مزيف | He got catfished. | C1
 check it out | بص على ده | Check it out! | A2
 chicken | جبان | Don't be chicken! | B2
 chick flick | فيلم رومانسي | It's a chick flick. | C1
-chillax | اهدى (chill + relax) | Chillax, bro. | C1
+chillax | اهدى وروّق | Chillax, bro. | C1
 clueless | مش فاهم حاجة | I'm clueless about cars. | B2
 cocky | واثق زيادة | He's a bit cocky. | C1
 come again? | نعم؟ قول تاني | Come again? | B2
@@ -399,7 +399,7 @@ you bet | أكيد | "Coming?" "You bet!" | B2
 zone out | يسرح | I zoned out in class. | C1
 24/7 | ٢٤ ساعة / طول الوقت | The gym is open 24/7. | B1
 a couple of | كام واحد | Give me a couple of minutes. | A2
-ain't | مش (عامية: isn't/aren't) | It ain't easy. | B2
+ain't | مش (عامية جدًا) | It ain't easy. | B2
 all set | كله جاهز | We're all set. | B1
 all-you-can-eat | أوبن بوفيه | an all-you-can-eat buffet | B2
 any day now | قريب جدًا | The baby's due any day now. | B2
@@ -419,7 +419,7 @@ brew | قهوة / شاي | Fancy a brew? | C1
 burnt out | مستنزف | I'm burnt out. | B2
 butt-dial | اتصال بالغلط من الجيب | Sorry, I butt-dialled you. | C1
 by the way | على فكرة | By the way… | A2
-C-ya | سلام (see you) | C-ya! | B1
+C-ya | سلام، أشوفك بعدين | C-ya! | B1
 can't be bothered | مش قادر أعمل حاجة / كسلان | I can't be bothered to cook. | B2
 catch-up | قعدة نحكي الأخبار | Let's have a catch-up. | B2
 cheapskate | بخيل | Don't be a cheapskate. | C1
@@ -463,7 +463,7 @@ gym rat | مدمن جيم | He's a gym rat. | C1
 hands down | من غير منافس | Hands down the best. | C1
 hang tight | استنى شوية | Hang tight. | C1
 hard pass | لأ قطعًا | Hard pass. | C1
-heck | (تخفيف لكلمة hell) | What the heck? | B2
+heck | كلمة تعجب خفيفة، بدل كلمة أشد منها | What the heck? | B2
 hiccup | مشكلة صغيرة | a small hiccup | C1
 hit it off | اتفقوا بسرعة | We hit it off. | B2
 hold up | استنى | Hold up! | B2

@@ -29,7 +29,7 @@ const items: CollectionItem[] = [
   ["Fair enough.","ماشي / عندك حق","\"I'm busy today.\" \"Fair enough.\"","B1"],
   ["That's true, but…","صح، بس…","That's true, but we have no time.","B1"],
   ["Could you do me a favour?","ممكن تعملي خدمة؟","Could you do me a favour and call him?","B1"],
-  ["Would you mind…?","ممكن…؟ (مؤدب جدًا) + ing","Would you mind closing the window?","B1"],
+  ["Would you mind…?","ممكن…؟ بأدب شديد، والفعل اللي بعدها بياخد نهاية الاستمرار\nWould you mind waiting?","Would you mind closing the window?","B1"],
   ["Do you think you could…?","تفتكر تقدر…؟ (طلب مؤدب)","Do you think you could help me?","B2"],
   ["I was wondering if…","كنت بسأل لو… (طلب رسمي)","I was wondering if you're free tomorrow.","B2"],
   ["No worries.","ولا يهمك","\"Sorry!\" \"No worries.\"","A2"],

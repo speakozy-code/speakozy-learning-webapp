@@ -289,7 +289,7 @@ export const MORE: Record<string, MoreContent> = {
     ],
     links: [
       L('Shopping – English conversation', 'حوار في محل ملابس', 'English conversation shopping for clothes beginner'),
-      L('Can / Could – polite requests', 'الطلب بأدب بـ can و could', 'polite requests could can English lesson'),
+      L('Can / Could – polite requests', 'الطلب بأدب', 'polite requests could can English lesson'),
       L('Shops vocabulary', 'أسماء المحلات والمشتريات', 'shops and shopping vocabulary English'),
       CHANNEL, BBC,
     ],
@@ -346,7 +346,7 @@ export const MORE: Record<string, MoreContent> = {
     links: [
       L('At a restaurant – English conversation', 'حوار الطلب في مطعم', 'English conversation at a restaurant ordering food beginner'),
       L('Countable and uncountable nouns', 'شرح المعدود وغير المعدود', 'countable uncountable nouns English lesson'),
-      L('some / any – grammar', 'شرح some و any', 'some any English grammar lesson'),
+      L('some / any – grammar', 'شرح الكميات', 'some any English grammar lesson'),
       CHANNEL, BBC,
     ],
   },
@@ -401,7 +401,7 @@ export const MORE: Record<string, MoreContent> = {
     ],
     links: [
       L('Sports vocabulary in English', 'كلمات الرياضة والملاعب', 'sports vocabulary English beginners'),
-      L('must / mustn\'t – rules', 'شرح القواعد بـ must و mustn\'t', 'must mustn\'t rules English grammar lesson'),
+      L('must / mustn\'t – rules', 'شرح القواعد والممنوعات', 'must mustn\'t rules English grammar lesson'),
       L('Talking about sports – conversation', 'حوار عن الرياضة المفضلة', 'English conversation talking about sports favourite'),
       CHANNEL, BBC,
     ],

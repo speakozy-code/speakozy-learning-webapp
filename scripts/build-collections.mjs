@@ -1,5 +1,6 @@
 // Builds src/lib/collections/data/<id>.ts from the editable text files in scripts/collections/<id>.txt
 // Each line: term | Egyptian-Arabic meaning | English example | level | extra (optional). Lines starting with # are skipped.
+// In the meaning field " // " starts a new line, so Arabic and English never share one.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const SRC = new URL('./collections/', import.meta.url);
 const OUT = new URL('../src/lib/collections/data/', import.meta.url);
@@ -10,7 +11,8 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith('.txt'))) {
   const rows = readFileSync(new URL(file, SRC), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((line, n) => {
     const parts = line.split('|').map((p) => p.trim());
     if (parts.length < 4) throw new Error(`${file}:${n + 1} needs at least 4 fields: ${line}`);
-    const [term, ar, ex, lv, extra] = parts;
+    const [term, , ex, lv, extra] = parts;
+    const ar = parts[1].replace(/\s*\/\/\s*/g, '\n');
     const key = term.toLowerCase();
     if (seen.has(key)) throw new Error(`${file}: duplicate "${term}"`);
     seen.add(key);

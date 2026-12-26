@@ -5,6 +5,7 @@ import type { Question } from '../../types';
 import { go } from '../../App';
 import { openLessonAt } from '../../lib/lessonPlace';
 import { whyWrong } from '../../lib/reasons';
+import { BiText } from '../../components/GrammarExplain';
 import { correctText } from '../../lib/review';
 import { tr } from '../../lib/i18n';
 
@@ -32,7 +33,7 @@ export function QuizReview({ title, qs: all, view, sessionId, head, why }: { tit
     {wrong.map((q) => <Card key={q.id} className="ltr-scope">
       <div className="between"><strong dir="ltr" className="en" style={{ textAlign: 'left' }}>{qs.indexOf(q) + 1}. {q.prompt}</strong><Badge tone="red">{tr('✗ غلط')}</Badge></div>
       <div className="review-lines"><span className="is-wrong"><small>{tr('إجابتك')}</small><bdi>{view.answers[q.id] || '—'}</bdi></span><span className="is-right"><small>{tr('الصح')}</small><bdi>{correctText(q as any)}</bdi></span></div>
-      <div className="why-box">{(why ? why(q) : whyWrong(q as any, sessionId, data.dictionary)).split('\n').map((line, i) => <div key={i} dir="auto">{line}</div>)}</div>
+      <div className="why-box"><BiText text={why ? why(q) : whyWrong(q as any, sessionId, data.dictionary)} /></div>
     </Card>)}
   </div>;
 }

@@ -83,7 +83,7 @@ const items: CollectionItem[] = [
   ["sellotape","سلوتيب","stick it with sellotape","B1","Scotch tape"],
   ["Ill","عيان","I feel ill.","A2","sick"],
   ["I reckon","أعتقد (كاجوال)","I reckon he's right.","B2","I guess"],
-  ["quid","جنيه استرليني (عامية)","It's ten quid.","B2","bucks (دولار)"],
+  ["quid","جنيه استرليني (عامية)","It's ten quid.","B2","bucks"],
   ["loo","حمام (عامية)","Where's the loo?","B1","john / bathroom"],
   ["cheers","شكرًا (عامية)","Cheers, mate!","B1","thanks"],
   ["queue up","يقف في الطابور","We queued up for tickets.","B1","line up"]

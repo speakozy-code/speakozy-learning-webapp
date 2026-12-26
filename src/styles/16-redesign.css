@@ -394,3 +394,11 @@ html[data-theme="dark"] .write-checks li:not(.is-ok){color:#fbbf5b}
 .write-error{color:var(--danger);margin:0}
 .reader h1.en,.writer h1.en,.write-task.en,.write-text.en,.write-points.en{display:block;text-align:left}
 .write-note{display:block;margin-top:.6rem}
+.gx-ar{margin:.15rem 0;text-align:right}
+.gx-body .gx-line{margin:.25rem 0 .45rem;line-height:1.75}
+.gx-line.is-wrong{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.gx-line.is-right{color:var(--green-dark);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.why-box .gx-line,.collection-item__ar .gx-line{--c:var(--green);margin:.2rem 0 .35rem}
+.pron-group{margin:.2rem 0 1rem}
+.pron-group .lab-items{margin-top:.5rem}
+.collection-item__ex{text-align:left}
