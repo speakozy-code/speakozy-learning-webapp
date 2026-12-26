@@ -1,0 +1,84 @@
+-- Answer key of the new pronunciation step: every session has its own three questions (77 x 3 = 231 rows).
+-- Only rows of kind 'pron' are replaced. Students' points, answers and progress are not touched, and no function changes.
+delete from public.answer_key where kind = 'pron';
+insert into public.answer_key(session_id, kind, qh, ah)
+select split_part(l,'|',1), split_part(l,'|',2), left(e,8), substr(e,9,8)
+from unnest(string_to_array($k$
+l1-s1|pron|96199c68c4ca4238,1c1568f5cfcd2084,21bbe00dc81e728d
+l1-s2|pron|3c89f849c81e728d,544d8552c4ca4238,fb0f36dfc4ca4238
+l1-s3|pron|0c51bdbcc4ca4238,1c4a0d6ecfcd2084,19c9f020c81e728d
+l1-s4|pron|b8e54204c81e728d,6cf8c623c4ca4238,991b4449cfcd2084
+l1-s5|pron|1573638bc81e728d,bbaf62e1c4ca4238,3771b77ecfcd2084
+l1-s6|pron|545da9bdc81e728d,bb1c3a8fc4ca4238,6fd13c24cfcd2084
+l1-s7|pron|e3a13bdecfcd2084,2db6df63c81e728d,b139514dc4ca4238
+l2-s1|pron|d3cf0cdcc81e728d,5f598fb7c4ca4238,0ac5bdb5cfcd2084
+l2-s2|pron|ae9c9a7dc4ca4238,39bed61fcfcd2084,11d4bf35c81e728d
+l2-s3|pron|6ff46104c81e728d,4b3eae6cc4ca4238,d00ae3f0cfcd2084
+l2-s4|pron|c4aa793fc4ca4238,880c520ecfcd2084,c2c7d9e4c81e728d
+l2-s5|pron|bb3c7eaac4ca4238,eb71a21fcfcd2084,2aeb5651c81e728d
+l2-s6|pron|2215b519c4ca4238,29e2840ccfcd2084,cbc9fa37c81e728d
+l2-s7|pron|67f781a9cfcd2084,e3fe715cc81e728d,a51e8d19c4ca4238
+l3-s1|pron|5261672dc81e728d,5339262cc4ca4238,b4e601eacfcd2084
+l3-s2|pron|bc9a0ec4c4ca4238,129f7e10cfcd2084,2b2d4247c81e728d
+l3-s3|pron|bcdad45fcfcd2084,a418be37c81e728d,c28d5c65cfcd2084
+l3-s4|pron|05f3c7b9c4ca4238,bdb2a9f5cfcd2084,9f0e52b3c81e728d
+l3-s5|pron|85bbc062c4ca4238,dc77337acfcd2084,7aba1816c81e728d
+l3-s6|pron|a8fbec5ecfcd2084,fd43efd6c81e728d,2d711cabc4ca4238
+l3-s7|pron|db15ec7bcfcd2084,3a3ca9fbc81e728d,7bd4c2bac4ca4238
+l8-s1|pron|a3ba3907cfcd2084,7afc790bc81e728d,91d44edcc4ca4238
+l8-s2|pron|cb8d4c66c81e728d,b8031c39c4ca4238,ed42993fcfcd2084
+l8-s3|pron|4bd8164ec81e728d,74be6101c4ca4238,c14bfb03cfcd2084
+l8-s4|pron|a2eea4d2c4ca4238,c759765acfcd2084,2d863059c81e728d
+l8-s5|pron|541599a9c4ca4238,063ebc6fcfcd2084,497df2ebc81e728d
+l8-s6|pron|135d16e4c81e728d,408de975c4ca4238,e9e414d7cfcd2084
+l8-s7|pron|771fd339cfcd2084,1279a070c81e728d,2d118987c4ca4238
+l9-s1|pron|8b8943b6c4ca4238,dcd02a6dcfcd2084,3d693842c81e728d
+l9-s2|pron|7563f11ec4ca4238,59c7182dcfcd2084,5e6548a7c81e728d
+l9-s3|pron|d39b3a34c4ca4238,94a86f0dcfcd2084,58fabc8fc81e728d
+l9-s4|pron|479233b0c81e728d,cf67084cc4ca4238,6ac13d9bcfcd2084
+l9-s5|pron|cbe6deedcfcd2084,e7f50539c81e728d,893773c9c4ca4238
+l9-s6|pron|3ca9ce1ec4ca4238,ac2cd37ecfcd2084,1b8f3300c81e728d
+l9-s7|pron|f3454dc7c4ca4238,6b30adb4cfcd2084,9e584866c81e728d
+l10-s1|pron|6f99516cc4ca4238,fd630495cfcd2084,79f4c7fac81e728d
+l10-s2|pron|2b776ca1cfcd2084,88a21abbc81e728d,a9085f82c4ca4238
+l10-s3|pron|ce2cbedfc81e728d,1125fd9ec4ca4238,1dcaca98cfcd2084
+l10-s4|pron|1ae9d02cc4ca4238,73412d0ccfcd2084,ce3b5c8ec81e728d
+l10-s5|pron|cbc820b1cfcd2084,2cae3d23c81e728d,82b7a797c4ca4238
+l10-s6|pron|6d235673cfcd2084,2d76f4bbc81e728d,13ae6a6cc4ca4238
+l10-s7|pron|8e6f9159c4ca4238,6a41747bcfcd2084,dde9321fc81e728d
+l4-s1|pron|1303fbeacfcd2084,661e63bac81e728d,babadc17c4ca4238
+l4-s2|pron|dd708d08c81e728d,3b33324dc4ca4238,3dd33250cfcd2084
+l4-s3|pron|e087f257c4ca4238,5379cfa9cfcd2084,61aabd99c81e728d
+l4-s4|pron|4f77fe6fc81e728d,74a49010c4ca4238,77ffe8dacfcd2084
+l4-s5|pron|d4be8b52cfcd2084,ec868703c81e728d,b3f4cc49c4ca4238
+l4-s6|pron|149a060ac81e728d,a8bbd955c4ca4238,3beb49e6cfcd2084
+l4-s7|pron|1d6d8cc9c81e728d,4759628ec4ca4238,91e802a7cfcd2084
+l5-s1|pron|8a24d496cfcd2084,6d269b28c81e728d,8d665a52c4ca4238
+l5-s2|pron|664d7f8dc81e728d,0befd537c4ca4238,52bd46f0cfcd2084
+l5-s3|pron|4550d2afcfcd2084,aa1eeb51c81e728d,e4cb082dc4ca4238
+l5-s4|pron|7d9000e5c81e728d,770a945ac4ca4238,2f665555cfcd2084
+l5-s5|pron|69bd1834c81e728d,74d5c509c4ca4238,0322a5b0cfcd2084
+l5-s6|pron|cb431209cfcd2084,7cf82638c81e728d,843a535fc4ca4238
+l5-s7|pron|bedf984dc4ca4238,bdb91f45cfcd2084,28c5cd18c81e728d
+l6-s1|pron|9b0eff9ecfcd2084,2f740aa1c81e728d,1a9d320ec4ca4238
+l6-s2|pron|640e33edcfcd2084,157ff6abc81e728d,ab196d02c4ca4238
+l6-s3|pron|1b2cee97cfcd2084,038754eec81e728d,068949f3c4ca4238
+l6-s4|pron|ec17056fcfcd2084,273b8cb6c81e728d,49533768c4ca4238
+l6-s5|pron|5c580c60c4ca4238,dd3df3decfcd2084,e02c36d8c81e728d
+l6-s6|pron|78ffc9c6c4ca4238,01ff223ccfcd2084,f17c18c7c81e728d
+l6-s7|pron|f72dce3ec4ca4238,2864a83acfcd2084,62127f09c81e728d
+l7-s1|pron|6f565428cfcd2084,188f31efc81e728d,d23d423ac4ca4238
+l7-s2|pron|51b69baac81e728d,e6f3c0c9c4ca4238,6345d2a5cfcd2084
+l7-s3|pron|bb5814fdcfcd2084,8c011448c81e728d,e1f47f28c4ca4238
+l7-s4|pron|2de84330c81e728d,93db8c74c4ca4238,7e326e89cfcd2084
+l7-s5|pron|bb549d3bc4ca4238,2179cc9acfcd2084,828f31f4c81e728d
+l7-s6|pron|7731bc5bc4ca4238,d2d8f1f7cfcd2084,eb7828a5c81e728d
+l7-s7|pron|4cc0685fcfcd2084,980f0c89c81e728d,d8b1ef72c4ca4238
+l11-s1|pron|5f1108dbc4ca4238,51aa4bbccfcd2084,485ff423c81e728d
+l11-s2|pron|fed22d23c81e728d,2cbb4c95c4ca4238,692e1263cfcd2084
+l11-s3|pron|880dd00dcfcd2084,320e85c6cfcd2084,cc3e544ccfcd2084
+l11-s4|pron|656d9fb5c81e728d,8dbd4a20c4ca4238,c541d3d9cfcd2084
+l11-s5|pron|3cd0be9ec81e728d,bbe615ddc4ca4238,e3a1cb26cfcd2084
+l11-s6|pron|402e6129c4ca4238,be22a049cfcd2084,b904530fcfcd2084
+l11-s7|pron|e1ec4dedc81e728d,cc634fa9c4ca4238,05d20739cfcd2084
+$k$, E'\n')) as l, unnest(string_to_array(split_part(l,'|',3), ',')) as e where l <> '';

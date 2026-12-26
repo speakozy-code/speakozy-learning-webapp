@@ -14,7 +14,7 @@ const items: CollectionItem[] = [
   ["although","رغم إن","Although it rained, we went out.","B1"],
   ["even though","حتى لو / رغم إن (أقوى)","Even though I was tired, I finished.","B1"],
   ["though","بس (في آخر الجملة)","It's good, though.","B1"],
-  ["despite","رغم (+ اسم/ing)","Despite the traffic, we arrived on time.","B2"],
+  ["despite","رغم، وبعدها اسم مش جملة كاملة\ndespite the rain","Despite the traffic, we arrived on time.","B2"],
   ["in spite of","رغم","In spite of the rain, we played.","B2"],
   ["on the other hand","من ناحية تانية","It's fast. On the other hand, it's noisy.","B1"],
   ["on the one hand","من ناحية","On the one hand, it's cheap…","B2"],

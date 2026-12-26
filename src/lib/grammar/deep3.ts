@@ -1,112 +1,116 @@
 import { D } from './dtypes.ts';
+/** Inter 1–3, Upper 1–2. */
 export const DEEP3: Record<string, string[]> = {
 'l4-s1': [
-D("some- للإيجاب والعروض، any- للأسئلة والنفي، no- لمعنى النفي (من غير فعل منفي)، every- للكل (فعل مفرد). مع one/body للأشخاص، thing للأشياء، where للأماكن.", "نتكلم من غير ما نحدد: Someone has hacked my account. Is anyone online? Nobody replied. Everybody is here.", "no- معناها نفي فما نحطش بعدها فعل منفي. و-one و-body نفس المعنى. Everyone وeverything بياخدوا فعل مفرد.", "I didn't see nobody. الصح: I didn't see anybody (أو I saw nobody)."),
+D('كلمات عن حد أو حاجة من غير ما تحدد.|حد:|someone, anyone, no one, everyone|حاجة:|something, anything, nothing, everything|مكان:|somewhere, anywhere, nowhere, everywhere', 'علشان تتكلم من غير أسماء.|Someone has hacked my account.|Is anyone online?', 'الكلمات اللي معناها «كل» فعلها مفرد:|Everyone is here.|والكلمات اللي معناها «ولا» فيها نفي جاهز:|Nobody replied.', 'I didn\'t see nobody.', 'I didn\'t see anybody.'),
 ],
 'l4-s2': [
-D('because + جملة (because it was raining). because of / due to + اسم (because of the rain). as = because في بداية الجملة.', 'نشرح سبب حاجة: We cancelled the trip because of the weather.', 'بعد because جملة كاملة، بعد because of اسم أو -ing. due to أكتر رسمية.', 'because of it was late. الصح: because it was late.'),
-D('so + نتيجة (so we stayed). therefore / as a result / that\'s why في بداية جملة جديدة بعد فاصلة أو نقطة.', 'نقول النتيجة: It was cold, so I wore a jacket. The flight was late. As a result, we missed it.', 'السبب قبل النتيجة مع so. وفي that\'s why بتيجي النتيجة بعدها.', 'I was ill, because I stayed home. (السبب والنتيجة معكوسين). الصح: I was ill, so I stayed home.'),
+D('معناهم كلهم «بسبب» أو «لأن».|بعدها جملة كاملة:|because it was raining|as it was raining|بعدها اسم بس:|because of the rain|due to the rain', 'علشان تشرح السبب.|We cancelled the trip because of the weather.', 'بص على اللي جاي بعدها: جملة فيها فعل، ولا اسم؟', 'because of it was late', 'because it was late'),
+D('علشان تقول النتيجة في نفس الجملة:|It was cold, so I wore a jacket.|علشان تقولها في جملة جديدة:|Therefore, …|As a result, …|That\'s why …', 'علشان تربط السبب باللي حصل بعده.|The flight was late. As a result, we missed it.', 'السبب الأول، وبعده النتيجة.', 'I was ill, because I stayed home.', 'I was ill, so I stayed home.'),
 ],
 'l4-s3': [
-D("الجملة الموجبة بتاخد tag منفي، والمنفية بتاخد tag موجب. الـtag = المساعد + الضمير، ويتبع زمن الجملة (do/does/did/is/are/can...).", "نتأكد من معلومة أو نكمل المحادثة: You like coffee, don't you? He doesn't drive, does he? Let's go, shall we?", "الـtag بيستخدم الضمير مش الاسم (She likes it, doesn't she?). وLet's = shall we؟ وI am = aren't I؟", "She likes coffee, don't she? الصح: She likes coffee, doesn't she?"),
+D('سؤال صغير في آخر الجملة، معناه «مش كده؟».|جملة عادية، والسؤال منفي:|You like coffee, don\'t you?|جملة منفية، والسؤال عادي:|He doesn\'t drive, does he?', 'علشان تتأكد من معلومة أو تفتح كلام.|It\'s cold today, isn\'t it?', 'المساعد لازم يكون من نفس زمن الجملة، وبعده ضمير.|حالتين خاصتين:|Let\'s go, shall we?|I\'m late, aren\'t I?', 'She likes coffee, don\'t she?', 'She likes coffee, doesn\'t she?'),
 ],
 'l4-s4': [
-D('Passive: be + past participle. المفعول بيبقى الفاعل. بنذكر الفاعل بـ by لو مهم.', 'لما الفاعل مش مهم أو مجهول: The film was made in 2019. English is spoken here.', 'be بتتغير حسب الزمن: is made (حاضر)، was made (ماضي). وما بنضيفش by لو الفاعل واضح.', 'The car was stole. الصح: The car was stolen.'),
+D('لما نهتم باللي حصل، مش بمين عمله:|be + V3|دلوقتي أو دايمًا:|English is spoken here.|في الماضي:|The film was made in 2019.', 'لما الفاعل مش معروف أو مش مهم.|My phone was stolen.', 'علشان تقول مين عملها:|It was written by a young director.', 'The car was stole.', 'The car was stolen.'),
 ],
 'l4-s5': [
-D('will للتوقع والقرار اللحظي، be going to للخطة أو دليل عندنا، Present Continuous للترتيب المحدد، Present Simple للجداول.', 'ثلاث طرق نتكلم بيها عن المستقبل: I\'ll call you. I\'m going to study. I\'m meeting him at 5.', 'الفرق في النية: قرار الآن (will)، خطة (going to)، ميعاد متفق عليه (continuous).', 'I will meet him tomorrow at 5 (متفق عليه). الأحسن: I\'m meeting him tomorrow at 5.'),
+D('قرار دلوقتي أو توقع:|I\'ll call you.|خطة في دماغك:|I\'m going to study tonight.|ميعاد متفق عليه:|I\'m meeting him at five.', 'علشان تختار شكل المستقبل حسب نيتك.', 'اسأل نفسك: قررت دلوقتي، ولا مخطط، ولا متفق مع حد؟', 'I will meet him tomorrow. We agreed yesterday.', 'I\'m meeting him tomorrow. We agreed yesterday.'),
 ],
 'l4-s6': [
-D('should have / could have / must have + past participle. should have = كان المفروض (ما حصلش). could have = كان ممكن. must have = متأكد إنه حصل.', 'نندم أو نستنتج عن الماضي: I should have called you. She must have forgotten.', 'للماضي بنستخدم have + past participle مش الفعل الأصلي. وshouldn\'t have = ما كانش المفروض.', 'I should have went. الصح: I should have gone.'),
+D('كان المفروض وما حصلش:|should have + V3|كان ممكن وما حصلش:|could have + V3|أكيد حصل:|must have + V3', 'علشان تندم أو تستنتج حاجة عن الماضي.|I should have called you.|She must have forgotten.', 'كان المفروض ما يحصلش:|I shouldn\'t have said that.', 'I should have went.', 'I should have gone.'),
 ],
 'l4-s7': [
-D('unless = if not. even if = حتى لو. in case = احتياطاً لو حصل.', 'نتكلم عن شروط: I won\'t go unless you come. Take an umbrella in case it rains.', 'بعد unless بنستخدم present مش negative: unless you study (مش unless you don\'t study).', 'Unless you don\'t study, you fail. الصح: Unless you study, you will fail.'),
+D('إلا لو:|unless|حتى لو:|even if|احتياطي، لاحسن:|in case', 'علشان تحط شروط لكلامك.|I won\'t go unless you come.|Take an umbrella in case it rains.', 'الأولى فيها نفي جاهز، فالفعل بعدها من غير نفي.|unless you study', 'Unless you don\'t study, you will fail.', 'Unless you study, you will fail.'),
 ],
 'l5-s1': [
-D('Past Simple للحدث الأساسي، Past Continuous لخلفية الحدث (كان بيحصل)، Past Perfect للحدث الأقدم.', 'نحكي قصة مرتبة: When I arrived, they were eating. They had already cooked.', 'ثلاث أزمنة بتشتغل مع بعض: الأقدم → perfect، الخلفية → continuous، الحدث → simple.', 'When I was arriving, he left. الصح: When I arrived, he had left.'),
+D('الحدث الأساسي:|I arrived.|خلفية كانت شغالة:|They were eating.|حاجة حصلت قبلهم:|They had cooked.', 'علشان تحكي قصة مرتبة.|When I arrived, they were eating. They had already cooked.', 'رتّب الأحداث في دماغك الأول: إيه الأقدم؟', 'When I arrived, he has left.', 'When I arrived, he had left.'),
 ],
 'l5-s2': [
-D('Present Perfect Continuous (have been + -ing) للفعل اللي لسه شغال أو نتيجته ظاهرة، وبيركز على المدة. Present Perfect Simple بيركز على النتيجة والعدد.', 'نقول إحنا بنعمل إيه من مدة: I have been learning English for a year. I have read three books.', 'for + مدة، since + نقطة. وأفعال الحالة (know, like) ما بتتحطش في continuous.', 'I have been knowing him. الصح: I have known him.'),
+D('التركيز على المدة، والحاجة لسه شغالة:|have been + verb-ing|التركيز على النتيجة أو العدد:|have + V3', 'علشان تقول بقالك قد إيه بتعمل حاجة.|I have been learning English for a year.|وعلشان تقول خلصت كام حاجة:|I have read three books.', 'أفعال المعرفة والشعور بتاخد الشكل التاني بس.|I have known him for years.', 'I have been knowing him for years.', 'I have known him for years.'),
 ],
 'l5-s3': [
-D('stop + -ing = بطّل. stop + to = وقف عشان. remember + -ing = فاكر إني عملت. remember + to = افتكر أعمل. try + -ing = جرّب. try + to = حاول.', 'نفرّق بين المعاني: I stopped smoking. I stopped to buy coffee.', 'الفعل اللي بعد الفعل بيغيّر المعنى كلياً. اختار حسب هل الفعل حصل فعلاً ولا لسه.', 'I remember to lock it (يعني فاكر أقفله). الأحسن: I remember locking it (لو حصل).'),
+D('نفس الفعل، ومعنيين مختلفين.|بطّل عادة:|stop smoking|وقف علشان يعمل حاجة:|stop to smoke|فاكر إنه عملها:|remember locking the door|افتكر يعملها:|remember to lock the door|جرّب حاجة:|try eating less|حاول بصعوبة:|try to sleep', 'علشان المعنى يوصل صح.|I stopped smoking last year.|I stopped to buy coffee.', 'اسأل نفسك: الفعل التاني حصل قبل ولا هيحصل بعد؟', 'Remember locking the door when you leave.', 'Remember to lock the door when you leave.'),
 ],
 'l5-s4': [
-D('be allowed to = مسموح. had better + الفعل الأصلي = الأحسن. be supposed to = المفروض (توقعات).', 'نقول القواعد ونديّ نصيحة قوية: You had better leave now. We aren\'t allowed to park here.', 'had better ما فيهاش to، ومعناها تحذير: لو ما عملتش حاجة سيئة هتحصل.', 'You had better to go. الصح: You had better go.'),
+D('مسموح:|be allowed to + verb|الأحسن، وإلا هتحصل مشكلة:|had better + verb|المفروض:|be supposed to + verb', 'علشان تتكلم عن القواعد والواجبات.|We aren\'t allowed to park here.|You had better leave now.', 'التانية بس من غير الكلمة دي:|to', 'You had better to go.', 'You had better go.'),
 ],
 'l5-s5': [
-D('to / in order to / so that + هدف. to + الفعل الأصلي. so that + جملة. for + اسم أو -ing.', 'نقول ليه بنعمل حاجة: I use apps to practise English. I study so that I can pass.', 'for + -ing للوظيفة العامة (a tool for cutting). to للهدف الشخصي (I went to buy bread).', 'I went there for to see him. الصح: I went there to see him.'),
+D('معناهم «علشان».|بعدها فعل:|to pass|in order to pass|بعدها جملة كاملة:|so that I can pass', 'علشان تقول هدفك من حاجة.|I use apps to practise English.|I study so that I can pass.', 'علشان تقول الأداة بتستخدم في إيه:|a knife for cutting bread', 'I went there for to see him.', 'I went there to see him.'),
 ],
 'l5-s6': [
-D('Passive بكل الأزمنة (8 صيغ): are caused، was taken، is/was being + pp (مستمر)، has/had been + pp (perfect)، will be + pp (مستقبل)، must be + pp (modals).', 'نكتب تقارير الحوادث والأخبار: The driver was taken to hospital. The building has been evacuated.', 'اتعلم مين الفاعل مش مهم، والـbe هي اللي بتتغير حسب الزمن وبعدها V3 دايمًا.', 'The car hit by a truck. الصح: The car was hit by a truck.'),
+D('الفعل المساعد بيتغيّر حسب الزمن، وبعده التصريف التالت دايمًا:|is taken|was taken|is being taken|was being taken|has been taken|had been taken|will be taken|must be taken', 'علشان تكتب خبر أو تقرير حادثة.|The driver was taken to hospital.|The building has been evacuated.', 'لما الحاجة هي اللي حصل فيها الفعل، لازم المساعد يبقى موجود.', 'The car hit by a truck.', 'The car was hit by a truck.'),
 ],
 'l5-s7': [
-D('The + مقارنة، the + مقارنة: كل ما … كل ما. The scarier the story, the more famous it becomes.', 'نعبّر عن سبب ونتيجة: The darker the night is, the scarier the story feels.', 'بنكرر the في الجملتين. وماتقولش The more scary… الصح The scarier…', 'The more scary, more famous. الصح: The scarier, the more famous.'),
-D('much / far / way + مقارنة = بفرق كبير. a bit / a little / slightly + مقارنة = بفرق صغير.', 'نحدد حجم الفرق: This story is way scarier. That is slightly shorter.', 'ما نستخدمش very مع المقارنة، استخدم much أو far أو way.', 'very scarier. الصح: far scarier.'),
+D('معناها «كل ما … كل ما …»:|The + comparative …, the + comparative …', 'علشان تربط حاجتين بيزيدوا مع بعض.|The darker the night is, the scarier the story feels.', 'أداة التعريف بتتكرر في الجزئين.|The scarier, the better.', 'The more scary, the better.', 'The scarier, the better.'),
+D('فرق كبير:|much scarier|far scarier|way scarier|فرق صغير:|a bit longer|a little longer|slightly longer', 'علشان تقول الفرق قد إيه.|This story is way scarier than that one.', 'كلمة «جدًا» العادية ما بتنفعش مع المقارنة.', 'very scarier', 'far scarier'),
+],
+'l5-s8': [
+D('المشهد اللي كان شغال في الخلفية:|I was walking in the garden.|الأحداث ورا بعض:|I found a box and opened it.|حاجة حصلت قبل كل ده:|Someone had buried it.', 'علشان تحكي قصة تشد.|I was walking in the garden when I found a box.', 'ارسم المشهد الأول، وبعدين ابدأ الأحداث.', 'I was finding a box.', 'I found a box.'),
 ],
 'l6-s1': [
-D('الكلام المنقول بيرجع خطوة للخلف: am/is → was، will → would، can → could، present → past، have → had. والظروف: now → then، tomorrow → the next day، here → there.', 'ننقل كلام حد: "I am tired," he said → He said he was tired.', 'say بدون مفعول، tell + شخص: He told me. في الأسئلة بنرتّب كأنها جملة خبرية: He asked where I lived.', 'He said me that … / He asked where did I live. الصح: He told me … / He asked where I lived.'),
+D('لما تنقل كلام حد، الزمن بيرجع خطوة لورا:|am → was|will → would|can → could|have → had|وكلمات الوقت بتتغيّر:|tomorrow → the next day|here → there', 'علشان تحكي اللي اتقال.|"I am tired," he said.|He said he was tired.', 'لو هتقول الشخص اللي سمع:|He told me …|ولو هتنقل سؤال، رتّبه زي جملة عادية:|He asked where I lived.', 'He said me that he was tired.', 'He told me that he was tired.'),
 ],
 'l6-s2': [
-D('Future Continuous: will be + -ing (هيكون بيعمل في وقت معين). Future Perfect: will have + pp (هيكون خلّص قبل وقت معين).', 'نتكلم عن المستقبل البعيد: This time next year I will be working abroad. By 2030 I will have finished my degree.', 'by + وقت لـFuture Perfect. this time next week لـFuture Continuous.', 'By next year I will be finish. الصح: By next year I will have finished.'),
+D('هكون في نص الحاجة وقتها:|will be + verb-ing|هكون خلصتها قبل وقت معين:|will have + V3', 'علشان تتخيل نفسك في المستقبل.|This time next year I will be working abroad.|By 2030 I will have finished my degree.', 'كلمات بتساعدك تختار.|مع الأولى:|this time next week|مع التانية:|by Friday, by 2030', 'By next year I will be finish.', 'By next year I will have finished.'),
 ],
 'l6-s3': [
-D('So + مساعد + فاعل لو الجملة موجبة (So do I). Neither + مساعد + فاعل لو الجملة سالبة (Neither do I). والمساعد بيكرر زمن الجملة الأولى.', 'نوافق على كلام حد: I love pizza. So do I. / I don\'t watch TV. Neither do I.', 'Neither سلبية فمنزودش not. وقصيرها Me too / Me neither.', 'So I do. الصح: So do I.'),
+D('معناها «وأنا كمان».|لو الجملة عادية:|So do I.|لو الجملة منفية:|Neither do I.', 'علشان توافق على كلام حد.|I love pizza. So do I.|I can\'t swim. Neither can I.', 'المساعد بييجي قبل الشخص، ومن نفس زمن الجملة الأولى.|She went home. So did I.', 'So I do.', 'So do I.'),
 ],
 'l6-s4': [
-D('Defining: معلومة ضرورية لتحديد الاسم (من غير فاصلة، ممكن that). Non-defining: معلومة إضافية بين فاصلتين (who/which بس، من غير that).', 'نضيف معلومة: The man who called is here. My brother, who lives in Dubai, is an engineer.', 'لو شلنا الجملة الإضافية والمعنى لسه واضح → non-defining. وما بنقولش that بعد فاصلة.', 'My father, that is 60, works. الصح: My father, who is 60, works.'),
-D('might / could + have + V3 = مش متأكد (50%). must have + V3 = شبه متأكد إنها حصلت. can\'t have + V3 = متأكد إنها ماحصلتش.', 'نخمّن عن الماضي: He might have fallen asleep. He must have seen it! She can\'t have sent that.', 'دايمًا have + V3 بعد الـmodal. وmust have مش معناها لازم، معناها غالبًا حصل.', 'He must has seen it. الصح: He must have seen it.'),
+D('معلومة ضرورية، من غير فاصلة:|The man who called is here.|معلومة زيادة، بين فاصلتين:|My brother, who lives in Dubai, is an engineer.', 'علشان تضيف معلومة عن حد أو حاجة.', 'جرّب تشيل المعلومة: لو الجملة لسه مفهومة، حط فاصلتين.|والكلمة دي ما بتيجيش بعد فاصلة:|that', 'My father, that is 60, works.', 'My father, who is 60, works.'),
+D('احتمال عن الماضي:|might have + V3|could have + V3|أكيد حصل:|must have + V3|مستحيل حصل:|can\'t have + V3', 'علشان تخمّن اللي حصل.|He might have fallen asleep.|She can\'t have sent that.', 'الكلمة التانية ما بتتغيّرش مع الشخص التالت.|he must have', 'He must has seen it.', 'He must have seen it.'),
 ],
 'l6-s5': [
-D('due to / owing to + اسم (سبب)، As a result / Consequently, + جملة جديدة (نتيجة)، despite + اسم أو V-ing (تناقض)، whereas + جملة (فرق بين حاجتين).', 'نصف الكوارث وأسبابها ونتايجها: The flight was cancelled due to the storm. It rained. As a result, the road closed.', 'despite من غير of. وdue to بعدها اسم مش جملة كاملة.', 'Despite of the rain. الصح: Despite the rain.'),
+D('بسبب، وبعدها اسم:|due to the storm|owing to the storm|وبالتالي، في جملة جديدة:|As a result, …|Consequently, …|بالرغم من، وبعدها اسم:|despite the rain|في حين إن، وبعدها جملة:|whereas the city was safe', 'علشان تشرح أسباب الكوارث ونتايجها.|It rained for days. As a result, the road closed.', 'كلمة «بالرغم من» دي من غير حرف جر بعدها.|despite the rain', 'Despite of the rain, we went out.', 'Despite the rain, we went out.'),
 ],
 'l6-s6': [
-D('Passive بكل الأزمنة (8 صيغ): is stolen، was stolen، is being + pp، was being + pp، has/had been + pp، will be + pp، must be + pp.', 'نكتب تقرير الشرطة: The suspect has been arrested. The case will be closed.', 'be بتتغير حسب الزمن وبعدها V3 دايمًا. by لو عايز تذكر الفاعل.', 'The suspect arrested. الصح: The suspect was arrested.'),
-D('have/get + مفعول + past participle. معناها حد تاني عمل الحاجة بدالنا.', 'نتكلم عن خدمات: I had my car repaired. She is getting her hair cut.', 'ما بنقولش I repaired my car لو الميكانيكي هو اللي صلحها. والفعل بيجي past participle.', 'I had repaired my car. الصح: I had my car repaired.'),
+D('المساعد بيتغيّر حسب الزمن، وبعده التصريف التالت:|is stolen|was stolen|is being questioned|has been arrested|will be closed|must be punished', 'علشان تكتب خبر عن جريمة.|The suspect has been arrested.', 'علشان تقول مين عملها:|He was arrested by the police.', 'The suspect arrested yesterday.', 'The suspect was arrested yesterday.'),
+D('حد تاني عمل لك الحاجة:|have + thing + V3|get + thing + V3', 'علشان تتكلم عن خدمات: تصليح وحلاقة وكده.|I had my car repaired.|She is getting her hair cut.', 'الترتيب بيفرق في المعنى.|أنا اللي صلّحتها بنفسي:|I repaired my car.|حد صلّحها لي:|I had my car repaired.', 'I had repaired my car at the garage.', 'I had my car repaired at the garage.'),
 ],
 'l6-s7': [
-D('used to + فعل = كان زمان. be used to + -ing = متعوّد. get used to + -ing = بتعوّد.', 'نفرّق بين عادة قديمة وتعوّد: I used to live abroad. I am used to getting up early.', 'بعد be used to وget used to بنحط -ing أو اسم مش الفعل الأصلي.', 'I am used to get up early. الصح: I am used to getting up early.'),
+D('كنت زمان وبطّلت:|used to + verb|متعوّد عليها:|be used to + verb-ing|بتعوّد عليها:|get used to + verb-ing', 'علشان تفرّق بين عادة قديمة وحاجة اتعودت عليها.|I used to live abroad.|I am used to getting up early.', 'بعد التعوّد، الفعل بياخد النهاية دي أو بييجي اسم.|used to the noise', 'I am used to get up early.', 'I am used to getting up early.'),
 ],
 'l7-s1': [
-D('If + past simple, would + الفعل الأصلي. لمواقف خيالية أو غير مرجحة في الحاضر والمستقبل.', 'نتخيل: If I were a manager, I would change the rules.', 'مع I/he/she بنستخدم were رسمياً: If I were you. ما بنحطش would بعد if.', 'If I would have money, I would travel. الصح: If I had money, I would travel.'),
+D('موقف خيالي دلوقتي أو في المستقبل:|If + past, would + verb', 'علشان تتخيل.|If I were a manager, I would change the rules.', 'مع فعل الكينونة، استخدم الشكل ده مع كل الأشخاص:|If I were you, …', 'If I would have money, I would travel.', 'If I had money, I would travel.'),
 ],
 'l7-s2': [
-D('If + past perfect, would have + pp. لمواقف خيالية في الماضي (ما حصلتش).', 'نتخيل لو كان الماضي مختلف: If I had studied, I would have passed.', 'الجملتين عن حاجة ما حصلتش. ما بنحطش would have بعد if.', 'If I would have known … الصح: If I had known, I would have come.'),
+D('موقف خيالي في الماضي، يعني ما حصلش:|If + had + V3, would have + V3', 'علشان تتخيل لو الماضي كان مختلف.|If I had studied, I would have passed.', 'كلمة النتيجة ما بتيجيش بعد كلمة الشرط.|If I had known', 'If I would have known, I would have come.', 'If I had known, I would have come.'),
 ],
 'l7-s3': [
-D('do / does / did قبل الفعل الأصلي بتديّ تأكيد: I do like it! She did call me.', 'نأكد أو نصحح كلام: I do love this brand!', 'ممكن نركز على do بالنبرة. ما بنضيفش s أو ed على الفعل بعدها.', 'She does likes it. الصح: She does like it.'),
+D('علشان تأكد كلامك، حط المساعد قبل الفعل:|I do like it!|She does work hard.|He did call me.', 'لما حد يشك في كلامك، أو عايز تقنعه.|I do love this brand!', 'الفعل بعدها بيرجع لأصله.|She does like it.', 'She does likes it.', 'She does like it.'),
 ],
 'l7-s4': [
-D('wish + past simple = أتمنى (حاضر غير حقيقي). wish + past perfect = أتمنى لو (ندم على الماضي). wish + would = شكوى. If only = بنفس المعنى بأقوى.', 'نعبّر عن الأمنيات والندم: I wish I had more money. If only I had studied.', 'بعد wish بنرجع خطوة: حاضر → past، ماضي → past perfect. وWere مع كل الفاعلين.', 'I wish I have money. الصح: I wish I had money.'),
+D('أمنية عن دلوقتي:|I wish + past|ندم على الماضي:|I wish + had + V3|شكوى من حد:|I wish + would + verb|نفس المعنى بس أقوى:|If only …', 'علشان تعبّر عن أمنية أو ندم.|I wish I had more money.|If only I had studied.', 'الزمن بيرجع خطوة لورا دايمًا بعد الأمنية.', 'I wish I have money.', 'I wish I had money.'),
 ],
 'l7-s5': [
-D('It is said/believed/thought that + جملة. أو: فاعل + is said/believed to + فعل. للكلام العام عن اللي الناس بتقوله.', 'نتكلم عن التاريخ والأخبار: The pyramids are believed to be 4,500 years old.', 'للماضي بنستخدم to have + pp: He is said to have been a king.', 'It says that he is rich. الصح: It is said that he is rich.'),
+D('معناها «بيتقال إن» أو «الناس فاكرة إن»:|It is said that …|It is believed that …|It was thought that …', 'علشان تتكلم عن التاريخ والأخبار من غير ما تقول مين قال.|It is believed that the city was rich.', 'ممكن تبدأ بالحاجة نفسها:|The city is believed to be old.', 'It says that he is rich.', 'It is said that he is rich.'),
 ],
 'l7-s6': [
-D('Past modals للتخمين: must have + pp (متأكد)، might/may/could have + pp (احتمال)، can\'t/couldn\'t have + pp (مستحيل).', 'نخمّن عن مشاعر وأحداث الماضي: She must have been worried.', 'ما نقولش mustn\'t have، بنقول can\'t have. ولازم have + pp.', 'He might has called. الصح: He might have called.'),
+D('أكيد حصل:|must have + V3|احتمال:|might have + V3|may have + V3|مستحيل حصل:|can\'t have + V3', 'علشان تفهم اللي حصل لحد من تصرفاته.|She must have been worried.', 'لما تستبعد حاجة، استخدم الشكل ده:|can\'t have been', 'He might has called.', 'He might have called.'),
 ],
 'l7-s7': [
-D('Present Perfect لعادات لسه مستمرة أو نتيجتها حاضرة. Past Simple لعادات انتهت في وقت محدد.', 'نتكلم عن عادات: I have bitten my nails since I was a child. I quit smoking last year.', 'since/for → Present Perfect. last year/ago → Past Simple.', 'I have quit smoking last year. الصح: I quit smoking last year.'),
+D('عادة لسه مستمرة أو أثرها موجود:|have / has + V3|عادة خلصت في وقت محدد:|past verb', 'علشان تحكي عن عاداتك.|I have bitten my nails since I was a child.|I quit smoking last year.', 'كلمات بتساعدك تختار.|مع الأولى:|since, for|مع التانية:|last year, two weeks ago', 'I have quit smoking last year.', 'I quit smoking last year.'),
 ],
 'l11-s1': [
-D("الجملة المشقوقة بتقسم الجملة العادية لجزئين عشان نركّز على جزء: What-cleft تبدأ بـ What وبعدها is/was، وIt-cleft تبدأ بـ It is/was وبعدها الكلمة المبرزة + who/that.", "نبرز اللي يهمنا في الكلام: What matters most is your health. It was last summer that I felt really happy.", "who للأشخاص وthat للأشياء والأماكن والأوقات. في السؤال الفعل الأول: Was it your idea that…?", "What I need it is a holiday. الصح: What I need is a holiday."),
+D('بنقسم الجملة علشان نركّز على حتة منها.|اللي أنا محتاجه هو:|What I need is a holiday.|الشخص ده هو اللي:|It was my mother who helped me.', 'لما تبقى عايز اللي قدامك ياخد باله من حاجة معينة.|What matters most is your health.', 'للأشخاص:|It was Ali who …|للحاجات والأوقات:|It was last summer that …', 'What I need it is a holiday.', 'What I need is a holiday.'),
 ],
 'l11-s2': [
-D("would rather + فعل أصلي = أفضّل. + شخص + Past Simple = أفضّل إن حد تاني يعمل. + have + V3 = كنت أفضّل في الماضي. It's time + to + فعل = وقته. It's time + فاعل + Past Simple = كان المفروض من بدري.", "نقول تفضيلاتنا ونحفّز بعض: I'd rather study tonight than watch TV. It's time you stopped wasting time.", "بعد would rather ما نحطش to. و Past Simple هنا مش معناه ماضي، معناه تفضيل دلوقتي أو في المستقبل.", "I'd rather to stay home. الصح: I'd rather stay home."),
+D('أنا أفضّل أعمل:|would rather + verb|أفضّل إن حد تاني يعمل:|would rather + person + past|آن الأوان إننا نعمل:|It\'s time + person + past', 'علشان تقول تفضيلك أو تحمّس حد.|I\'d rather study tonight.|It\'s time you stopped wasting time.', 'الماضي هنا شكل بس، والمعنى دلوقتي.|I\'d rather you came tomorrow.', 'I\'d rather to stay home.', 'I\'d rather stay home.'),
 ],
 'l11-s3': [
-D("الـparticiple clause بتختصر جملة فرعية: بدل (While I was walking…) نقول Walking…. لازم الفاعل يبقى نفسه في الجزئين.", "بنحكي بشكل أقصر: Having visited Japan, she knew the customs.", "verb+ing = نشط ومع بعض، past participle = مبني للمجهول، having + V3 = خلص قبل. النفي: not قبل الـparticiple.", "Walked into the room, she smiled. الصح: Walking into the room, she smiled."),
+D('طريقة تختصر بيها جملة طويلة.|الشخص هو اللي بيعمل:|Walking into the room, she smiled.|الحاجة حصلت له:|Shocked by the news, he sat down.|خلّص حاجة قبلها:|Having visited Japan, she knew the customs.', 'علشان كتابتك تبقى أقصر وأقوى.', 'لازم الشخص يبقى هو هو في الجزئين.|والنفي في الأول:|Not knowing the rules, I waited.', 'Walked into the room, she smiled.', 'Walking into the room, she smiled.'),
 ],
 'l11-s4': [
-D("whatever/whoever/whenever/wherever = \"أي… مهما كان\". however + صفة أو ظرف = مهما كانت الدرجة. no matter + كلمة استفهام = نفس المعنى.", "نقول إن الشيء مش بيغيّر النتيجة: Whatever you say, I laugh. No matter where we are, he tells a joke.", "بعد however لازم صفة أو ظرف قبل الفاعل. no matter ما بتتبعش بـ -ever (No matter whatever غلط).", "However you are tired, come. الصح: However tired you are, come."),
+D('أي حاجة مهما كانت:|whatever|أي حد مهما كان:|whoever|كل ما، أو أي وقت:|whenever|أي مكان:|wherever|مهما كانت الدرجة:|however + adjective|وكلهم ليهم بديل:|no matter what, no matter who', 'علشان تقول إن النتيجة مش هتتغيّر.|Whatever you say, I laugh.|No matter where we are, he tells a joke.', 'مع الدرجة، الصفة لازم تيجي على طول بعدها.|however tired you are', 'However you are tired, come.', 'However tired you are, come.'),
 ],
 'l11-s5': [
-D("الـmixed conditional بيربط شرط من زمن بنتيجة من زمن تاني: شرط ماضي (had + V3) ونتيجة حاضرة (would + فعل)، أو شرط حاضر (past simple) ونتيجة ماضية (would have + V3).", "نشكر شخص غيّر حياتنا: If it weren't for my mentor, I wouldn't be here.", "مع be في الشرط الحاضر نقول were لكل الضمائر. could / might بدل would لو النتيجة مش مؤكدة.", "If it wasn't for him. الأفضل: If it weren't for him."),
+D('شرط في زمن ونتيجته في زمن تاني.|شرط في الماضي ونتيجة دلوقتي:|If + had + V3, would + verb|شرط دلوقتي ونتيجة في الماضي:|If + past, would have + V3', 'علشان تقول إن حاجة قديمة لسه أثرها موجود.|If she had not helped me, I would not be here today.', 'مع فعل الكينونة، استخدم الشكل ده مع كل الأشخاص:|If I were braver, …', 'If she had not helped me, I would not have be here now.', 'If she had not helped me, I would not be here now.'),
 ],
 'l11-s6': [
-D("لما نبدأ الجملة بتعبير نفي بنعكس ترتيب المساعد والفاعل زي السؤال. Hardly / No sooner بيجي بعدهم had + فاعل + V3 ثم when / than.", "نتكلم بأسلوب قوي ورسمي ونجادل في النقاش: Not only is it illegal, but it is also dangerous.", "لو مفيش مساعد في الجملة الأصلية نضيف do/does/did (Rarely do doctors prescribe). وبعد Hardly نقول when، وبعد No sooner نقول than.", "Never I have seen this. الصح: Never have I seen this."),
+D('لما تبدأ بكلمة نفي، المساعد بيسبق الشخص زي السؤال:|Never have I seen this.|Rarely do we agree.|Not only is it illegal, but it is also dangerous.', 'علشان كلامك يبقى قوي ورسمي.', 'لو الجملة مفيهاش مساعد، زوّد واحد:|Rarely do doctors prescribe it.|والاتنين دول ليهم تكملة ثابتة:|Hardly had I sat down when …|No sooner had I sat down than …', 'Never I have seen this.', 'Never have I seen this.'),
 ],
 'l11-s7': [
-D("Future in the past = مستقبل من وجهة نظر الماضي: was going to (خطة)، would (توقع)، was about to (على وشك)، was -ing (ترتيب)، was to (مصير).", "نحكي خطط وتوقعات كانت في الماضي: I was going to buy a tailored suit, but it was too expensive.", "was going to بتدل غالبًا إن الخطة ماحصلتش. was about to بتدل إن حاجة قاطعت اللحظة.", "I knew the sale will end soon. الصح: I knew the sale would end soon."),
+D('مستقبل بس بنبصله من الماضي.|كنت ناوي:|was going to + verb|كنت متوقع:|would + verb|كنت على وشك:|was about to + verb', 'علشان تحكي خطط كانت عندك زمان.|I was going to buy a suit, but it was too expensive.', 'الأولى غالبًا معناها إن الخطة ما حصلتش.', 'I knew the sale will end soon.', 'I knew the sale would end soon.'),
 ],
 };

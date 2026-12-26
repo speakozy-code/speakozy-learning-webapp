@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
+import { BiText } from '../../components/GrammarExplain';
 import { Volume2, Lock, ChevronLeft, Plus, Check } from 'lucide-react';
 import { Card, Button, Badge, Empty } from '../../components/UI';
 import { askSubscribe } from '../../components/Upsell';
 import { COLLECTIONS, FREE_COLLECTION_ITEMS, loadCollection, type CollectionItem } from '../../lib/collections';
-import { tr } from '../../lib/i18n';
+import { tr, uiDir } from '../../lib/i18n';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -80,9 +81,9 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
                 <strong className="en collection-item__term" dir="ltr">{term}</strong>
                 {lv && <Badge tone="blue">{lv}</Badge>}
               </div>
-              {extra && <div className="collection-item__extra" dir="ltr">{info.extraLabel ? <span className="muted" dir="rtl">{tr(info.extraLabel)}: </span> : null}<span className="en">{extra}</span></div>}
+              {extra && <div className="collection-item__extra" dir="ltr">{info.extraLabel ? <span className="muted" dir={uiDir()} style={{ marginInline: '.35rem' }}>{tr(info.extraLabel)}:</span> : null}<span className="en">{extra}</span></div>}
             </div>
-            <div className="row" style={{ gap: '.3rem', flex: '0 0 auto' }}>
+            <div className="row" style={{ gap: '.3rem', flex: '0 1 auto', flexWrap: 'wrap' }}>
               {term.includes(' / ') ? term.split(' / ').map((word) => <span key={word} className="collection-item__pairbtns">
                 <button type="button" className="icon-btn" aria-label={`${tr('استماع')} ${word}`} onClick={() => speak(word)}><Volume2 size={16} /> <span className="en" dir="ltr">{word}</span></button>
                 <button type="button" className="yg-btn en" onClick={() => onYouGlish(word)}>YouGlish</button>
@@ -93,7 +94,7 @@ export function CollectionsPanel({ subscribed, isSaved, onSave, onYouGlish }: {
               <Button size="sm" variant={saved ? 'ghost' : 'primary'} onClick={() => onSave({ word: term, meaning: arabic, example })}>{saved ? <><Check size={14} /> {tr('محفوظة')}</> : <><Plus size={14} /> {tr('احفظها')}</>}</Button>
             </div>
           </div>
-          <p dir="rtl" className="collection-item__ar">{arabic}</p>
+          <div className="collection-item__ar"><BiText text={arabic} /></div>
           {example && <p dir="ltr" className="en collection-item__ex">{example}</p>}
         </Card>;
       })}

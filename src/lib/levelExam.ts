@@ -51,11 +51,11 @@ export function taughtWord(text: string, sid: string, dictionary: Word[]): Word 
 export function examWhy(q: ExamQuestion, answer: string, dictionary: Word[]): string {
   const right = String(q.correct);
   const full = q.prompt.replace('___', right);
-  if (q.scope === 'grammar') return [tr('📝 الجملة كاملة: {0}', [full]), tr('السبب — {0}', [LEVEL_EXAM_WHY[q.levelId][Number(q.id.split('-g')[1]) - 1]])].join('\n');
+  if (q.scope === 'grammar') return [tr('📝 الجملة كاملة:'), full, tr('السبب:'), LEVEL_EXAM_WHY[q.levelId][Number(q.id.split('-g')[1]) - 1]].join('\n');
   const mean = (d?: Word) => d?.arabic || d?.meaning || '';
   const a = taughtWord(right, q.sid, dictionary), b = taughtWord(answer, q.sid, dictionary);
-  if (q.levelId !== 'l1') return [tr('📝 الجملة كاملة: {0}', [full]), englishMeaning(a)[0], b !== a && englishMeaning(b)[0]].filter(Boolean).join('\n');
-  return [tr('📝 الجملة كاملة: {0}', [full]), mean(a) && tr('معنى «{0}»: {1}', [a!.word, mean(a)]), mean(b) && b !== a && tr('إنما «{0}» معناها: {1}', [b!.word, mean(b)])].filter(Boolean).join('\n');
+  if (q.levelId !== 'l1') return [tr('📝 الجملة كاملة:'), full, englishMeaning(a)[0], b !== a && englishMeaning(b)[0]].filter(Boolean).join('\n');
+  return [tr('📝 الجملة كاملة:'), full, mean(a) && [tr('معنى الكلمة:'), a!.word, mean(a)].join('\n'), mean(b) && b !== a && [tr('أما الكلمة اللي اخترتها فمعناها:'), b!.word, mean(b)].join('\n')].filter(Boolean).join('\n');
 }
 /** The admin opened this level's assessment for the student although his sessions are not finished. */
 export const examException = (user: Pick<User, 'examOpenLevelIds'>, levelId: string) => (user.examOpenLevelIds || []).includes(levelId);

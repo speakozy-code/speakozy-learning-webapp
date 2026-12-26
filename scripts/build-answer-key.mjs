@@ -5,7 +5,7 @@ import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
 import { getBank } from '../src/lib/questionBank.ts';
 import { mergeWords } from '../src/lib/wordFixes.ts';
 import { UNIT_WORDS } from '../src/lib/unitWords.ts';
-import { labForLevel, labPartsForSession } from '../src/lib/pronunciationLabs.ts';
+import { PRON_LESSONS, pronQuestionId } from '../src/lib/content/pronLessons.ts';
 
 const bank = getBank({ ...C, dictionary: mergeWords(UNIT_WORDS, C.dictionary) }); // the same word list the app shows
 const rows = [];
@@ -15,16 +15,7 @@ for (const s of C.sessions) {
   for (const [kind, list] of [['word', b.words], ['grammar', b.grammar], ['quiz', b.session]]) {
     for (const x of list) rows.push([x.id, s.id, kind, x.correct, x.points || 10]);
   }
-  const level = C.levels.find((l) => l.id === s.levelId);
-  const lab = labForLevel(level?.title);
-  if (lab) {
-    const sess = C.sessions.filter((x) => x.levelId === s.levelId).sort((a, b) => a.order - b.order);
-    const parts = labPartsForSession(sess.findIndex((x) => x.id === s.id), sess.length);
-    for (const p of parts) if (p.kind === 'rule') for (let k = 0; k < 3; k++) {
-      const i = p.rule * 3 + k; const item = lab.practice[i];
-      if (item) rows.push([`pron:${s.id}:${i}`, s.id, 'pron', String(item.answer), 10]);
-    }
-  }
+  (PRON_LESSONS[s.id]?.practice || []).forEach((item, i) => rows.push([pronQuestionId(s.id, i), s.id, 'pron', String(item.answer), 10]));
 }
 import { createHash } from 'node:crypto';
 const h8 = (x) => createHash('md5').update(x).digest('hex').slice(0, 8);
