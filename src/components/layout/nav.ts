@@ -1,6 +1,6 @@
 import {
   Home, Map, User,
-  LayoutDashboard, Users, Layers, FileText, PenLine, Inbox, Award, Settings,
+  LayoutDashboard, BookLock, Users, Layers, FileText, PenLine, Inbox, Award, Settings,
   Headphones, Mic2, BellRing,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -20,6 +20,7 @@ export const adminNav: NavItem[] = [
   { path: '/admin/operations', label: 'التاسكات والإشعارات', ic: BellRing },
   { path: '/admin/listen', label: 'كليبات الشادوينج', ic: Headphones },
   { path: '/admin/pdfs', label: 'ملفات PDF', ic: FileText },
+  { path: '/admin/lessons', label: 'ملف الدروس', ic: BookLock },
   { path: '/admin/certificates', label: 'الشهادات', ic: Award },
   { path: '/admin/settings', label: 'الإعدادات', ic: Settings },
 ];

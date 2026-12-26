@@ -10,8 +10,7 @@ import { GrammarExplain, GrammarFormula, InfoBox } from '../../components/Gramma
 import { PronunciationSlide, pronSlides, type PronSlide } from '../../components/PronunciationStep';
 import { LockedNote } from '../../components/Upsell';
 import { YouGlishDock } from '../../components/YouGlishDock';
-import { SESSION_VIDEOS } from '../../lib/videoSlots';
-import { MORE } from '../../lib/content/more';
+import { SESSION_VIDEOS, MORE, PRON_LESSONS } from '../../lib/lessons';
 import { sessionOpen, pdfAllowed, wordProgressId, speakProgressId, practiceId, stepSeenId, gradeQuestion, proportionalScore, scoreRule, uid, today } from '../../lib/domain';
 import { blockedBy } from '../../lib/sessionDone';
 import { sessionScore } from '../../lib/sessionScore';
@@ -23,12 +22,12 @@ import { YOUGLISH_ACCENTS } from '../../lib/youglish';
 import { getBank } from '../../lib/questionBank';
 import { lessonOverview } from '../../lib/overview';
 import { priorFor } from '../../lib/review';
-import { PRON_LESSONS, pronQuestionId } from '../../lib/content/pronLessons';
+import { pronQuestionId } from '../../lib/pronIds';
 import type { Question } from '../../types';
 import { MoreTab } from './MoreTab';
 import { QuizReview, QuizSlide, type QuizView } from './Quiz';
 import { VoiceRecorder, useRecordings } from './VoiceRecorder';
-import { materialPdf, PdfActions } from './materialPdf';
+import { pdfExists, PdfActions } from './materialPdf';
 import { tr, uiDir, isEnglish } from '../../lib/i18n';
 
 /** colour and label of an objective box, by what it asks the student to do */
@@ -290,7 +289,7 @@ function LessonPlayer({ sessionId }: { sessionId: string }) {
             <div className="gx obj-boxes">{overview.objectives.map((item, i) => <InfoBox key={i} kind={objKind(item)} label={`${i + 1} · ${OBJ_LABEL[objKind(item)]}`} dir="ltr"><span className="en">{item}</span></InfoBox>)}</div>
             <p className="brief-summary en" dir="ltr">{overview.summary}</p>
           </article>
-          {materialPdf(s) && <Card className="pdf-line between"><strong>{tr('ملخص العرض للمراجعة')}</strong><PdfActions s={s} extra={pdfAllowed(user, s, data.levels) && s.driveUrl ? <a className="btn btn-ghost btn-sm" href={s.driveUrl} target="_blank" rel="noreferrer">{tr('PDF من الدرايف ↗')}</a> : null} /></Card>}
+          {pdfExists(s) && <Card className="pdf-line between"><strong>{tr('ملخص العرض للمراجعة')}</strong><PdfActions s={s} extra={pdfAllowed(user, s, data.levels) && s.driveUrl ? <a className="btn btn-ghost btn-sm" href={s.driveUrl} target="_blank" rel="noreferrer">{tr('PDF من الدرايف ↗')}</a> : null} /></Card>}
         </div>}
 
         {word && (() => {

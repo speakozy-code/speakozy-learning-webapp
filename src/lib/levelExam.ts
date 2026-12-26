@@ -1,6 +1,6 @@
 import type { AppData, Question, User } from '../types';
-import { LEVEL_EXAMS, type ExamRow } from './content/levelExams.ts';
-import { LEVEL_EXAM_WHY } from './content/levelExamWhy.ts';
+import type { ExamRow } from './content/levelExams.ts';
+import { LEVEL_EXAMS, LEVEL_EXAM_WHY, lessonsRevision } from './lessons.ts';
 import { tr } from './i18n/index.ts';
 import { englishMeaning } from './reasons.ts';
 import { shuffle } from './grammarQuiz.ts';
@@ -13,10 +13,12 @@ export const examAttemptId = (levelId: string, questionId: string) => `exam:${le
 export const hasExam = (levelId?: string) => !!levelId && !!LEVEL_EXAMS[levelId];
 
 const cache = new Map<string, ExamQuestion[]>();
+let cacheOf = -1;
 /** The 30 questions of a level: 15 grammar, then 15 words. Same questions for every student; the choices are shuffled once. */
 export function examQuestions(levelId: string): ExamQuestion[] {
   const exam = LEVEL_EXAMS[levelId];
   if (!exam) return [];
+  if (cacheOf !== lessonsRevision) { cache.clear(); cacheOf = lessonsRevision; }
   if (!cache.has(levelId)) {
     const build = (rows: ExamRow[], kind: 'g' | 'w') => rows.map(([n, prompt, correct, ...wrong], i): ExamQuestion => ({
       id: `ex-${levelId}-${kind}${i + 1}`, sessionId: '', levelId, sid: `${levelId}-s${n}`, scope: kind === 'g' ? 'grammar' : 'word', type: 'mcq',

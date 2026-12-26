@@ -1,4 +1,5 @@
 // Server-side answer key of the level assessments (session 8), hashes only: node scripts/build-exam-key.mjs > key.sql
+import './load-lessons.mjs';
 import { createHash } from 'node:crypto';
 import { LEVEL_EXAMS } from '../src/lib/content/levelExams.ts';
 import { examQuestions } from '../src/lib/levelExam.ts';

@@ -23,6 +23,15 @@ GitHub repo: https://github.com/speakozy-code/speakozy-learning-webapp
 - `src/pages/Admin.tsx` — admin dashboards and editors.
 - `.github/workflows/deploy.yml` — on every push to `main`: npm ci, npm test, npm run build, then publish `dist/` to the `gh-pages` branch. Pages rebuilds automatically.
 
+## Protected lessons (read before touching lesson content)
+
+- Lesson content never ships in the public bundle. The authored source stays in `src/lib/content`, `src/lib/grammar/{e,pre,inter,upper,deep*}.ts`, `src/lib/driveCurriculum.ts` and `src/lib/collections/data`; `src/lib/content/parts.ts` packs it.
+- The app reads lessons only from `src/lib/lessons.ts`, a registry filled after sign-in by `load_lessons()` (server) with what the account may open. For closed lessons only the outline is there. Import types from the source files, never values.
+- Access rules live twice and must match: `lesson_scope()` / `load_lessons()` in SQL and `src/lib/domain.ts` + `src/lib/pickLessons.ts`.
+- After editing content: `npm run lessons` makes `lessons.json`; the admin uploads it in "ملف الدروس". When quiz answers change, also rebuild the answer key (`scripts/build-answer-key.mjs`) and ship it as a migration.
+- `npm run build` ends with `scripts/check-bundle.mjs`, which fails if lesson text, a lesson video id or a PDF is in `dist/`.
+- Student records (attempts, progress, saved words, tasks, read notices, points) live in `student_records`, one row each, behind the same RPC names.
+
 ## Content and UX rules
 
 - Interface is English and LTR. Arabic is allowed only for word meanings and explanations, rendered with `dir="rtl"`.

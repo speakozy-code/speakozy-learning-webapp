@@ -1,17 +1,12 @@
 // Reading and writing sections: every session has both, and every model answer passes the checks the student gets.
 import assert from 'node:assert/strict';
-import { build } from 'esbuild';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
-import { WRITING, SITUATIONS, MIN_SENTENCES } from '../src/lib/content/writing.ts';
+import { WRITING, SITUATIONS } from '../src/lib/content/writing.ts';
+import { MIN_SENTENCES } from '../src/lib/minSentences.ts';
 import { STORIES } from '../src/lib/content/stories.ts';
+import { readingText, baseForms, localWord } from '../src/lib/reading.ts';
 import { checkWriting, sentences, usesWord, parseEntry } from '../src/lib/writingCheck.ts';
-
-const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rw-')), 'reading.mjs');
-await build({ entryPoints: ['src/lib/reading.ts'], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
-const { readingText, baseForms, localWord } = await import(out);
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok -', name); };

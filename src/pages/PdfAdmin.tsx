@@ -3,9 +3,9 @@ import { useApp } from '../lib/store';
 import { Card, Button, Badge, SectionTitle, Empty } from '../components/UI';
 import { FileText, ExternalLink } from 'lucide-react';
 import { pdfLinkFor } from '../lib/pdfLinks';
+import { ADMIN_LESSONS } from '../lib/lessons';
 import type { Session } from '../types';
 
-const DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1MynshnpHik2IrKuLfrq3jPuAgV7stEQF';
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v.trim());
 
 /** Admin: one link per lesson PDF. Change a file in Drive, paste its link here. */
@@ -31,7 +31,7 @@ export function PdfAdminPage() {
   return <div className="stack">
     <div><h1><FileText size={22} /> ملفات PDF</h1>
       <p className="muted">لينك الـ PDF لكل جلسة (من جوجل درايف). غيّر الملف في درايف، وحط لينكه الجديد هنا. الطالب بيشوف زرار «PDF» واحد بيفتح اللينك.</p>
-      <p className="muted"><a href={DRIVE_FOLDER} target="_blank" rel="noreferrer">فولدر الملفات في درايف <ExternalLink size={12} /></a> · لازم الملف يكون مشاركة «أي حد معاه الرابط: مشاهد».</p></div>
+      <p className="muted"><a href={ADMIN_LESSONS?.pdfFolder} target="_blank" rel="noreferrer">فولدر الملفات في درايف <ExternalLink size={12} /></a> · لازم الملف يكون مشاركة «أي حد معاه الرابط: مشاهد».</p></div>
     <div className="row" style={{ gap: '.4rem', flexWrap: 'wrap' }}>
       {levels.map((l) => <Button key={l.id} size="sm" variant={l.id === levelId ? 'primary' : 'ghost'} onClick={() => { setLevelId(l.id); setMsg(''); }}>{l.title}</Button>)}
     </div>

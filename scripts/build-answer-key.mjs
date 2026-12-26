@@ -1,21 +1,16 @@
 // Builds the server-side answer key (word quiz, grammar practice, lesson quiz, pronunciation practice) from the same bank the app shows.
 // Output: supabase/migrations/20261224_answer_key.sql  (run once; re-run this script + the SQL when quiz content changes)
 import fs from 'node:fs';
-import { DRIVE_CURRICULUM as C } from '../src/lib/driveCurriculum.ts';
-import { getBank } from '../src/lib/questionBank.ts';
-import { mergeWords } from '../src/lib/wordFixes.ts';
-import { UNIT_WORDS } from '../src/lib/unitWords.ts';
-import { PRON_LESSONS, pronQuestionId } from '../src/lib/content/pronLessons.ts';
+import { packLessons } from './lessons-lib.mjs';
+import { pronQuestionId } from '../src/lib/pronIds.ts';
 
-const bank = getBank({ ...C, dictionary: mergeWords(UNIT_WORDS, C.dictionary) }); // the same word list the app shows
+const { parts } = await packLessons(); // the very questions the students receive
 const rows = [];
-const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
-for (const s of C.sessions) {
-  const b = bank.get(s.id);
-  for (const [kind, list] of [['word', b.words], ['grammar', b.grammar], ['quiz', b.session]]) {
-    for (const x of list) rows.push([x.id, s.id, kind, x.correct, x.points || 10]);
+for (const { id: sid, data } of parts.filter((p) => p.kind === 'lesson')) {
+  for (const [kind, list] of [['word', data.bank.words], ['grammar', data.bank.grammar], ['quiz', data.bank.session]]) {
+    for (const x of list) rows.push([x.id, sid, kind, x.correct, x.points || 10]);
   }
-  (PRON_LESSONS[s.id]?.practice || []).forEach((item, i) => rows.push([pronQuestionId(s.id, i), s.id, 'pron', String(item.answer), 10]));
+  (data.pron?.practice || []).forEach((item, i) => rows.push([pronQuestionId(sid, i), sid, 'pron', String(item.answer), 10]));
 }
 import { createHash } from 'node:crypto';
 const h8 = (x) => createHash('md5').update(x).digest('hex').slice(0, 8);

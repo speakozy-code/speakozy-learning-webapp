@@ -2,7 +2,7 @@ import { PageTour } from '../../components/Tour';
 import { useState } from 'react';
 import { useApp } from '../../lib/store';
 import { Card, Button, Tabs } from '../../components/UI';
-import { TALK_QUESTIONS } from '../../lib/content/talk';
+import { TALK_QUESTIONS } from '../../lib/lessons';
 import { askSubscribe } from '../../components/Upsell';
 import { isSubscribed, FREE_YALLA_PER_LEVEL } from '../../lib/subscription';
 import { Volume2 } from 'lucide-react';

@@ -2,7 +2,7 @@ import { useApp } from '../../lib/store';
 import { go } from '../../App';
 import { Empty, SectionTitle } from '../../components/UI';
 import { VideoCard } from '../../components/VideoCard';
-import { LEVEL_VIDEOS } from '../../lib/videoSlots';
+import { LEVEL_VIDEOS } from '../../lib/lessons';
 import { levelFullyOpen, levelLabel } from '../../lib/domain';
 import { continueSession, examStatus, levelSize, sessionComplete } from '../../lib/sessionDone';
 import { hasExam } from '../../lib/levelExam';

@@ -1,40 +1,44 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { DEFAULT_CLIPS } from './defaultClips';
-import { DRIVE_CURRICULUM } from './driveCurriculum';
-import type { AppData, User } from '../types';
-import { seedData, PLANNED_LEVELS } from './seed';
-import { LEVEL_TASKS } from './levelTasks';
+import type { AppData, Session, User } from '../types';
+import { DEFAULT_SETTINGS, PLANNED_LEVELS } from './defaults';
+import { ADMIN_LESSONS, applyLessons, OUTLINE, WORDS } from './lessons';
+import { demoLessons, fetchLessons } from './loadLessons';
 import { buildDailyTasks } from './dailyTasks';
-import { UNIT_WORDS } from './unitWords';
-import { mergeWords } from './wordFixes';
 import { setGrammarOverrides } from './grammar/index';
 import { uid, today, addScoreOnce, buildStudentAccount, dailyNotifications, withExpiry, withCurrentLevel, subscriptionDaysLeft, cairoToday, arabicDate } from './domain';
 import { isFirebase, fbSignIn, fbSignOut, fbLoadAll, fbWrite, fbDelete } from './firebase';
-import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbEnsureProfile, sbSaveMyProfile, sbSendPasswordReset, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz, sbGradeExam } from './supabase';
-import { englishify } from './translate';
+import { isSupabase, sbSignIn, sbSignOut, sbLoadAll, sbLoadDoc, sbSaveDoc, sbSaveSettings, sbWrite, sbDelete, sbSignUp, sbSignInWithGoogle, sbCurrentUserId, sbCurrentAuth, sbSession, sbEnsureProfile, sbSaveMyProfile, sbSendPasswordReset, sbUpsertRecord, sbDeleteRecord, sbGradeQuiz, sbGradeExam } from './supabase';
+import { englishify, tr as english } from './translate';
 
 const KEY = 'speakozy-demo-v12';
 const CLOUD = isSupabase ? 'supabase' : isFirebase ? 'firebase' : 'demo';
 const COLLECTIONS = ['users','levels','sessions','questions','attempts','progress','tasks','taskCompletions','notifications','scores','savedWords','dictionary','certificates','logs','grammarNotes','testimonials','listenClips','notificationReads'];
 
 function emptyData(): AppData {
-  return { users: [], levels: [], sessions: [], questions: [], attempts: [], progress: [], tasks: [], taskCompletions: [], notifications: [], scores: [], savedWords: [], dictionary: [], certificates: [], logs: [], grammarNotes: [], testimonials: [], listenClips: [], notificationReads: [], settings: seedData().settings };
+  return { users: [], levels: [], sessions: [], questions: [], attempts: [], progress: [], tasks: [], taskCompletions: [], notifications: [], scores: [], savedWords: [], dictionary: [], certificates: [], logs: [], grammarNotes: [], testimonials: [], listenClips: [], notificationReads: [], settings: DEFAULT_SETTINGS };
 }
 
-function readDemo(): AppData {
+/** Local demo only: the sample accounts, loaded from the source files when the demo starts (never part of the published build). */
+let SEED: AppData | null = null;
+function rawDemo(): AppData {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return withLevelTasks(englishify(JSON.parse(raw) as AppData));
+    if (raw) return JSON.parse(raw) as AppData;
   } catch {}
-  const seeded = seedData();
+  const seeded = structuredClone(SEED || emptyData());
   saveDemo(seeded);
-  return withLevelTasks(englishify(seeded));
+  return seeded;
+}
+const demoView = (d: AppData): AppData => withLevelTasks(englishify(d));
+const readDemo = (): AppData => demoView(rawDemo());
+async function loadDemoLessons(u: User) {
+  const d = rawDemo();
+  applyLessons(await demoLessons(u, d.levels, [...new Set(d.attempts.filter((a) => a.studentId === u.id && a.questionId.startsWith('exam:')).map((a) => a.questionId.split(':')[1]))]));
 }
 const DAY_MS = 86400000;
 /** One word per day, the same for everybody: single English words that have an Arabic meaning. */
-let RAW_DICT: any[] = []; // the live document's dictionary as stored (the daily push picks from the same list)
-function wordOfDay(dict: any[], day: string) {
-  const pool = (RAW_DICT.length ? RAW_DICT : (dict || [])).filter((w: any) => !w.hidden && /^[A-Za-z]{3,}$/.test(w.word || '') && String(w.arabic || '').trim());
+function wordOfDay(_dict: any[], day: string) {
+  const pool = OUTLINE.wotd.map(([word, arabic]) => ({ word, arabic })); // the list the daily push picks from, in the same order
   if (!pool.length) return null;
   const n = Math.floor(new Date(day + 'T00:00:00Z').getTime() / DAY_MS);
   return pool[(n * 7919) % pool.length];
@@ -96,89 +100,44 @@ function withAllLevels(d: AppData): AppData {
   const top = Math.max(0, ...(d.levels || []).map((l) => l.order || 0));
   return { ...d, levels: [...(d.levels || []), ...missing.map((l, i) => ({ ...l, order: Math.max(l.order, top + 1 + i) }))] };
 }
-/** E1 comes from the bundled Drive curriculum: the stored document may still hold the old E1 lessons, words and quizzes. */
-const isE1 = (id?: string) => !!id && /^l1-/.test(id);
-function withE1Curriculum(d: AppData): AppData {
-  const B: any = DRIVE_CURRICULUM;
-  const newSessions: any[] = (B.sessions || []).filter((x: any) => x.levelId === 'l1');
-  if (!newSessions.length) return d;
-  const byId = new Map(newSessions.map((x) => [x.id, x]));
-  const sessions = (d.sessions || []).map((x: any) => (byId.has(x.id) ? { ...x, title: byId.get(x.id).title, topic: byId.get(x.id).topic, sections: byId.get(x.id).sections } : x));
-  const haveS = new Set(sessions.map((x: any) => x.id));
-  newSessions.forEach((x) => { if (!haveS.has(x.id)) sessions.push(x); });
-  const questions = [...(d.questions || []).filter((q: any) => !(q.levelId === 'l1' && !q.admin)), ...(B.questions || []).filter((q: any) => q.levelId === 'l1')];
-  const dictionary = [
-    ...(d.dictionary || []).flatMap((w: any) => {
-      const ids: string[] = w.sessionIds || [];
-      if (!ids.some(isE1)) return [w];
-      const rest = ids.filter((x) => !isE1(x));
-      return rest.length ? [{ ...w, sessionIds: rest }] : [];
-    }),
-    ...(B.dictionary || []).filter((w: any) => (w.sessionIds || []).some(isE1)),
-  ];
-  return { ...d, sessions, questions, dictionary } as AppData;
-}
-/** Sessions whose deck was replaced on Drive while the stored document kept the old lesson: name and texts come from the bundled deck.
- *  Only while the old name is still stored, so an admin edit always wins. */
-const RENAMED: Record<string, { was: string; title: string }> = {
-  'l3-s1': { was: 'Weekend break', title: 'A bad day' },
-  'l5-s6': { was: 'Crimes', title: 'Accidents & Emergencies' },
-  'l5-s7': { was: 'Shop smart', title: 'Urban Legends & Mysteries' },
-  'l6-s5': { was: 'Left on read', title: 'Weather & Natural Disasters' },
-  'l6-s7': { was: 'Mind and body', title: 'Art, Music & Creativity' },
-};
-function withRenamedSessions(d: AppData): AppData {
-  const B: any = DRIVE_CURRICULUM;
-  return { ...d, sessions: (d.sessions || []).map((x: any) => {
-    const r = RENAMED[x.id], deck = r && x.title === r.was && (B.sessions || []).find((y: any) => y.id === x.id);
-    return deck ? { ...x, title: r.title, topic: '', sections: deck.sections } : x;
-  }) };
-}
-/** Inter 1 vocabulary comes from the bundled Drive curriculum too (words, their quiz questions and the Vocabulary section). */
-const isI1 = (id?: string) => !!id && /^l4-/.test(id);
-function withDeckWords(d: AppData, levelIds: string[], isIn: (id: string) => boolean): AppData {
-  const B: any = DRIVE_CURRICULUM;
-  const bundled: any[] = (B.dictionary || []).filter((w: any) => (w.sessionIds || []).some(isIn));
-  if (!bundled.length) return d;
-  const vocab = new Map<string, any>((B.sessions || []).filter((x: any) => levelIds.includes(x.levelId)).map((x: any) => [x.id, (x.sections || []).find((z: any) => z.id === `${x.id}-c`)]));
-  const sessions = (d.sessions || []).map((x: any) => (vocab.get(x.id) ? { ...x, sections: (x.sections || []).map((z: any) => (z.id === `${x.id}-c` ? { ...z, body: vocab.get(x.id).body } : z)) } : x));
-  const questions = [...(d.questions || []).filter((q: any) => !(levelIds.includes(q.levelId) && q.scope === 'word' && !q.admin)), ...(B.questions || []).filter((q: any) => levelIds.includes(q.levelId) && q.scope === 'word')];
-  const dictionary = [
-    ...(d.dictionary || []).flatMap((w: any) => {
-      const ids: string[] = w.sessionIds || [];
-      if (!ids.some(isIn)) return [w];
-      const rest = ids.filter((x) => !isIn(x));
-      return rest.length ? [{ ...w, sessionIds: rest }] : [];
-    }),
-    ...bundled,
-  ];
-  return { ...d, sessions, questions, dictionary } as AppData;
-}
-const withInter1Words = (d: AppData) => withDeckWords(d, ['l4'], isI1);
-const withE3Words = (d: AppData) => withDeckWords(d, ['l3'], (id) => /^l3-s\d+$/.test(id));
-const withPreWords = (d: AppData) => withDeckWords(d, ['l8', 'l9', 'l10'], (id) => /^l(8|9|10)-s\d+$/.test(id));
-/** E2, Inter 2, Inter 3, Upper 1 and Upper 2 vocabulary also comes from the bundled Drive decks. */
-const withUpperWords = (d0: AppData) => {
-  // sessions the stored document lacks (Upper 2 has only s1-s2 live) come straight from the bundled decks
-  const B: any = DRIVE_CURRICULUM;
-  const have = new Set((d0.sessions || []).map((x: any) => x.id));
-  const add = (B.sessions || []).filter((x: any) => ['l2', 'l5', 'l6', 'l7', 'l11'].includes(x.levelId) && !have.has(x.id));
-  const d = add.length ? ({ ...d0, sessions: [...(d0.sessions || []), ...add] } as AppData) : d0;
-  return withDeckWords(d, ['l2', 'l5', 'l6', 'l7', 'l11'], (id) => /^l(2|5|6|7|11)-s\d+$/.test(id));
-};
-/** Shipped shadowing clips: added when missing (an admin edit or hide of the same id is kept). */
-function withDefaultClips(d: AppData): AppData {
-  const have = new Set((d.listenClips || []).map((c) => c.id));
-  const add = DEFAULT_CLIPS.filter((c) => !have.has(c.id));
-  return add.length ? { ...d, listenClips: [...(d.listenClips || []), ...add] } : d;
+/**
+ * Joins the live document (accounts, dates, names, whatever the admin edited) with the lessons the server sent (src/lib/lessons.ts):
+ * names of the lessons whose deck was replaced while the stored name is still the old one, the taught words, and the words the admin edited.
+ */
+function withLessons(d: AppData): AppData {
+  if (!OUTLINE.sessions.length) return d;
+  const live = new Map((d.sessions || []).map((x) => [x.id, x]));
+  const outline = new Map(OUTLINE.sessions.map((x) => [x.id, x]));
+  const full = ADMIN_LESSONS; // only the administration has the lesson texts
+  const texts = (id: string, own: Session['sections'], replaced: boolean) => {
+    if (!full) return own;
+    if (replaced && full.sections[id]) return full.sections[id];
+    return own.map((z) => (z.id === `${id}-c` && full.vocab[id] ? { ...z, body: full.vocab[id] } : z));
+  };
+  const sessions = (d.sessions || []).map((x) => {
+    const o = outline.get(x.id);
+    if (!o) return x;
+    const same = !o.was || (stripSession(english(o.was)) || o.was) === x.title; // an admin edit of the name always wins
+    return { ...x, title: same ? o.title : x.title, topic: same ? o.topic : x.topic, sections: texts(x.id, x.sections || [], same) };
+  });
+  for (const o of OUTLINE.sessions) if (!live.has(o.id)) sessions.push({ id: o.id, levelId: o.levelId, order: o.order, title: o.title, topic: o.topic, dueAt: o.dueAt || '', sections: texts(o.id, [], true) } as Session);
+  // words the admin added, edited or hid (admin: true) win over the taught ones
+  const mine = (d.dictionary || []).filter((w) => w.admin), ids = new Set(mine.map((w) => w.id));
+  const dictionary = [...WORDS.filter((w) => !ids.has(w.id)), ...mine];
+  // the admin pages list the stored questions; students only need the admin's own ones (the quizzes come with the lessons)
+  const own = (d.questions || []).filter((q) => q.admin);
+  const questions = !full ? own : [...(d.questions || []).filter((q) => q.admin || (q.levelId !== 'l1' && q.scope !== 'word')), ...full.questions.filter((q) => q.levelId === 'l1' || q.scope === 'word')];
+  return { ...d, sessions, dictionary, questions };
 }
 function withLevelTasks(d0: AppData): AppData {
-  const d = withUpperWords(withE3Words(withPreWords(withInter1Words(withE1Curriculum(withDefaultClips(withRenamedSessions(cleanSessions(withAllLevels(d0)))))))));
+  const d = withLessons(cleanSessions(withAllLevels(d0)));
   const daily = buildDailyTasks(d.levels || [], d.sessions || []);
-  // the old imported tasks (LEVEL_TASKS) are retired: drop them and rebuild daily tasks from the level's topics
-  const taskIds = new Set([...LEVEL_TASKS.map((t) => t.id), ...daily.map((t) => t.id)]);
-  return { ...d, tasks: [...daily, ...((d.tasks || []).filter((t) => !taskIds.has(t.id)))], dictionary: mergeWords(UNIT_WORDS, d.dictionary || []) };
+  const taskIds = new Set(daily.map((t) => t.id));
+  return { ...d, tasks: [...daily, ...((d.tasks || []).filter((t) => !taskIds.has(t.id)))] };
 }
+/** The lessons are asked for again only when the account or what it may open changed (or a new day started: a subscription may have ended). */
+let lessonsOf = '';
+const accessKey = (u: any) => (u ? [u.id, u.role, u.active, u.subscribed, u.subscriptionEnd, u.levelId, u.maxLevelId, u.extraLevelIds, u.pastLevelIds, u.examOpenLevelIds, cairoToday()].map((x) => JSON.stringify(x ?? null)).join('|') : '');
 function saveDemo(data: AppData) {
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
 }
@@ -220,8 +179,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   async function refresh(): Promise<Record<string, any[]>> {
     if (demo) { setData(withDailyNotes(readDemo(), user)); return {}; }
+    const session = CLOUD === 'supabase' ? await sbSession() : null;
+    // first load: the lessons are asked for at the same time as the account data
+    const early = session && !lessonsOf ? fetchLessons() : null;
+    early?.catch(() => undefined);
     const loaded = CLOUD === 'supabase' ? await sbLoadAll(COLLECTIONS) : await fbLoadAll(COLLECTIONS);
-    RAW_DICT = Array.isArray((loaded as any).dictionary) ? (loaded as any).dictionary : [];
+    const me = session && ((loaded as any).users || []).find((u: any) => u.id === `auth-${session.id}` || u.authId === session.id || (u.email || '').toLowerCase() === session.email);
+    if (me && accessKey(me) !== lessonsOf) { applyLessons(await (early || fetchLessons())); lessonsOf = accessKey(me); }
     setData(withDailyNotes(withLevelTasks(englishify({ ...emptyData(), ...loaded } as AppData)), user));
     return loaded as Record<string, any[]>;
   }
@@ -230,12 +194,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
       if (demo) {
-        setData(readDemo());
+        if (import.meta.env.DEV) SEED = (await import('./seed')).seedData();
         const savedId = localStorage.getItem('speakozy-user');
         if (savedId) {
           const found = readDemo().users.find((u) => u.id === savedId);
-          if (found) setUser(found);
+          if (found) { await loadDemoLessons(found); setUser(found); }
         }
+        setData(readDemo());
       } else {
         let loaded: Record<string, any[]> = {};
         try { loaded = await refresh(); }
@@ -279,6 +244,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!found) throw new Error('Invalid email or password');
       if (!found.active) throw new Error('Account disabled, please contact the administration');
       localStorage.setItem('speakozy-user', found.id);
+      await loadDemoLessons(found);
       setUser(found);
       setData(readDemo());
       return;
@@ -308,7 +274,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (account) setUser(account as User);
       return;
     }
-    const d = readDemo();
+    const d = rawDemo();
     const mail = email.trim().toLowerCase();
     const granted = d.users.find((u) => u.email.toLowerCase() === mail);
     if (granted && granted.demoPassword) throw new Error('An account with this email already exists');
@@ -325,7 +291,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
     saveDemo(d);
     localStorage.setItem('speakozy-user', account.id);
-    setData(d);
+    await loadDemoLessons(account);
+    setData(demoView(d));
     setUser(account);
   }
 
@@ -333,14 +300,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (CLOUD === 'supabase') await sbSignOut(); else if (!demo) await fbSignOut();
     localStorage.removeItem('speakozy-user');
     setUser(null);
+    applyLessons({}); lessonsOf = ''; // the next account asks for its own lessons
   }
 
   async function saveProfile(updates: { avatar?: string; name?: string; phone?: string; gender?: 'male' | 'female' }) {
     if (!user) return;
     if (demo) {
-      const d = readDemo();
+      const d = rawDemo();
       const me = d.users.find((u) => u.id === user.id);
-      if (me) { Object.assign(me, updates); saveDemo(d); setData(d); setUser({ ...me }); }
+      if (me) { Object.assign(me, updates); saveDemo(d); setData(demoView(d)); setUser({ ...me }); }
       return;
     }
     if (CLOUD === 'supabase') {
@@ -361,12 +329,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const id = value.id || uid();
     const record = { ...value, id };
     if (demo) {
-      const next = readDemo();
+      const next = rawDemo();
       const list = (next as any)[collectionName] as any[];
       const idx = list.findIndex((x) => x.id === id);
       if (idx >= 0) list[idx] = record; else list.push(record);
       saveDemo(next);
-      setData(next);
+      setData(demoView(next));
     } else if (CLOUD === 'supabase') {
       if (user?.role === 'student' && FAST_KEYS.includes(collectionName)) {
         // تحديث فوري للواجهة + سفرة واحدة للخادم
@@ -399,10 +367,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   async function remove(collectionName: string, id: string) {
     if (demo) {
-      const next = readDemo();
+      const next = rawDemo();
       (next as any)[collectionName] = ((next as any)[collectionName] as any[]).filter((x) => x.id !== id);
       saveDemo(next);
-      setData(next);
+      setData(demoView(next));
     } else if (CLOUD === 'supabase') {
       if (user?.role === 'student' && FAST_KEYS.includes(collectionName)) {
         setData((prev) => ({ ...prev, [collectionName]: (((prev as any)[collectionName] || []) as any[]).filter((x) => x.id !== id) } as AppData));
@@ -426,7 +394,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   async function putSettings(s: AppData['settings']) {
     if (demo) {
-      const next = readDemo(); next.settings = s; saveDemo(next); setData(next);
+      const next = rawDemo(); next.settings = s; saveDemo(next); setData(demoView(next));
     } else if (CLOUD === 'supabase') {
       setData((prev) => ({ ...prev, settings: s } as AppData));
       void sbSaveSettings(s).catch((e) => { console.error('settings failed', e); void refresh(); });
@@ -435,8 +403,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   async function grantScore(studentId: string, source: string, points: number, refId: string) {
     if (demo) {
-      const next = readDemo();
-      if (addScoreOnce(next, { studentId, source, points, refId })) { saveDemo(next); setData(next); }
+      const next = rawDemo();
+      if (addScoreOnce(next, { studentId, source, points, refId })) { saveDemo(next); setData(demoView(next)); }
     } else if (CLOUD === 'supabase') {
       await sbWrite('scores', uid(), { studentId, source, points, refId, createdAt: today() });
     } else {
@@ -464,7 +432,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   function resetDemo() {
     localStorage.removeItem(KEY);
-    setData(seedData());
+    setData(emptyData());
     setUser(null);
   }
 

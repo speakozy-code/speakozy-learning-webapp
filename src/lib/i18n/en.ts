@@ -881,4 +881,5 @@ export const EN: Record<string, string> = {
   "معنى الكلمة:": "Word meaning:",
   "أما الكلمة اللي اخترتها فمعناها:": "The word you chose means:",
   "✅ الإجابة الصح:": "✅ Correct answer:",
+  "ملف الدروس": "Lessons file",
 };
